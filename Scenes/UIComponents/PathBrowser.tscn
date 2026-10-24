@@ -2,23 +2,36 @@
 
 [ext_resource type="Script" uid="uid://bbfu632337pm6" path="res://Scripts/PathBrowser.gd" id="1_fofyb"]
 
-[node name="PathBrowser" type="HBoxContainer" unique_id=2036661772]
+[node name="PathBrowser" type="HBoxContainer" unique_id=2036661772 node_paths=PackedStringArray("info_text_label", "path_edit_line_edit", "browse_button_button")]
 script = ExtResource("1_fofyb")
-info_text = ""
-default_path = ""
-browse_button_text = ""
+saved_property = null
+info_text_label = NodePath("InfoText")
+path_edit_line_edit = NodePath("PathEdit")
+browse_button_button = NodePath("BrowseButton")
 
 [node name="InfoText" type="Label" parent="." unique_id=1973470690]
 layout_mode = 2
-text = "Deadlock installation Folder : "
+text = "Default_info_text :"
 
 [node name="PathEdit" type="LineEdit" parent="." unique_id=619526868]
 custom_minimum_size = Vector2(256, 0)
 layout_mode = 2
 theme_override_font_sizes/font_size = 12
-placeholder_text = "deadlock installation folder path"
 
 [node name="BrowseButton" type="Button" parent="." unique_id=2003476370]
 layout_mode = 2
-text = "browse
+text = "Browse
 "
+
+[node name="FileDialog" type="FileDialog" parent="." unique_id=2144070130]
+unique_name_in_owner = true
+oversampling_override = 1.0
+title = "Open a Directory"
+initial_position = 4
+force_native = true
+file_mode = 2
+display_mode = 1
+access = 2
+
+[connection signal="pressed" from="BrowseButton" to="." method="_on_browse_button_pressed"]
+[connection signal="dir_selected" from="FileDialog" to="." method="_on_file_dialog_dir_selected"]
