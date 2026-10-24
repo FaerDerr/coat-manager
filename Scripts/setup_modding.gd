@@ -40,7 +40,6 @@ func setup_modding(path):
 		DirAccess.make_dir_absolute(get_addon_path())
 	ProfileManager.manager.profile.addon_path = get_addon_path()
 
-	
 
 func _on_setup_pressed() -> void:
 	setup_modding(grab_game_info())

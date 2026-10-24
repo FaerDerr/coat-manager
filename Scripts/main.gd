@@ -19,6 +19,9 @@ func _on_save_file_profile_loaded() -> void:
 
 func _on_addon_folder_pressed() -> void:
 	var path = ProfileManager.manager.profile.addon_path
-	print(path)
 	OS.shell_show_in_file_manager(path)
-	print("yup")
+
+func _on_refresh_mod_list_timeout() -> void:
+	var path = ProfileManager.manager.profile.addon_path
+	var dir = DirAccess.open(path)
+	%ModList.text = str(dir.get_files())
