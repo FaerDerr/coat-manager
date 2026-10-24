@@ -40,6 +40,7 @@ info_text = "Deadlock Instalation Folder : "
 saved_property = "installation_folder_path"
 
 [node name="SetupModding" parent="Body" unique_id=674017719 instance=ExtResource("3_kln2b")]
+unique_name_in_owner = true
 layout_mode = 2
 
 [connection signal="profile_loaded" from="SaveFile" to="." method="_on_save_file_profile_loaded"]

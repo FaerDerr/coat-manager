@@ -2,15 +2,28 @@
 
 [ext_resource type="Script" uid="uid://dn6tr30yi4fic" path="res://Scripts/setup_modding.gd" id="1_cahwq"]
 
-[node name="SetupModding" type="HBoxContainer" unique_id=674017719]
+[sub_resource type="ButtonGroup" id="ButtonGroup_cahwq"]
+
+[node name="SetupModding" type="HBoxContainer" unique_id=674017719 node_paths=PackedStringArray("setup_button", "unsetup_button")]
 script = ExtResource("1_cahwq")
+setup_button = NodePath("Setup")
+unsetup_button = NodePath("UnSetup")
 
 [node name="Label" type="Label" parent="." unique_id=1951760472]
 layout_mode = 2
 text = "Setup my Deadlock for Modding :"
 
-[node name="SetupCheck" type="Button" parent="." unique_id=11510602]
+[node name="Setup" type="Button" parent="." unique_id=11510602]
 layout_mode = 2
+toggle_mode = true
+button_group = SubResource("ButtonGroup_cahwq")
 text = "SETUP"
 
-[connection signal="pressed" from="SetupCheck" to="." method="_on_button_pressed"]
+[node name="UnSetup" type="Button" parent="." unique_id=108279303]
+layout_mode = 2
+toggle_mode = true
+button_group = SubResource("ButtonGroup_cahwq")
+text = "UNSETUP"
+
+[connection signal="pressed" from="Setup" to="." method="_on_setup_pressed"]
+[connection signal="pressed" from="UnSetup" to="." method="_on_un_setup_pressed"]
