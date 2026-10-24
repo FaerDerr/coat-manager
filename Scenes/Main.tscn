@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://bc0r6afr7yjvl" path="res://Scenes/UIComponents/PathBrowser.tscn" id="1_r150o"]
 [ext_resource type="Script" uid="uid://1agkor6iihhx" path="res://Scripts/main.gd" id="1_rgh2o"]
 [ext_resource type="PackedScene" uid="uid://bmg6pxd8j3oqh" path="res://Scenes/UIComponents/setup_modding.tscn" id="3_kln2b"]
+[ext_resource type="Script" uid="uid://cgqowglyag6m8" path="res://Scripts/game_banana_caller.gd" id="3_pbw6q"]
 
 [node name="Main" type="Control" unique_id=1407763943]
 layout_mode = 3
@@ -17,6 +18,12 @@ script = ExtResource("1_rgh2o")
 [node name="SaveFile" type="Node" parent="." unique_id=2053210403]
 script = ExtResource("1_idj7w")
 metadata/_custom_type_script = "uid://btjspdx3n2idx"
+
+[node name="GameBananaCaller" type="Node" parent="." unique_id=2011828712]
+script = ExtResource("3_pbw6q")
+itemtype = "Game"
+direction = "desc"
+fields = "version"
 
 [node name="RefreshModList" type="Timer" parent="." unique_id=252287845]
 autostart = true
@@ -74,6 +81,15 @@ layout_mode = 2
 size_flags_vertical = 1
 text = "fzefhezfh"
 
+[node name="Httpcall" type="Button" parent="." unique_id=453891390]
+layout_mode = 0
+offset_left = 491.0
+offset_top = 198.0
+offset_right = 844.0
+offset_bottom = 265.0
+text = "http call"
+
 [connection signal="profile_loaded" from="SaveFile" to="." method="_on_save_file_profile_loaded"]
 [connection signal="timeout" from="RefreshModList" to="." method="_on_refresh_mod_list_timeout"]
 [connection signal="pressed" from="Body/AddonFolder" to="." method="_on_addon_folder_pressed"]
+[connection signal="pressed" from="Httpcall" to="GameBananaCaller" method="_on_httpcall_pressed"]
