@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://bc0r6afr7yjvl"]
+
+[ext_resource type="Script" uid="uid://bbfu632337pm6" path="res://Scripts/PathBrowser.gd" id="1_fofyb"]
+
+[node name="PathBrowser" type="HBoxContainer" unique_id=2036661772]
+script = ExtResource("1_fofyb")
+info_text = ""
+default_path = ""
+browse_button_text = ""
+
+[node name="InfoText" type="Label" parent="." unique_id=1973470690]
+layout_mode = 2
+text = "Deadlock installation Folder : "
+
+[node name="PathEdit" type="LineEdit" parent="." unique_id=619526868]
+custom_minimum_size = Vector2(256, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+placeholder_text = "deadlock installation folder path"
+
+[node name="BrowseButton" type="Button" parent="." unique_id=2003476370]
+layout_mode = 2
+text = "browse
+"
