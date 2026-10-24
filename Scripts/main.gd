@@ -16,3 +16,9 @@ func _on_save_file_profile_loaded() -> void:
 		%SetupModding.setup_button.button_pressed = true
 	else:
 		%SetupModding.unsetup_button.button_pressed = true
+
+func _on_addon_folder_pressed() -> void:
+	var path = ProfileManager.manager.profile.addon_path
+	print(path)
+	OS.shell_show_in_file_manager(path)
+	print("yup")

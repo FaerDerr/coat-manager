@@ -13,7 +13,6 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_rgh2o")
-clear_save_start = true
 
 [node name="SaveFile" type="Node" parent="." unique_id=2053210403]
 script = ExtResource("1_idj7w")
@@ -44,4 +43,11 @@ saved_property = "installation_folder_path"
 unique_name_in_owner = true
 layout_mode = 2
 
+[node name="AddonFolder" type="Button" parent="Body" unique_id=912545166]
+layout_mode = 2
+size_flags_horizontal = 0
+text = "open addon folder
+"
+
 [connection signal="profile_loaded" from="SaveFile" to="." method="_on_save_file_profile_loaded"]
+[connection signal="pressed" from="Body/AddonFolder" to="." method="_on_addon_folder_pressed"]
