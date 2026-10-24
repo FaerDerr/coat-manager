@@ -4,7 +4,7 @@ extends HBoxContainer
 class_name ModSetupper
 
 static func setup_check():
-	assert(SaveFile.save.installation_folder_path != "", "NO FOLDER SET")
+	assert(ProfileManager.manager.installation_folder_path != "", "NO FOLDER SET")
 
 ## debug option
 func _on_button_pressed() -> void:
