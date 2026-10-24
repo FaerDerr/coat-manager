@@ -4,15 +4,47 @@ class_name ProfileManager
 static var manager : ProfileManager
 var profile : Profile
 
-var installation_folder_path : String = ""
+signal profile_loaded
 
 func _ready() -> void:
 	manager = self
+	if not check_for_existing_profile() : new_profile()
+	else: load_profile()
 
-#static func new_profile():
-	## proceeds with a new Profile
-	#save_file = Profile.new()
-	## save
-	#save()
-	#load_save(slot_available)
-	#return "NEW GAME CREATED AND LOADED"
+## called first time the app is launched
+func new_profile():
+	# proceeds with a new Profile
+	profile = Profile.new()
+	# save
+	save()
+	load_profile()
+	return "NEW GAME CREATED AND LOADED"
+
+func load_profile():
+	var file_path = "user://profile.save"
+	#assert(not FileAccess.file_exists(file_path), "NO FILE EXISTS")
+	
+	var temp_save_file = FileAccess.open(file_path, FileAccess.READ)
+	var json_string = temp_save_file.get_line()
+	var json = JSON.new()
+	var parse_result = json.parse(json_string)
+	if not parse_result == OK:
+		return "ERR : " + json.get_error_message()
+	var node_data = json.data # this is a dictionnary
+	
+	profile = Profile.new()
+	profile.load_dict(node_data)
+	profile_loaded.emit()
+
+
+func save() -> String:
+	var file_path = "user://profile.save" ## the user profile path
+	var temp_save_file = FileAccess.open(file_path, FileAccess.WRITE)
+	var data = profile.save() ## the saving data from the Profile resource
+	var json_string = JSON.stringify(data) 
+	temp_save_file.store_line(json_string) ## write the profile onto the savefile
+	return "Game Saved"
+
+func check_for_existing_profile() -> bool:
+	return FileAccess.file_exists("user://profile.save")
+	

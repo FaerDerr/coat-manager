@@ -40,8 +40,10 @@ func _on_browse_button_pressed() -> void:
 
 func _on_file_dialog_dir_selected(dir: String) -> void:
 	path_edit_line_edit.text = dir
-	ProfileManager.manager.set(saved_property,dir)
+	ProfileManager.manager.profile.set(saved_property,dir)
+	ProfileManager.manager.save()
 
 func _on_path_edit_text_changed(new_text: String) -> void:
 	path_edit_line_edit.text = new_text
-	ProfileManager.manager.set(saved_property,new_text)
+	ProfileManager.manager.profile.set(saved_property,new_text)
+	ProfileManager.manager.save()
