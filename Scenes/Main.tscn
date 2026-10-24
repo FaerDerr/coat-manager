@@ -23,6 +23,7 @@ metadata/_custom_type_script = "uid://btjspdx3n2idx"
 script = ExtResource("3_pbw6q")
 itemtype = "Game"
 direction = "desc"
+page = 15
 fields = "version"
 
 [node name="RefreshModList" type="Timer" parent="." unique_id=252287845]

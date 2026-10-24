@@ -31,7 +31,11 @@ func request_section():
 	call_url(url)
 
 func request_test():
-	var url = "https://gamebanana.com/Game/20948"
+	var url = "https://api.gamebanana.com/Core/List/New"
+	url += "?page=" + str(page)
+	url += "&itemtype=Mod"
+	url += "&gameid=" + str(itemid)
+	print(url)
 	call_url(url)
 
 func call_url(url):
@@ -50,6 +54,7 @@ func _http_request_completed(result, response_code, headers, body):
 	#print(response_code)
 	#print(headers)
 	print("----- ")
+	
 
 func _on_httpcall_pressed() -> void:
-	request()
+	request_test()
