@@ -8,6 +8,8 @@ signal profile_loaded
 
 func _ready() -> void:
 	manager = self
+
+func startup():
 	if not check_for_existing_profile() : new_profile()
 	else: load_profile()
 
@@ -36,6 +38,9 @@ func load_profile():
 	profile.load_dict(node_data)
 	profile_loaded.emit()
 
+func clear_save():
+	profile = Profile.new()
+	save()
 
 func save() -> String:
 	var file_path = "user://profile.save" ## the user profile path

@@ -12,6 +12,20 @@ func grab_game_info() -> String:
 	assert(FileAccess.file_exists(game_info_path), "NO GAME INFO FOUND, CHECK FOLDER")
 	return game_info_path
 
+func get_addon_path() -> String:
+	var inst_folder : String = ProfileManager.manager.profile.installation_folder_path
+	var addons_path : String = inst_folder+"/game/citadel/addons"
+	return addons_path
+
+func grab_addon_folder() -> String:
+	var addons_path = get_addon_path()
+	if DirAccess.dir_exists_absolute(addons_path):
+		return addons_path
+	else:
+		print("No addon file detected")
+		return ""
+	#assert(FileAccess.file_exists(game_info_path), "NO GAME INFO FOUND, CHECK FOLDER")
+
 func unsetup_modding(path):
 	var sane_file = FileAccess.open("res://Files/sane_gameinfo.gi", FileAccess.READ)
 	var temp_save_file = FileAccess.open(path, FileAccess.WRITE)
@@ -21,6 +35,10 @@ func setup_modding(path):
 	var mod_file = FileAccess.open("res://Files/moded_gameinfo.gi", FileAccess.READ)
 	var temp_save_file = FileAccess.open(path, FileAccess.WRITE)
 	temp_save_file.store_string(mod_file.get_as_text())
+	
+	if grab_addon_folder() == "":
+		DirAccess.make_dir_absolute(get_addon_path())
+		ProfileManager.manager.profile.addon_path = get_addon_path()
 
 func _on_setup_pressed() -> void:
 	setup_modding(grab_game_info())
