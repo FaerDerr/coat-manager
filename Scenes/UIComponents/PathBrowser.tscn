@@ -33,5 +33,6 @@ file_mode = 2
 display_mode = 1
 access = 2
 
+[connection signal="text_changed" from="PathEdit" to="." method="_on_path_edit_text_changed"]
 [connection signal="pressed" from="BrowseButton" to="." method="_on_browse_button_pressed"]
 [connection signal="dir_selected" from="FileDialog" to="." method="_on_file_dialog_dir_selected"]

@@ -41,3 +41,7 @@ func _on_browse_button_pressed() -> void:
 func _on_file_dialog_dir_selected(dir: String) -> void:
 	path_edit_line_edit.text = dir
 	SaveFile.save.set(saved_property,dir)
+
+func _on_path_edit_text_changed(new_text: String) -> void:
+	path_edit_line_edit.text = new_text
+	SaveFile.save.set(saved_property,new_text)

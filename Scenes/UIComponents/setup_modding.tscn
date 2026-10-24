@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://bmg6pxd8j3oqh"]
+
+[ext_resource type="Script" uid="uid://dn6tr30yi4fic" path="res://Scripts/setup_modding.gd" id="1_cahwq"]
+
+[node name="SetupModding" type="HBoxContainer" unique_id=674017719]
+script = ExtResource("1_cahwq")
+
+[node name="Label" type="Label" parent="." unique_id=1951760472]
+layout_mode = 2
+text = "Setup my Deadlock for Modding :"
+
+[node name="SetupCheck" type="Button" parent="." unique_id=11510602]
+layout_mode = 2
+text = "SETUP"
+
+[connection signal="pressed" from="SetupCheck" to="." method="_on_button_pressed"]
