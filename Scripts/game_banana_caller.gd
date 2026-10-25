@@ -51,23 +51,24 @@ func _http_request_new_completed(_result, _response_code, _headers, body):
 	var response = json.get_data()
 	
 	for i in response:
-		request_mod("Mod", int(i[1]),"name,description")
+		request_mod("Mod", int(i[1]),"name,description,Preview().sSubFeedImageUrl()")
 
 func _http_request_mod_complete(_result, _response_code, _headers, body):
 	var json = JSON.new()
 	json.parse(body.get_string_from_utf8())
 	var rep = json.get_data()
-	set_mod_box(rep[0], rep[1])
+	set_mod_box(rep[0],rep[1],rep[2])
+
 
 # ------------------------------------------------------------------------------ UI
 func clear_list():
 	for child in modlist.get_children():
 		child.queue_free()
 
-func set_mod_box(itemname, itemdesc):
+func set_mod_box(itemname, itemdesc,itempreviewurl):
 	var mb:ModBox = modbox.instantiate()
 	modlist.add_child(mb)
-	mb.setup(itemname,null,itemdesc,"")
+	mb.setup(itemname,itempreviewurl,itemdesc,"")
 
 # ------------------------------------------------------------------------------ requests
 
