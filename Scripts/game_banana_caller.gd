@@ -14,15 +14,11 @@ class_name GameBananaCaller
 # 20948
 @export var modlist : Control
 const modbox = preload("res://Scenes/UIComponents/mod_box.tscn")
+var mod_id_array = []
+
 
 func _ready() -> void:
 	request_new()
-
-func request_mod(item_type : String, item_id:int, item_fields:String):
-	var url := "https://api.gamebanana.com/Core/Item/Data?itemtype=" + item_type
-	url += "&itemid=" + str(item_id)
-	url += "&fields=" + item_fields 
-	call_url(url, _http_request_mod_complete)
 
 func request_new():
 	var url = "https://api.gamebanana.com/Core/List/New"
@@ -51,24 +47,17 @@ func _http_request_new_completed(_result, _response_code, _headers, body):
 	var response = json.get_data()
 	
 	for i in response:
-		request_mod("Mod", int(i[1]),"name,description,Preview().sSubFeedImageUrl()")
-
-func _http_request_mod_complete(_result, _response_code, _headers, body):
-	var json = JSON.new()
-	json.parse(body.get_string_from_utf8())
-	var rep = json.get_data()
-	set_mod_box(rep[0],rep[1],rep[2])
-
+		set_mod_box(i[1])
 
 # ------------------------------------------------------------------------------ UI
 func clear_list():
 	for child in modlist.get_children():
 		child.queue_free()
 
-func set_mod_box(itemname, itemdesc,itempreviewurl):
+func set_mod_box(modid):
 	var mb:ModBox = modbox.instantiate()
 	modlist.add_child(mb)
-	mb.setup(itemname,itempreviewurl,itemdesc,"")
+	mb.start(modid)
 
 # ------------------------------------------------------------------------------ requests
 

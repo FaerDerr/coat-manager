@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://1agkor6iihhx" path="res://Scripts/main.gd" id="1_rgh2o"]
 [ext_resource type="PackedScene" uid="uid://bmg6pxd8j3oqh" path="res://Scenes/UIComponents/setup_modding.tscn" id="3_kln2b"]
 [ext_resource type="Script" uid="uid://cgqowglyag6m8" path="res://Scripts/game_banana_caller.gd" id="3_pbw6q"]
+[ext_resource type="Script" uid="uid://g8br7eeo6dvy" path="res://Scripts/file_manager.gd" id="4_v1gob"]
 
 [node name="Main" type="Control" unique_id=1407763943]
 layout_mode = 3
@@ -26,6 +27,9 @@ direction = "desc"
 page = 15
 fields = "version"
 modlist = NodePath("../Body/ModShower/MarginContainer/ScrollContainer/ModListContainer")
+
+[node name="FileManager" type="Node" parent="." unique_id=1620368477]
+script = ExtResource("4_v1gob")
 
 [node name="RefreshModList" type="Timer" parent="." unique_id=252287845]
 autostart = true
@@ -133,8 +137,17 @@ offset_right = 683.0
 offset_bottom = 618.0
 text = "Browse mods"
 
+[node name="Uncompress" type="Button" parent="." unique_id=1099205061]
+layout_mode = 0
+offset_left = 1018.0
+offset_top = 119.0
+offset_right = 1122.0
+offset_bottom = 150.0
+text = "uncompress"
+
 [connection signal="profile_loaded" from="SaveFile" to="." method="_on_save_file_profile_loaded"]
 [connection signal="timeout" from="RefreshModList" to="." method="_on_refresh_mod_list_timeout"]
 [connection signal="pressed" from="Body/AddonFolder" to="." method="_on_addon_folder_pressed"]
 [connection signal="value_changed" from="SpinBox" to="GameBananaCaller" method="_on_spin_box_value_changed"]
 [connection signal="pressed" from="Httpcall" to="GameBananaCaller" method="_on_httpcall_pressed"]
+[connection signal="pressed" from="Uncompress" to="FileManager" method="_on_uncompress_pressed"]
