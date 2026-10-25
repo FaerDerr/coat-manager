@@ -19,22 +19,24 @@ script = ExtResource("1_rgh2o")
 script = ExtResource("1_idj7w")
 metadata/_custom_type_script = "uid://btjspdx3n2idx"
 
-[node name="GameBananaCaller" type="Node" parent="." unique_id=2011828712]
+[node name="GameBananaCaller" type="Node" parent="." unique_id=2011828712 node_paths=PackedStringArray("modlist")]
 script = ExtResource("3_pbw6q")
 itemtype = "Game"
 direction = "desc"
 page = 15
 fields = "version"
+modlist = NodePath("../Body/ModShower/MarginContainer/ScrollContainer/ModListContainer")
 
 [node name="RefreshModList" type="Timer" parent="." unique_id=252287845]
 autostart = true
 
 [node name="Body" type="VBoxContainer" parent="." unique_id=188482451]
 layout_mode = 1
-anchors_preset = 10
+anchors_preset = 15
 anchor_right = 1.0
-offset_bottom = 58.0
+anchor_bottom = 1.0
 grow_horizontal = 2
+grow_vertical = 2
 
 [node name="Title" type="Label" parent="Body" unique_id=799728007]
 layout_mode = 2
@@ -60,37 +62,79 @@ size_flags_horizontal = 0
 text = "open addon folder
 "
 
-[node name="ModList" type="VBoxContainer" parent="." unique_id=1434358145]
+[node name="HBoxContainer" type="HBoxContainer" parent="Body" unique_id=978842754]
+layout_mode = 2
+
+[node name="ModShower" type="Panel" parent="Body" unique_id=1998570807]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="Body/ModShower" unique_id=1416364919]
 layout_mode = 1
-anchors_preset = -1
-anchor_top = 0.88900006
+anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = 22.927979
 grow_horizontal = 2
-grow_vertical = 0
+grow_vertical = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="ScrollContainer" type="ScrollContainer" parent="Body/ModShower/MarginContainer" unique_id=1636112229]
+layout_mode = 2
+
+[node name="ModListContainer" type="HBoxContainer" parent="Body/ModShower/MarginContainer/ScrollContainer" unique_id=1497510279]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 8
+
+[node name="ModList" type="VBoxContainer" parent="Body" unique_id=1434358145]
+layout_mode = 2
 theme_override_constants/separation = 0
 
-[node name="Label" type="Label" parent="ModList" unique_id=1810079550]
+[node name="Label" type="Label" parent="Body/ModList" unique_id=1810079550]
 layout_mode = 2
 size_flags_vertical = 0
 text = "Installed Mods"
 
-[node name="ModList" type="Label" parent="ModList" unique_id=1190598032]
+[node name="ModList" type="Label" parent="Body/ModList" unique_id=1190598032]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 1
 text = "fzefhezfh"
 
-[node name="Httpcall" type="Button" parent="." unique_id=453891390]
+[node name="SpinBox" type="SpinBox" parent="." unique_id=1792850016]
 layout_mode = 0
-offset_left = 491.0
-offset_top = 198.0
-offset_right = 844.0
-offset_bottom = 265.0
-text = "http call"
+offset_left = 1042.0
+offset_top = 555.0
+offset_right = 1128.5
+offset_bottom = 586.0
+min_value = 1.0
+value = 1.0
+rounded = true
+
+[node name="Label" type="Label" parent="SpinBox" unique_id=1644612222]
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_left = -51.0
+offset_right = -13.0
+grow_vertical = 2
+text = "Page"
+
+[node name="Httpcall" type="Button" parent="." unique_id=453891390]
+visible = false
+layout_mode = 0
+offset_left = 534.0
+offset_top = 551.0
+offset_right = 683.0
+offset_bottom = 618.0
+text = "Browse mods"
 
 [connection signal="profile_loaded" from="SaveFile" to="." method="_on_save_file_profile_loaded"]
 [connection signal="timeout" from="RefreshModList" to="." method="_on_refresh_mod_list_timeout"]
 [connection signal="pressed" from="Body/AddonFolder" to="." method="_on_addon_folder_pressed"]
+[connection signal="value_changed" from="SpinBox" to="GameBananaCaller" method="_on_spin_box_value_changed"]
 [connection signal="pressed" from="Httpcall" to="GameBananaCaller" method="_on_httpcall_pressed"]

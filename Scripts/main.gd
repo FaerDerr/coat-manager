@@ -8,7 +8,6 @@ func _ready() -> void:
 		ProfileManager.manager.clear_save()
 	else:
 		ProfileManager.manager.startup()
-	
 
 
 func _on_save_file_profile_loaded() -> void:

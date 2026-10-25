@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://crmrov1md4e5b"]
+
+[ext_resource type="Script" uid="uid://cmw2frp2kkg75" path="res://Scenes/UIComponents/mod_box.gd" id="1_2m3ob"]
+[ext_resource type="Texture2D" uid="uid://csf6xi8ch6h6g" path="res://icon.svg" id="1_d3i08"]
+
+[node name="ModBox" type="Panel" unique_id=1349322879]
+custom_minimum_size = Vector2(256, 384)
+offset_right = 256.0
+offset_bottom = 384.0
+size_flags_horizontal = 0
+size_flags_vertical = 0
+script = ExtResource("1_2m3ob")
+
+[node name="Panel" type="MarginContainer" parent="." unique_id=2093034037]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel" unique_id=1556987788]
+layout_mode = 2
+
+[node name="Name" type="Label" parent="Panel/VBoxContainer" unique_id=70315975]
+unique_name_in_owner = true
+layout_mode = 2
+text = "MOD NAME"
+text_overrun_behavior = 3
+
+[node name="Icon" type="TextureRect" parent="Panel/VBoxContainer" unique_id=204126828]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 2
+size_flags_vertical = 3
+texture = ExtResource("1_d3i08")
+stretch_mode = 3
+
+[node name="Desc" type="Label" parent="Panel/VBoxContainer" unique_id=1023313224]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_vertical = 3
+text = "Description Description Description Description Description Description Description Description Description Description Description Description Description Description Description Description Description "
+autowrap_mode = 3
+text_overrun_behavior = 6
+
+[node name="Download" type="Button" parent="Panel/VBoxContainer" unique_id=1290938089]
+layout_mode = 2
+text = "Download Mod"
+
+[connection signal="pressed" from="Panel/VBoxContainer/Download" to="." method="_on_download_pressed"]
