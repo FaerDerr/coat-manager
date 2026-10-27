@@ -30,6 +30,8 @@ func unsetup_modding(path):
 	var sane_file = FileAccess.open("res://Files/sane_gameinfo.gi", FileAccess.READ)
 	var temp_save_file = FileAccess.open(path, FileAccess.WRITE)
 	temp_save_file.store_string(sane_file.get_as_text())
+	ProfileManager.manager.profile.is_modded = false
+	ProfileManager.manager.save()
 
 func setup_modding(path):
 	var mod_file = FileAccess.open("res://Files/moded_gameinfo.gi", FileAccess.READ)
@@ -39,6 +41,8 @@ func setup_modding(path):
 	if grab_addon_folder() == "":
 		DirAccess.make_dir_absolute(get_addon_path())
 	ProfileManager.manager.profile.addon_path = get_addon_path()
+	ProfileManager.manager.profile.is_modded = true
+	ProfileManager.manager.save()
 
 
 func _on_setup_pressed() -> void:

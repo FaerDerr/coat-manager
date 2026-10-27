@@ -2,9 +2,7 @@ extends Control
 class_name ModBox
 
 var modid : int
-var download_url : String
-var is_downloading : bool = false
-var is_done : bool = false
+var pakid : int
 
 func start(mod_id:int):
 	modid = mod_id
@@ -54,13 +52,13 @@ func request_download(link,idx):
 	var request = http.request(link)
 	if request != OK : push_error("Http request fail")
 	
+	print(" --------------------- ")
 	print("download START")
 
 func _http_download_complete(result,_response_code,_headers,_body):
 	if result != OK : push_error("DOWNLOAD FAILED")
-	FileManager.file_manager.download_done()
 	print("download DONE")
-	
+	FileManager.file_manager.download_done(modid)
 
 func request_mod(item_type : String, item_id:int, item_fields:String):
 	var url := "https://api.gamebanana.com/Core/Item/Data?itemtype=" + item_type
@@ -85,5 +83,4 @@ func grab_files():
 	call_url(url,http_request_grab_files_complete)
 
 func _on_download_pressed() -> void:
-	is_downloading = true
 	grab_files()
