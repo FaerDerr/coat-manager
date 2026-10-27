@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://btjspdx3n2idx" path="res://Globals/SaveFile.gd" id="1_idj7w"]
 [ext_resource type="PackedScene" uid="uid://bc0r6afr7yjvl" path="res://Scenes/UIComponents/PathBrowser.tscn" id="1_r150o"]
 [ext_resource type="Script" uid="uid://1agkor6iihhx" path="res://Scripts/main.gd" id="1_rgh2o"]
+[ext_resource type="Script" uid="uid://m6r0b5832h3q" path="res://Scripts/CSharp/CSharpDebugTest.cs" id="2_jw32o"]
 [ext_resource type="PackedScene" uid="uid://bmg6pxd8j3oqh" path="res://Scenes/UIComponents/setup_modding.tscn" id="3_kln2b"]
 [ext_resource type="Script" uid="uid://cgqowglyag6m8" path="res://Scripts/game_banana_caller.gd" id="3_pbw6q"]
 [ext_resource type="Script" uid="uid://g8br7eeo6dvy" path="res://Scripts/file_manager.gd" id="4_v1gob"]
@@ -15,6 +16,9 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_rgh2o")
+
+[node name="CSDT" type="Node" parent="." unique_id=866867546]
+script = ExtResource("2_jw32o")
 
 [node name="SaveFile" type="Node" parent="." unique_id=2053210403]
 script = ExtResource("1_idj7w")
