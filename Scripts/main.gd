@@ -2,12 +2,17 @@ extends Control
 class_name MainTest
 
 @export var clear_save_start : bool
+@export var clear_installed_mods : bool 
 
 func _ready() -> void:
 	if clear_save_start : 
 		ProfileManager.manager.clear_save()
 	else:
 		ProfileManager.manager.startup()
+	
+	if clear_installed_mods:
+		ProfileManager.manager.profile.installed_mods = {}
+		ProfileManager.manager.save()
 
 
 func _on_save_file_profile_loaded() -> void:

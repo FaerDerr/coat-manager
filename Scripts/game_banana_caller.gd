@@ -18,8 +18,7 @@ var mod_id_array = []
 
 
 func _ready() -> void:
-	if not Engine.is_editor_hint():
-		request_new()
+	if not Engine.is_editor_hint(): request_new()
 
 func request_new():
 	var url = "https://api.gamebanana.com/Core/List/New"
