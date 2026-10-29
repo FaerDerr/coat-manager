@@ -52,4 +52,15 @@ func save() -> String:
 
 func check_for_existing_profile() -> bool:
 	return FileAccess.file_exists("user://profile.save")
-	
+
+static func add_mod_entry(modid):
+	if manager.profile.installed_mods.has(modid):return
+	manager.profile.installed_mods[modid] = {}
+	manager.profile.installed_mods[modid]["paks"] = []
+	manager.profile.installed_mods[modid]["old_names"] = []
+	manager.profile.installed_mods[modid]["installed"] = false
+	manager.save()
+
+static func register_old_names(modid,names):
+	manager.profile.installed_mods[modid]["old_names"] = names
+	manager.save()
