@@ -2,6 +2,12 @@
 
 [ext_resource type="Script" uid="uid://cmw2frp2kkg75" path="res://Scenes/UIComponents/mod_box.gd" id="1_2m3ob"]
 [ext_resource type="Texture2D" uid="uid://csf6xi8ch6h6g" path="res://icon.svg" id="1_d3i08"]
+[ext_resource type="Shader" uid="uid://cvr22ckum28hu" path="res://Scenes/UIComponents/Blur.gdshader" id="3_4ft6t"]
+[ext_resource type="Script" uid="uid://pkyqllh8u8dj" path="res://Scenes/UIComponents/nsfw.gd" id="3_7eru0"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_81qoi"]
+shader = ExtResource("3_4ft6t")
+shader_parameter/blur_amount = 4.50000021375
 
 [node name="ModBox" type="Panel" unique_id=1349322879]
 custom_minimum_size = Vector2(256, 384)
@@ -32,24 +38,72 @@ layout_mode = 2
 text = "MOD NAME"
 text_overrun_behavior = 3
 
-[node name="Icon" type="TextureRect" parent="Panel/VBoxContainer" unique_id=204126828]
+[node name="Content" type="Control" parent="Panel/VBoxContainer" unique_id=1659493149]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Icon" type="TextureRect" parent="Panel/VBoxContainer/Content" unique_id=204126828]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(128, 128)
-layout_mode = 2
+layout_mode = 0
+offset_top = 4.0
+offset_right = 248.0
+offset_bottom = 157.0
 size_flags_vertical = 3
 texture = ExtResource("1_d3i08")
 
-[node name="Desc" type="Label" parent="Panel/VBoxContainer" unique_id=1023313224]
+[node name="Desc" type="Label" parent="Panel/VBoxContainer/Content" unique_id=1023313224]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(64, 64)
-layout_mode = 2
+layout_mode = 0
+offset_top = 161.0
+offset_right = 248.0
+offset_bottom = 314.0
 size_flags_vertical = 3
 text = "Description Description Description Description Description Description Description Description Description Description Description Description Description Description Description Description Description "
 autowrap_mode = 3
 text_overrun_behavior = 6
 
-[node name="Download" type="Button" parent="Panel/VBoxContainer" unique_id=1290938089]
-layout_mode = 2
+[node name="Download" type="Button" parent="Panel/VBoxContainer/Content" unique_id=1290938089]
+layout_mode = 0
+offset_top = 318.0
+offset_right = 248.0
+offset_bottom = 349.0
 text = "Download Mod"
 
-[connection signal="pressed" from="Panel/VBoxContainer/Download" to="." method="_on_download_pressed"]
+[node name="NSFW" type="Panel" parent="Panel/VBoxContainer/Content" unique_id=43549705]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("3_7eru0")
+
+[node name="Blur" type="ColorRect" parent="Panel/VBoxContainer/Content/NSFW" unique_id=1612346011]
+material = SubResource("ShaderMaterial_81qoi")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Button" type="Button" parent="Panel/VBoxContainer/Content/NSFW" unique_id=970712404]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -49.5
+offset_top = -15.5
+offset_right = 49.5
+offset_bottom = 15.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "Show NSFW"
+
+[connection signal="pressed" from="Panel/VBoxContainer/Content/Download" to="." method="_on_download_pressed"]
+[connection signal="pressed" from="Panel/VBoxContainer/Content/NSFW/Button" to="Panel/VBoxContainer/Content/NSFW" method="_on_button_pressed"]
