@@ -1,0 +1,184 @@
+{
+	"categories": [
+		{
+			"uuid": "fea62956-bf08-4860-b2fb-595442e8a73e",
+			"title": "Default Task",
+			"color": "569eff"
+		},
+		{
+			"uuid": "ae6d321c-433c-4d2e-b786-95c1e5b14b82",
+			"title": "Bug (Non-critical)",
+			"color": "e6bc19"
+		},
+		{
+			"uuid": "1c7ec9ae-8c00-4ab4-acda-12318695c8d4",
+			"title": "Bug (Critical)",
+			"color": "fe1414"
+		},
+		{
+			"uuid": "a2220ac7-2713-4836-af47-1b0d3e38a14c",
+			"title": "UI/UX",
+			"color": "21f609"
+		},
+		{
+			"uuid": "2da39df9-af56-4ef4-a881-0d3807ab6b0f",
+			"title": "Could Be Done",
+			"color": "d310d0"
+		}
+	],
+	"stages": [
+		{
+			"uuid": "fefa06f3-6d03-46d0-a8be-e5a6c10d3cb9",
+			"title": "Todo Tasks - BETA RELEASE",
+			"tasks": [
+				"07b688d7-1b6d-4e17-b6b8-31d6513a95a4",
+				"34c9ce65-7e8c-4256-9373-955948343ac4",
+				"175bf729-c8aa-4647-a6e5-2ec86974e018",
+				"92d2353e-8ba4-43a5-8447-1d8da91a1244",
+				"fd43f736-d6be-4e13-9777-1cd4ed007c37"
+			]
+		},
+		{
+			"uuid": "fabe5f7c-3f00-45f1-a0e3-7784d946cff1",
+			"title": "Bugs (MAKE AN ISSUE ON GITHUB)",
+			"tasks": [
+				"aa6e61ad-da6b-415b-b7e6-b97bf8b20097",
+				"bfdad894-14bb-4500-8a32-47848acff400"
+			]
+		},
+		{
+			"uuid": "d7db8ffc-a7ac-413b-8041-49dc5e6061f6",
+			"title": "Ideas, Bonus tasks",
+			"tasks": [
+				"2ab62564-8fd3-4c29-b8f3-168e7b4dcfc2"
+			]
+		},
+		{
+			"uuid": "f68c5a3c-a201-4962-9dd6-a9c4d0192758",
+			"title": "Done in current version",
+			"tasks": []
+		}
+	],
+	"tasks": [
+		{
+			"uuid": "aa6e61ad-da6b-415b-b7e6-b97bf8b20097",
+			"title": "File renaming bug (weird behaviour, bad saving)",
+			"description": "",
+			"category": "1c7ec9ae-8c00-4ab4-acda-12318695c8d4",
+			"steps": []
+		},
+		{
+			"uuid": "07b688d7-1b6d-4e17-b6b8-31d6513a95a4",
+			"title": "Working layout",
+			"description": "This task being done will mark the BETA release of COAT.",
+			"category": "fea62956-bf08-4860-b2fb-595442e8a73e",
+			"steps": [
+				{
+					"details": "Integrate modbox to maquette",
+					"done": false
+				},
+				{
+					"details": "allow filtering of modboxes",
+					"done": false
+				},
+				{
+					"details": "Allow searching for specific mods",
+					"done": false
+				},
+				{
+					"details": "Blur NSFW",
+					"done": false
+				},
+				{
+					"details": "Launch From COAT",
+					"done": false
+				}
+			]
+		},
+		{
+			"uuid": "2ab62564-8fd3-4c29-b8f3-168e7b4dcfc2",
+			"title": "Automatic search for deadlock folder",
+			"description": "OS dependent. Support for windows & linux\n",
+			"category": "2da39df9-af56-4ef4-a881-0d3807ab6b0f",
+			"steps": []
+		},
+		{
+			"uuid": "34c9ce65-7e8c-4256-9373-955948343ac4",
+			"title": "Blur NSFW mods",
+			"description": "",
+			"category": "a2220ac7-2713-4836-af47-1b0d3e38a14c",
+			"steps": [
+				{
+					"details": "Blur shader",
+					"done": false
+				},
+				{
+					"details": "\"Hide NSFW mods\" Option",
+					"done": false
+				},
+				{
+					"details": "\"Don't Blur NSFW Mods\" Option\n",
+					"done": false
+				}
+			]
+		},
+		{
+			"uuid": "175bf729-c8aa-4647-a6e5-2ec86974e018",
+			"title": "Launch Deadlock from COAT",
+			"description": "",
+			"category": "a2220ac7-2713-4836-af47-1b0d3e38a14c",
+			"steps": [
+				{
+					"details": "Launch with mods",
+					"done": false
+				},
+				{
+					"details": "Launch Without",
+					"done": false
+				}
+			]
+		},
+		{
+			"uuid": "92d2353e-8ba4-43a5-8447-1d8da91a1244",
+			"title": "Auto Update mods",
+			"description": "Check for installed version of the mod, check online version on gamebanana, redownload if differs",
+			"category": "a2220ac7-2713-4836-af47-1b0d3e38a14c",
+			"steps": []
+		},
+		{
+			"uuid": "fd43f736-d6be-4e13-9777-1cd4ed007c37",
+			"title": "Select Files to be downloaded",
+			"description": "In case there's multiple files to be downloaded in the mod, select manually those you want to download\n",
+			"category": "a2220ac7-2713-4836-af47-1b0d3e38a14c",
+			"steps": [
+				{
+					"details": "OPTIONAL : Automatically uncheck READMEs",
+					"done": false
+				}
+			]
+		},
+		{
+			"uuid": "bfdad894-14bb-4500-8a32-47848acff400",
+			"title": "Revamp Profile Saving Structure",
+			"description": "That's for ease of readability. \nNOW : Single line, hard to read but easy to parse.\nTHEN : Multiline, easy to read but harder to parse.",
+			"category": "1c7ec9ae-8c00-4ab4-acda-12318695c8d4",
+			"steps": []
+		}
+	],
+	"layout": {
+		"columns": [
+			[
+				"fefa06f3-6d03-46d0-a8be-e5a6c10d3cb9"
+			],
+			[
+				"fabe5f7c-3f00-45f1-a0e3-7784d946cff1"
+			],
+			[
+				"d7db8ffc-a7ac-413b-8041-49dc5e6061f6"
+			],
+			[
+				"f68c5a3c-a201-4962-9dd6-a9c4d0192758"
+			]
+		]
+	}
+}
