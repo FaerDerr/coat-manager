@@ -141,7 +141,7 @@
 		{
 			"uuid": "92d2353e-8ba4-43a5-8447-1d8da91a1244",
 			"title": "Auto Update mods",
-			"description": "Check for installed version of the mod, check online version on gamebanana, redownload if differs",
+			"description": "Check for installed version of the mod, check online version on gamebanana, Ask user to update if differs",
 			"category": "a2220ac7-2713-4836-af47-1b0d3e38a14c",
 			"steps": []
 		},
