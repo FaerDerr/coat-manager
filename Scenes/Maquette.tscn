@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://qhy4j7qm62yn"]
 
+[ext_resource type="Script" uid="uid://b43502vf2b00t" path="res://Scenes/maquette.gd" id="1_hly1u"]
 [ext_resource type="Texture2D" uid="uid://csf6xi8ch6h6g" path="res://icon.svg" id="1_s2v7e"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_81qoi"]
@@ -18,6 +19,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_hly1u")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=581319325]
 layout_mode = 1
@@ -54,13 +56,13 @@ text = "     Coat Mod Manager"
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="Button" type="Button" parent="MainContainer/CoatButtons" unique_id=2140149776]
+[node name="L_Wmods" type="Button" parent="MainContainer/CoatButtons" unique_id=2140149776]
 custom_minimum_size = Vector2(50, 0)
 custom_maximum_size = Vector2(200, -1)
 layout_mode = 2
 text = "Launch without mods"
 
-[node name="Button2" type="Button" parent="MainContainer/CoatButtons" unique_id=517315140]
+[node name="L_mods" type="Button" parent="MainContainer/CoatButtons" unique_id=517315140]
 custom_minimum_size = Vector2(50, 0)
 custom_maximum_size = Vector2(200, -1)
 layout_mode = 2
@@ -285,3 +287,6 @@ custom_minimum_size = Vector2(200, 200)
 custom_maximum_size = Vector2(200, 200)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_gn2iv")
+
+[connection signal="pressed" from="MainContainer/CoatButtons/L_Wmods" to="." method="_on_l_wmods_pressed"]
+[connection signal="pressed" from="MainContainer/CoatButtons/L_mods" to="." method="_on_l_mods_pressed"]
