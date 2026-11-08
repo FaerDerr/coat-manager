@@ -10,7 +10,7 @@ func setup(filelist : Dictionary):
 		if filelist[i].keys().has("_sDescription"):
 			inst.setfile(filelist[i]["_sFile"], filelist[i]["_sDescription"])
 		else:
-			inst.setfile(filelist[i]["_sFile"], "No description found")
+			inst.setfile(filelist[i]["_sFile"], "")
 		
 		%List.add_child(inst)
 	show()

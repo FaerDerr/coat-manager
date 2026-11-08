@@ -20,6 +20,12 @@ func setfile(file_name : String, file_desc : String):
 	filedesc = file_desc
 	%FileName.text = filename
 	%FileDesc.text = filedesc
+	
+	if filedesc == "":
+		%FileDesc.modulate = Color.GRAY
+		%FileDesc.text = "No description found"
+	else:
+		%FileDesc.modulate = Color.WHITE
 
 func _on_check_toggled(toggled_on: bool) -> void:
 	is_checked = toggled_on
