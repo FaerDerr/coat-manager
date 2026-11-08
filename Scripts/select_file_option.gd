@@ -5,7 +5,7 @@ class_name SelectFileOption
 
 var is_checked : bool = false
 var filename : String = ""
-
+var filedesc : String = ""
 ## called when instancing the class to show the user
 ## that previously that file was checked on download
 func setcheck(is_on : bool):
@@ -15,9 +15,11 @@ func setcheck(is_on : bool):
 ## called when instancing the class to show the user
 ## that previously that file was checked on download
 ## AND when creating it at download
-func setfile(file_name : String):
+func setfile(file_name : String, file_desc : String):
 	filename = file_name
+	filedesc = file_desc
 	%FileName.text = filename
+	%FileDesc.text = filedesc
 
 func _on_check_toggled(toggled_on: bool) -> void:
 	is_checked = toggled_on

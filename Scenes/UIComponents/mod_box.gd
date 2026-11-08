@@ -35,19 +35,18 @@ func _http_request_img_complete(_result,_response_code,_headers,body):
 func http_request_grab_files_complete(_result,_res_code,_head,body):
 	var json = JSON.new()
 	json.parse(body.get_string_from_utf8())
-	var rep = json.get_data()
+	var rep = json.get_data()[0] # for some reason, it's an array
 	if rep.size() > 1:
-		var inst = file_found_online_scene.instantiate()
+		var inst = load(file_found_online_scene).instantiate()
 		add_child(inst)
 		inst.setup(rep)
-	else:
-		rep = rep[0] # for some reason, it's an array
+		inst.popup()
 	
-	var idx:int=0
-	for file in rep.keys():
-		request_download(rep[file]["_sDownloadUrl"],idx)
-		idx += 1
-		return
+	#var idx:int=0
+	#for file in rep.keys():
+		#request_download(rep[file]["_sDownloadUrl"],idx)
+		#idx += 1
+		#return
 
 func request_download(link,idx):
 	print(link)

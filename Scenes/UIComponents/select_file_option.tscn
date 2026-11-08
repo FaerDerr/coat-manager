@@ -6,10 +6,18 @@
 script = ExtResource("1_fmdy6")
 
 [node name="Check" type="CheckBox" parent="." unique_id=2059058479]
+unique_name_in_owner = true
 layout_mode = 2
 
 [node name="FileName" type="Label" parent="." unique_id=1070807290]
+unique_name_in_owner = true
+modulate = Color(0.48857927, 1, 0.55003625, 1)
 layout_mode = 2
 text = "file_to_be_selected_name"
+
+[node name="FileDesc" type="Label" parent="." unique_id=651606286]
+unique_name_in_owner = true
+layout_mode = 2
+text = "file_description"
 
 [connection signal="toggled" from="Check" to="." method="_on_check_toggled"]
