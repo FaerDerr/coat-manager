@@ -32,17 +32,13 @@
 			"title": "Todo Tasks - BETA RELEASE",
 			"tasks": [
 				"07b688d7-1b6d-4e17-b6b8-31d6513a95a4",
-				"34c9ce65-7e8c-4256-9373-955948343ac4",
-				"175bf729-c8aa-4647-a6e5-2ec86974e018",
-				"92d2353e-8ba4-43a5-8447-1d8da91a1244",
-				"fd43f736-d6be-4e13-9777-1cd4ed007c37"
+				"92d2353e-8ba4-43a5-8447-1d8da91a1244"
 			]
 		},
 		{
 			"uuid": "fabe5f7c-3f00-45f1-a0e3-7784d946cff1",
 			"title": "Bugs (MAKE AN ISSUE ON GITHUB)",
 			"tasks": [
-				"aa6e61ad-da6b-415b-b7e6-b97bf8b20097",
 				"bfdad894-14bb-4500-8a32-47848acff400"
 			]
 		},
@@ -56,7 +52,12 @@
 		{
 			"uuid": "f68c5a3c-a201-4962-9dd6-a9c4d0192758",
 			"title": "Done in current version",
-			"tasks": []
+			"tasks": [
+				"34c9ce65-7e8c-4256-9373-955948343ac4",
+				"175bf729-c8aa-4647-a6e5-2ec86974e018",
+				"fd43f736-d6be-4e13-9777-1cd4ed007c37",
+				"aa6e61ad-da6b-415b-b7e6-b97bf8b20097"
+			]
 		}
 	],
 	"tasks": [
@@ -83,15 +84,15 @@
 				},
 				{
 					"details": "Allow searching for specific mods",
-					"done": false
+					"done": true
 				},
 				{
 					"details": "Blur NSFW",
-					"done": false
+					"done": true
 				},
 				{
 					"details": "Launch From COAT",
-					"done": false
+					"done": true
 				}
 			]
 		},
@@ -110,15 +111,15 @@
 			"steps": [
 				{
 					"details": "Blur shader",
-					"done": false
+					"done": true
 				},
 				{
 					"details": "\"Hide NSFW mods\" Option",
-					"done": false
+					"done": true
 				},
 				{
 					"details": "\"Don't Blur NSFW Mods\" Option\n",
-					"done": false
+					"done": true
 				}
 			]
 		},
@@ -130,18 +131,18 @@
 			"steps": [
 				{
 					"details": "Launch with mods",
-					"done": false
+					"done": true
 				},
 				{
 					"details": "Launch Without",
-					"done": false
+					"done": true
 				}
 			]
 		},
 		{
 			"uuid": "92d2353e-8ba4-43a5-8447-1d8da91a1244",
 			"title": "Auto Update mods",
-			"description": "Check for installed version of the mod, check online version on gamebanana, Ask user to update if differs",
+			"description": "Check for installed version of the mod, check online version on gamebanana, redownload if differs",
 			"category": "a2220ac7-2713-4836-af47-1b0d3e38a14c",
 			"steps": []
 		},
@@ -153,7 +154,7 @@
 			"steps": [
 				{
 					"details": "OPTIONAL : Automatically uncheck READMEs",
-					"done": false
+					"done": true
 				}
 			]
 		},

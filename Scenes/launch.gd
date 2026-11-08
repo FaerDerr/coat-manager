@@ -13,7 +13,6 @@ func _on_no_mods_start_pressed():
 	%SetupModding.unsetup_modding(grab_game_info())
 	OS.execute(applicationpath,[])
 
-
 func _on_mods_start_pressed():
 	if applicationpath == "":
 		applicationpath = ProfileManager.manager.profile.installation_folder_path + "/game/bin/win64/deadlock.exe"
