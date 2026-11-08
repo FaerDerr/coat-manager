@@ -7,13 +7,13 @@ class_name ModSetupper
 @export var unsetup_button : Button
 
 func grab_game_info() -> String:
-	var inst_folder : String = ProfileManager.manager.profile.installation_folder_path
+	var inst_folder : String = ProfileManager.profile.installation_folder_path
 	var game_info_path : String = inst_folder+"/game/citadel/gameinfo.gi"
 	assert(FileAccess.file_exists(game_info_path), "NO GAME INFO FOUND, CHECK FOLDER")
 	return game_info_path
 
 func get_addon_path() -> String:
-	var inst_folder : String = ProfileManager.manager.profile.installation_folder_path
+	var inst_folder : String = ProfileManager.profile.installation_folder_path
 	var addons_path : String = inst_folder+"/game/citadel/addons"
 	return addons_path
 
@@ -30,7 +30,7 @@ func unsetup_modding(path):
 	var sane_file = FileAccess.open("res://Files/sane_gameinfo.gi", FileAccess.READ)
 	var temp_save_file = FileAccess.open(path, FileAccess.WRITE)
 	temp_save_file.store_string(sane_file.get_as_text())
-	ProfileManager.manager.profile.is_modded = false
+	ProfileManager.profile.is_modded = false
 	ProfileManager.manager.save()
 
 func setup_modding(path):
@@ -40,8 +40,8 @@ func setup_modding(path):
 	
 	if grab_addon_folder() == "":
 		DirAccess.make_dir_absolute(get_addon_path())
-	ProfileManager.manager.profile.addon_path = get_addon_path()
-	ProfileManager.manager.profile.is_modded = true
+	ProfileManager.profile.addon_path = get_addon_path()
+	ProfileManager.profile.is_modded = true
 	ProfileManager.manager.save()
 
 
