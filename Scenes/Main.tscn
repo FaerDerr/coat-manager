@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://b4ynvqh70i2ri"]
 
-[ext_resource type="Script" uid="uid://btjspdx3n2idx" path="res://Globals/SaveFile.gd" id="1_idj7w"]
+[ext_resource type="Script" uid="uid://btjspdx3n2idx" path="res://Globals/ProfileManager.gd" id="1_idj7w"]
 [ext_resource type="PackedScene" uid="uid://bc0r6afr7yjvl" path="res://Scenes/UIComponents/PathBrowser.tscn" id="1_r150o"]
 [ext_resource type="Script" uid="uid://1agkor6iihhx" path="res://Scripts/main.gd" id="1_rgh2o"]
 [ext_resource type="Script" uid="uid://m6r0b5832h3q" path="res://Scripts/CSharp/Uncompressor.cs" id="2_jw32o"]
@@ -22,15 +22,15 @@ script = ExtResource("1_rgh2o")
 [node name="Uncompressor" type="Node" parent="." unique_id=866867546]
 script = ExtResource("2_jw32o")
 
-[node name="SaveFile" type="Node" parent="." unique_id=2053210403]
+[node name="ProfileManager" type="Node" parent="." unique_id=2053210403]
 script = ExtResource("1_idj7w")
 metadata/_custom_type_script = "uid://btjspdx3n2idx"
 
-[node name="GameBananaCaller" type="Node" parent="." unique_id=2011828712 node_paths=PackedStringArray("modlist")]
+[node name="GameBananaCaller" type="Node" parent="." unique_id=2011828712 node_paths=PackedStringArray("searchbar", "modlist")]
 script = ExtResource("3_pbw6q")
 itemtype = "Game"
+searchbar = NodePath("../Body/HBoxContainer/SearchBar")
 direction = "desc"
-page = 15
 fields = "version"
 modlist = NodePath("../Body/ModShower/MarginContainer/ScrollContainer/ModListContainer")
 
@@ -43,6 +43,11 @@ script = ExtResource("6_50glp")
 
 [node name="RefreshModList" type="Timer" parent="." unique_id=252287845]
 autostart = true
+
+[node name="LineEdit" type="LineEdit" parent="." unique_id=1223454211]
+layout_mode = 0
+offset_right = 1152.0
+offset_bottom = 31.0
 
 [node name="Body" type="VBoxContainer" parent="." unique_id=188482451]
 layout_mode = 1
@@ -91,14 +96,17 @@ saved_property = "installation_folder_path"
 unique_name_in_owner = true
 layout_mode = 2
 
-[node name="AddonFolder" type="Button" parent="Body" unique_id=912545166]
+[node name="HBoxContainer" type="HBoxContainer" parent="Body" unique_id=1694482395]
 layout_mode = 2
-size_flags_horizontal = 0
-text = "open addon folder
-"
 
-[node name="HBoxContainer" type="HBoxContainer" parent="Body" unique_id=978842754]
+[node name="SearchBar" type="LineEdit" parent="Body/HBoxContainer" unique_id=1533320677]
+custom_minimum_size = Vector2(512, 0)
 layout_mode = 2
+placeholder_text = "search for a deadlock mod"
+
+[node name="Search" type="Button" parent="Body/HBoxContainer" unique_id=1851039382]
+layout_mode = 2
+text = "search"
 
 [node name="ModShower" type="Panel" parent="Body" unique_id=1998570807]
 layout_mode = 2
@@ -142,10 +150,10 @@ text = "fzefhezfh"
 
 [node name="SpinBox" type="SpinBox" parent="." unique_id=1792850016]
 layout_mode = 0
-offset_left = 1042.0
-offset_top = 555.0
-offset_right = 1128.5
-offset_bottom = 586.0
+offset_left = 1048.0
+offset_top = 609.0
+offset_right = 1134.5
+offset_bottom = 640.0
 min_value = 1.0
 value = 1.0
 rounded = true
@@ -158,6 +166,30 @@ offset_left = -51.0
 offset_right = -13.0
 grow_vertical = 2
 text = "Page"
+
+[node name="GridContainer" type="GridContainer" parent="." unique_id=787347701]
+layout_mode = 0
+offset_left = 712.0
+offset_top = 41.0
+offset_right = 752.0
+offset_bottom = 81.0
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="GridContainer" unique_id=654459791]
+layout_mode = 2
+
+[node name="NoModsStart" type="Button" parent="GridContainer/HBoxContainer2" unique_id=729524025]
+layout_mode = 2
+text = "Start without mods"
+
+[node name="ModsStart" type="Button" parent="GridContainer/HBoxContainer2" unique_id=1453413475]
+layout_mode = 2
+text = "Start with mods (*number of mods)"
+
+[node name="AddonFolder" type="Button" parent="GridContainer" unique_id=912545166]
+layout_mode = 2
+size_flags_horizontal = 0
+text = "open addon folder
+"
 
 [node name="Httpcall" type="Button" parent="." unique_id=453891390]
 visible = false
@@ -182,12 +214,13 @@ layout_mode = 0
 offset_right = 8.0
 offset_bottom = 8.0
 
-[connection signal="profile_loaded" from="SaveFile" to="." method="_on_save_file_profile_loaded"]
+[connection signal="profile_loaded" from="ProfileManager" to="." method="_on_save_file_profile_loaded"]
 [connection signal="timeout" from="RefreshModList" to="." method="_on_refresh_mod_list_timeout"]
 [connection signal="pressed" from="Body/Launch/HBoxContainer2/NoModsStart" to="Body/Launch" method="_on_no_mods_start_pressed"]
 [connection signal="pressed" from="Body/Launch/HBoxContainer2/ModsStart" to="Body/Launch" method="_on_mods_start_pressed"]
 [connection signal="pressed" from="Body/AddonFolder" to="." method="_on_addon_folder_pressed"]
 [connection signal="value_changed" from="SpinBox" to="GameBananaCaller" method="_on_spin_box_value_changed"]
+[connection signal="pressed" from="GridContainer/AddonFolder" to="." method="_on_addon_folder_pressed"]
 [connection signal="pressed" from="Httpcall" to="GameBananaCaller" method="_on_httpcall_pressed"]
 [connection signal="pressed" from="Uncompress" to="FileManager" method="_on_uncompress_pressed"]
 [connection signal="pressed" from="ValidateMods" to="SlotManager" method="_on_validate_mods_pressed"]

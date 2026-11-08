@@ -1,18 +1,23 @@
 extends Control
 class_name ModBox
 
+
 var modid : int
 var pakid : int
+var is_nsfw : bool
+var file_found_online_scene = "res://Scenes/UIComponents/files_found.tscn"
 
 func start(mod_id:int):
 	modid = mod_id
-	request_mod("Mod", mod_id,"name,description,Preview().sSubFeedImageUrl()")
+	request_mod("Mod", mod_id,"name,description,Preview().sSubFeedImageUrl(),Nsfw().bIsNsfw()")
 
-func setup(modname:String, description:String, icon_url:String):
+func setup(modname:String, description:String, icon_url:String, nsfw:bool):
 	%Name.text = modname
 	%Desc.text = description
 	%Desc.tooltip_text = description
+	is_nsfw = nsfw
 	request_img(icon_url)
+	nsfwfilter()
 
 func call_url(url, connect_callable:Callable):
 	var http = HTTPRequest.new()
@@ -29,25 +34,29 @@ func _http_request_img_complete(_result,_response_code,_headers,body):
 	var text = ImageTexture.create_from_image(img)
 	%Icon.texture = text
 
+## now that we have all the info from the online files, we request a download
 func http_request_grab_files_complete(_result,_res_code,_head,body):
 	var json = JSON.new()
 	json.parse(body.get_string_from_utf8())
-	var rep = json.get_data()
-	rep = rep[0] # for some reason, it's an array
+	var rep = json.get_data()[0] # for some reason, it's an array
+	if rep.size() > 1:
+		var inst = load(file_found_online_scene).instantiate()
+		add_child(inst)
+		inst.setup(rep)
+		inst.popup()
 	
-	var idx:int=0
-	for file in rep.keys():
-		request_download(rep[file]["_sDownloadUrl"],idx)
-		idx += 1
-		return
-
+	#var idx:int=0
+	#for file in rep.keys():
+		#request_download(rep[file]["_sDownloadUrl"],idx)
+		#idx += 1
+		#return
 
 func request_download(link,idx):
 	print(link)
 	var http = HTTPRequest.new()
 	add_child(http)
 	http.request_completed.connect(_http_download_complete)
-	var path = ProfileManager.manager.profile.addon_path + "/temp" + str(idx)
+	var path = ProfileManager.profile.addon_path + "/temp" + str(idx)
 	http.set_download_file(path)
 	var request = http.request(link)
 	if request != OK : push_error("Http request fail")
@@ -71,7 +80,7 @@ func _http_request_mod_complete(_result, _response_code, _headers, body):
 	json.parse(body.get_string_from_utf8())
 	var rep = json.get_data()
 	#print(rep[0],rep[1],rep[2])
-	setup(rep[0],rep[1],rep[2])
+	setup(rep[0],rep[1],rep[2],rep[3])
 
 func request_img(url:String):
 	call_url(url, _http_request_img_complete)
@@ -84,3 +93,7 @@ func grab_files():
 
 func _on_download_pressed() -> void:
 	grab_files()
+
+func nsfwfilter():
+	if is_nsfw == true:
+		%NSFW.visible = true
