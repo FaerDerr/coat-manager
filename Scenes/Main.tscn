@@ -60,6 +60,17 @@ text = "COAT MOD MANAGER"
 layout_mode = 2
 text = "-------------------------------------------------------------------------------------------------------------------"
 
+[node name="HBoxContainer2" type="HBoxContainer" parent="Body" unique_id=654459791]
+layout_mode = 2
+
+[node name="NoModsStart" type="Button" parent="Body/HBoxContainer2" unique_id=729524025]
+layout_mode = 2
+text = "Start without mods"
+
+[node name="ModsStart" type="Button" parent="Body/HBoxContainer2" unique_id=1453413475]
+layout_mode = 2
+text = "Start with mods (*number of mods)"
+
 [node name="CustomPathBody" parent="Body" unique_id=2036661772 instance=ExtResource("1_r150o")]
 unique_name_in_owner = true
 layout_mode = 2
