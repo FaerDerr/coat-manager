@@ -47,7 +47,6 @@ func http_request_grab_files_complete(_result,_res_code,_head,body):
 	
 	ProfileManager.add_mod_entry(modid)
 	ProfileManager.profile.installed_mods[modid]["online_files"] = rep.keys()
-	print(rep)
 	
 	if rep.size() > 1:
 		var inst = load(file_found_online_scene).instantiate()
@@ -57,6 +56,7 @@ func http_request_grab_files_complete(_result,_res_code,_head,body):
 		inst.popup()
 		return
 	#else
+	print(rep.keys())
 	ProfileManager.profile.installed_mods[modid]["selected_online_files"] = rep.keys()
 	procede_downloads(rep)
 
@@ -93,7 +93,9 @@ func _http_request_mod_complete(_result, _response_code, _headers, body):
 	var json = JSON.new()
 	json.parse(body.get_string_from_utf8())
 	var rep = json.get_data()
-	#print(rep[0],rep[1],rep[2])
+	
+	if rep[0] == null : return
+	print(rep[0],rep[1],rep[2],rep[3])
 	setup(rep[0],rep[1],rep[2],rep[3])
 
 func request_img(url:String):
@@ -109,7 +111,7 @@ func grab_files():
 func _on_files_selected(files_selected : Array ):# [id, download url]
 	var files = []
 	var idx:int=0
-	print(files_selected)
+	#print(files_selected)
 	
 	for file in files_selected:
 		files.append(file[0]) 

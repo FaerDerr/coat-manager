@@ -22,7 +22,7 @@ func _on_confirmed() -> void:
 	for child in %List.get_children():
 		if child.is_checked:
 			files_ids.append([child.fileid, child.filedownload])
-	print(files_ids)
+	#print(files_ids)
 	if files_ids == [-1] : return
 	files_selected.emit(files_ids)
 	queue_free()
