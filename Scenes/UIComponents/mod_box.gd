@@ -1,12 +1,11 @@
 extends Control
 class_name ModBox
 
-
 var modid : int
-var pakid : int
 var is_nsfw : bool
 var file_found_online_scene = "res://Scenes/UIComponents/files_found.tscn"
 
+# ------------------------------------------------------------------------------ Integration
 func start(mod_id:int):
 	modid = mod_id
 	request_mod("Mod", mod_id,"name,description,Preview().sSubFeedImageUrl(),Nsfw().bIsNsfw()")
@@ -18,6 +17,12 @@ func setup(modname:String, description:String, icon_url:String, nsfw:bool):
 	is_nsfw = nsfw
 	request_img(icon_url)
 	nsfwfilter()
+
+func nsfwfilter():
+	if is_nsfw == true:
+		%NSFW.visible = true
+
+# ------------------------------------------------------------------------------ API CALLS
 
 func call_url(url, connect_callable:Callable):
 	var http = HTTPRequest.new()
@@ -39,17 +44,26 @@ func http_request_grab_files_complete(_result,_res_code,_head,body):
 	var json = JSON.new()
 	json.parse(body.get_string_from_utf8())
 	var rep = json.get_data()[0] # for some reason, it's an array
+	
+	ProfileManager.add_mod_entry(modid)
+	ProfileManager.profile.installed_mods[modid]["online_files"] = rep.keys()
+	print(rep)
+	
 	if rep.size() > 1:
 		var inst = load(file_found_online_scene).instantiate()
+		inst.connect("files_selected",_on_files_selected)
 		add_child(inst)
 		inst.setup(rep)
 		inst.popup()
-	
-	#var idx:int=0
-	#for file in rep.keys():
-		#request_download(rep[file]["_sDownloadUrl"],idx)
-		#idx += 1
-		#return
+		return
+	#else
+	ProfileManager.profile.installed_mods[modid]["selected_online_files"] = rep.keys()
+	procede_downloads(rep)
+
+func procede_downloads(rep):
+	var idx:int=0
+	for fileid in ProfileManager.profile.installed_mods[modid]["selected_online_files"]:
+		request_download(rep[fileid]["_sDownloadUrl"],idx)
 
 func request_download(link,idx):
 	print(link)
@@ -64,16 +78,16 @@ func request_download(link,idx):
 	print(" --------------------- ")
 	print("download START")
 
-func _http_download_complete(result,_response_code,_headers,_body):
-	if result != OK : push_error("DOWNLOAD FAILED")
-	print("download DONE")
-	FileManager.file_manager.download_done(modid)
-
 func request_mod(item_type : String, item_id:int, item_fields:String):
 	var url := "https://api.gamebanana.com/Core/Item/Data?itemtype=" + item_type
 	url += "&itemid=" + str(item_id)
 	url += "&fields=" + item_fields
 	call_url(url, _http_request_mod_complete)
+
+func _http_download_complete(result,_response_code,_headers,_body):
+	if result != OK : push_error("DOWNLOAD FAILED")
+	print("download DONE")
+	FileManager.file_manager.download_done(modid)
 
 func _http_request_mod_complete(_result, _response_code, _headers, body):
 	var json = JSON.new()
@@ -91,9 +105,18 @@ func grab_files():
 	url += "&fields=Files().aFiles()" 
 	call_url(url,http_request_grab_files_complete)
 
+# ------------------------------------------------------------------------------ SIGNALS
+func _on_files_selected(files_selected : Array ):# [id, download url]
+	var files = []
+	var idx:int=0
+	print(files_selected)
+	
+	for file in files_selected:
+		files.append(file[0]) 
+		request_download(file[1],idx)
+		idx+=1
+	
+	ProfileManager.profile.installed_mods[modid]["selected_online_files"] = files
+
 func _on_download_pressed() -> void:
 	grab_files()
-
-func nsfwfilter():
-	if is_nsfw == true:
-		%NSFW.visible = true

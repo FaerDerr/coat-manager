@@ -11,6 +11,7 @@ visible = true
 ok_button_text = "Select files"
 dialog_text = "
 "
+dialog_hide_on_ok = false
 script = ExtResource("1_fhakv")
 
 [node name="Panel" type="Panel" parent="." unique_id=297691238]

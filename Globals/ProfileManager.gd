@@ -54,9 +54,11 @@ func check_for_existing_profile() -> bool:
 	return FileAccess.file_exists("user://profile.save")
 
 static func add_mod_entry(modid):
-	if manager.profile.installed_mods.has(modid):return
-	manager.profile.installed_mods[modid] = {}
-	manager.profile.installed_mods[modid]["paks"] = []
-	#manager.profile.installed_mods[modid]["old_names"] = []
-	manager.profile.installed_mods[modid]["installed"] = false
+	if profile.installed_mods.has(modid):return
+	profile.installed_mods[modid] = {}
+	profile.installed_mods[modid]["online_files"] = [] ## all files found online
+	profile.installed_mods[modid]["selected_online_files"] = [] ## files selected by the user
+	#profile.installed_mods[modid]["paks"] = []
+	#profile.installed_mods[modid]["old_names"] = []
+	#profile.installed_mods[modid]["installed"] = false
 	manager.save()

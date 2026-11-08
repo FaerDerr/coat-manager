@@ -6,6 +6,9 @@ class_name SelectFileOption
 var is_checked : bool = false
 var filename : String = ""
 var filedesc : String = ""
+var fileid : int = -1 ## special id given by gamebanana
+var filedownload : String = ""
+
 ## called when instancing the class to show the user
 ## that previously that file was checked on download
 func setcheck(is_on : bool):
