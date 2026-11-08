@@ -3,16 +3,19 @@ class_name ModBox
 
 var modid : int
 var pakid : int
+var is_nsfw : bool
 
 func start(mod_id:int):
 	modid = mod_id
-	request_mod("Mod", mod_id,"name,description,Preview().sSubFeedImageUrl()")
+	request_mod("Mod", mod_id,"name,description,Preview().sSubFeedImageUrl(),Nsfw().bIsNsfw()")
 
-func setup(modname:String, description:String, icon_url:String):
+func setup(modname:String, description:String, icon_url:String, nsfw:bool):
 	%Name.text = modname
 	%Desc.text = description
 	%Desc.tooltip_text = description
+	is_nsfw = nsfw
 	request_img(icon_url)
+	nsfwfilter()
 
 func call_url(url, connect_callable:Callable):
 	var http = HTTPRequest.new()
@@ -71,7 +74,7 @@ func _http_request_mod_complete(_result, _response_code, _headers, body):
 	json.parse(body.get_string_from_utf8())
 	var rep = json.get_data()
 	#print(rep[0],rep[1],rep[2])
-	setup(rep[0],rep[1],rep[2])
+	setup(rep[0],rep[1],rep[2],rep[3])
 
 func request_img(url:String):
 	call_url(url, _http_request_img_complete)
@@ -84,3 +87,8 @@ func grab_files():
 
 func _on_download_pressed() -> void:
 	grab_files()
+
+func nsfwfilter():
+	if is_nsfw == true:
+		%NSFW.visible = true
+	return
