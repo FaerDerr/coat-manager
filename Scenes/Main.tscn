@@ -198,6 +198,7 @@ offset_bottom = 8.0
 
 [connection signal="profile_loaded" from="ProfileManager" to="." method="_on_save_file_profile_loaded"]
 [connection signal="timeout" from="RefreshModList" to="." method="_on_refresh_mod_list_timeout"]
+[connection signal="pressed" from="Body/HBoxContainer/Search" to="GameBananaCaller" method="_on_search_pressed"]
 [connection signal="value_changed" from="SpinBox" to="GameBananaCaller" method="_on_spin_box_value_changed"]
 [connection signal="pressed" from="GridContainer/Launch/NoModsStart" to="GridContainer/Launch" method="_on_no_mods_start_pressed"]
 [connection signal="pressed" from="GridContainer/Launch/ModsStart" to="GridContainer/Launch" method="_on_mods_start_pressed"]

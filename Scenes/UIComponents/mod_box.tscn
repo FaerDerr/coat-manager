@@ -84,6 +84,7 @@ text = "Download Mod"
 
 [node name="NSFW" type="Panel" parent="Panel/VBoxContainer/Content" unique_id=43549705]
 unique_name_in_owner = true
+visible = false
 z_index = 50
 layout_mode = 1
 anchors_preset = 15
