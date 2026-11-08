@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://b4ynvqh70i2ri"]
 
-[ext_resource type="Script" uid="uid://btjspdx3n2idx" path="res://Globals/SaveFile.gd" id="1_idj7w"]
+[ext_resource type="Script" uid="uid://btjspdx3n2idx" path="res://Globals/ProfileManager.gd" id="1_idj7w"]
 [ext_resource type="PackedScene" uid="uid://bc0r6afr7yjvl" path="res://Scenes/UIComponents/PathBrowser.tscn" id="1_r150o"]
 [ext_resource type="Script" uid="uid://1agkor6iihhx" path="res://Scripts/main.gd" id="1_rgh2o"]
 [ext_resource type="Script" uid="uid://m6r0b5832h3q" path="res://Scripts/CSharp/Uncompressor.cs" id="2_jw32o"]
@@ -22,7 +22,7 @@ clear_installed_mods = true
 [node name="Uncompressor" type="Node" parent="." unique_id=866867546]
 script = ExtResource("2_jw32o")
 
-[node name="SaveFile" type="Node" parent="." unique_id=2053210403]
+[node name="ProfileManager" type="Node" parent="." unique_id=2053210403]
 script = ExtResource("1_idj7w")
 metadata/_custom_type_script = "uid://btjspdx3n2idx"
 
@@ -161,7 +161,7 @@ layout_mode = 0
 offset_right = 8.0
 offset_bottom = 8.0
 
-[connection signal="profile_loaded" from="SaveFile" to="." method="_on_save_file_profile_loaded"]
+[connection signal="profile_loaded" from="ProfileManager" to="." method="_on_save_file_profile_loaded"]
 [connection signal="timeout" from="RefreshModList" to="." method="_on_refresh_mod_list_timeout"]
 [connection signal="pressed" from="Body/AddonFolder" to="." method="_on_addon_folder_pressed"]
 [connection signal="value_changed" from="SpinBox" to="GameBananaCaller" method="_on_spin_box_value_changed"]

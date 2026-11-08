@@ -2,7 +2,7 @@ extends Node
 class_name ProfileManager
 
 static var manager : ProfileManager
-var profile : Profile
+static var profile : Profile
 
 signal profile_loaded
 
@@ -57,10 +57,6 @@ static func add_mod_entry(modid):
 	if manager.profile.installed_mods.has(modid):return
 	manager.profile.installed_mods[modid] = {}
 	manager.profile.installed_mods[modid]["paks"] = []
-	manager.profile.installed_mods[modid]["old_names"] = []
+	#manager.profile.installed_mods[modid]["old_names"] = []
 	manager.profile.installed_mods[modid]["installed"] = false
-	manager.save()
-
-static func register_old_names(modid,names):
-	manager.profile.installed_mods[modid]["old_names"] = names
 	manager.save()

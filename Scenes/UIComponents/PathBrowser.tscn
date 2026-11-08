@@ -4,7 +4,6 @@
 
 [node name="PathBrowser" type="HBoxContainer" unique_id=2036661772 node_paths=PackedStringArray("info_text_label", "path_edit_line_edit", "browse_button_button")]
 script = ExtResource("1_fofyb")
-saved_property = null
 info_text_label = NodePath("InfoText")
 path_edit_line_edit = NodePath("PathEdit")
 browse_button_button = NodePath("BrowseButton")

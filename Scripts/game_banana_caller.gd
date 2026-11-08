@@ -67,3 +67,5 @@ func _on_httpcall_pressed() -> void:
 func _on_spin_box_value_changed(value: float) -> void:
 	page = int(value)
 	request_new()
+	clear_list()
+	
