@@ -30,4 +30,4 @@ func _on_refresh_mod_list_timeout() -> void:
 	var path = ProfileManager.profile.addon_path
 	var dir = DirAccess.open(path)
 	%ModList.text = str(dir.get_files())
-	$Body/Launch/HBoxContainer2/ModsStart.text = "Launch with (%s) mods" %dir.get_files().size()
+	%ModsStart.text = "Launch with (%s) mods" %dir.get_files().size()
