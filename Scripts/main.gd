@@ -14,7 +14,6 @@ func _ready() -> void:
 		ProfileManager.manager.profile.installed_mods = {}
 		ProfileManager.manager.save()
 
-
 func _on_save_file_profile_loaded() -> void:
 	%CustomPathBody.path_edit_line_edit.text = ProfileManager.manager.profile.installation_folder_path
 	
@@ -31,3 +30,4 @@ func _on_refresh_mod_list_timeout() -> void:
 	var path = ProfileManager.manager.profile.addon_path
 	var dir = DirAccess.open(path)
 	%ModList.text = str(dir.get_files())
+	$Body/Launch/HBoxContainer2/ModsStart.text = "Launch with (%s) mods" %dir.get_files().size()
