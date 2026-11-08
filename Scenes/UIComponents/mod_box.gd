@@ -97,4 +97,3 @@ func _on_download_pressed() -> void:
 func nsfwfilter():
 	if is_nsfw == true:
 		%NSFW.visible = true
-	return
