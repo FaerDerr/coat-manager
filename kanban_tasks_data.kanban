@@ -38,15 +38,13 @@
 		{
 			"uuid": "fabe5f7c-3f00-45f1-a0e3-7784d946cff1",
 			"title": "Bugs (MAKE AN ISSUE ON GITHUB)",
-			"tasks": [
-				"bfdad894-14bb-4500-8a32-47848acff400"
-			]
+			"tasks": []
 		},
 		{
 			"uuid": "d7db8ffc-a7ac-413b-8041-49dc5e6061f6",
 			"title": "Ideas, Bonus tasks",
 			"tasks": [
-				"2ab62564-8fd3-4c29-b8f3-168e7b4dcfc2"
+				"e4aae8dd-453b-494d-a8c2-ddda5f6e35c8"
 			]
 		},
 		{
@@ -56,7 +54,10 @@
 				"34c9ce65-7e8c-4256-9373-955948343ac4",
 				"175bf729-c8aa-4647-a6e5-2ec86974e018",
 				"fd43f736-d6be-4e13-9777-1cd4ed007c37",
-				"aa6e61ad-da6b-415b-b7e6-b97bf8b20097"
+				"aa6e61ad-da6b-415b-b7e6-b97bf8b20097",
+				"bfdad894-14bb-4500-8a32-47848acff400",
+				"2ab62564-8fd3-4c29-b8f3-168e7b4dcfc2",
+				"94b96ddb-2760-473d-a9b6-ba33c9294d18"
 			]
 		}
 	],
@@ -163,6 +164,20 @@
 			"title": "Revamp Profile Saving Structure",
 			"description": "That's for ease of readability. \nNOW : Single line, hard to read but easy to parse.\nTHEN : Multiline, easy to read but harder to parse.",
 			"category": "1c7ec9ae-8c00-4ab4-acda-12318695c8d4",
+			"steps": []
+		},
+		{
+			"uuid": "94b96ddb-2760-473d-a9b6-ba33c9294d18",
+			"title": "Uncompress in a temp folder, select bottomest files and rename them",
+			"description": "",
+			"category": "fea62956-bf08-4860-b2fb-595442e8a73e",
+			"steps": []
+		},
+		{
+			"uuid": "e4aae8dd-453b-494d-a8c2-ddda5f6e35c8",
+			"title": "Clear Empty folders if mod creators left some unused files",
+			"description": "",
+			"category": "2da39df9-af56-4ef4-a881-0d3807ab6b0f",
 			"steps": []
 		}
 	],

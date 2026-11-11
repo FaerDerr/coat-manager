@@ -8,6 +8,7 @@ var filename : String = ""
 var filedesc : String = ""
 var fileid : int = -1 ## special id given by gamebanana
 var filedownload : String = ""
+var filelastupdate : int = -1 ## server tick when file is added on gamebanana
 
 ## called when instancing the class to show the user
 ## that previously that file was checked on download
@@ -18,9 +19,10 @@ func setcheck(is_on : bool):
 ## called when instancing the class to show the user
 ## that previously that file was checked on download
 ## AND when creating it at download
-func setfile(file_name : String, file_desc : String):
+func setfile(file_name : String, file_desc : String, file_last_update : int):
 	filename = file_name
 	filedesc = file_desc
+	filelastupdate = file_last_update
 	%FileName.text = filename
 	%FileDesc.text = filedesc
 	

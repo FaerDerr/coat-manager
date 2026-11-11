@@ -53,12 +53,15 @@ func save() -> String:
 func check_for_existing_profile() -> bool:
 	return FileAccess.file_exists("user://profile.save")
 
+## mod entry : 
+## modid : {fileid_0 :{pak : -1, last_update : 0000}, fileid_1 :{pak : -2, : last_update: 0000}} 
 static func add_mod_entry(modid):
 	if profile.installed_mods.has(modid):return
 	profile.installed_mods[modid] = {}
-	profile.installed_mods[modid]["online_files"] = [] ## all files found online
-	profile.installed_mods[modid]["selected_online_files"] = [] ## files selected by the user
-	#profile.installed_mods[modid]["paks"] = []
-	#profile.installed_mods[modid]["old_names"] = []
-	#profile.installed_mods[modid]["installed"] = false
 	manager.save()
+
+static func add_file_entry(modid, fileid):
+	if profile.installed_mods[modid].has(fileid):return
+	profile.installed_mods[modid][fileid] = {}
+	profile.installed_mods[modid][fileid]["pak"] = -1 ## -1 means not renamed yet
+	profile.installed_mods[modid][fileid]["last_update"] = 0 ### impossible server tick

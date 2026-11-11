@@ -14,23 +14,34 @@ func _ready() -> void:
 
 ## will now start the unzipping
 func download_done(modid):
-	var path = ProfileManager.profile.addon_path
+	ProfileManager.manager.save()
+	var path = ProfileManager.profile.addon_path + "/temp"
 	var dir = DirAccess.open(path)
-	ProfileManager.add_mod_entry(modid)
+	#ProfileManager.add_mod_entry(modid)
 	for file in dir.get_files():
-		if file.begins_with("temp"):
-			var local_path = path+"/"+file.get_basename()
-			uncompress(local_path, ProfileManager.profile.addon_path,modid)
+		var fileid = file.get_basename()
+		var local_path = path+"/"+fileid
+		#print("uncompressing fileid %s of mod %s" % [fileid,modid])
+		uncompress(local_path,path,modid,fileid)
 
 
 # file path (with name), dir path (no name)
-static func uncompress(filepath:String, dirpath:String,modid:int):
+static func uncompress(filepath:String, dirpath:String,modid,fileid):
 	var names = Decompressor.UnpackArchive(filepath,dirpath)
 	print(names)
+	for n in names:
+		if n.to_lower().contains("readme"):
+			#print(filepath+"/"+n)
+			DirAccess.remove_absolute(ProfileManager.profile.addon_path+"/temp/"+n) # that should remove readmes
+		# TODO : if folder empty detected, delete
+		else:
+			ProfileManager.profile.installed_mods[modid][fileid]["pak"] = n
+			ProfileManager.manager.save()
+	
 	print("Done, deleting old compressed file")
 	DirAccess.remove_absolute(filepath)
 	print("Done removing")
-	#SlotManager.install_mods(names)
+	SlotManager.install_mods(modid,fileid)
 
 # ------------------------------------------------------------------------------ OBSOLETE & DEGUB
 

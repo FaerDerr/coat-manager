@@ -24,7 +24,7 @@ func grab_addon_folder() -> String:
 	else:
 		print("No addon file detected")
 		return ""
-	#assert(FileAccess.file_exists(game_info_path), "NO GAME INFO FOUND, CHECK FOLDER")
+
 
 func unsetup_modding(path):
 	var sane_file = FileAccess.open("res://Files/sane_gameinfo.gi", FileAccess.READ)
