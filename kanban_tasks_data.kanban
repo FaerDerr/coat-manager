@@ -32,7 +32,8 @@
 			"title": "Todo Tasks - BETA RELEASE",
 			"tasks": [
 				"07b688d7-1b6d-4e17-b6b8-31d6513a95a4",
-				"92d2353e-8ba4-43a5-8447-1d8da91a1244"
+				"92d2353e-8ba4-43a5-8447-1d8da91a1244",
+				"94b96ddb-2760-473d-a9b6-ba33c9294d18"
 			]
 		},
 		{
@@ -163,6 +164,13 @@
 			"title": "Revamp Profile Saving Structure",
 			"description": "That's for ease of readability. \nNOW : Single line, hard to read but easy to parse.\nTHEN : Multiline, easy to read but harder to parse.",
 			"category": "1c7ec9ae-8c00-4ab4-acda-12318695c8d4",
+			"steps": []
+		},
+		{
+			"uuid": "94b96ddb-2760-473d-a9b6-ba33c9294d18",
+			"title": "Uncompress in a temp folder, select bottomest files and rename them",
+			"description": "",
+			"category": "fea62956-bf08-4860-b2fb-595442e8a73e",
 			"steps": []
 		}
 	],

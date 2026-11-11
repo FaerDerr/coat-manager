@@ -46,8 +46,7 @@ func http_request_grab_files_complete(_result,_res_code,_head,body):
 	var rep = json.get_data()[0] # for some reason, it's an array
 	
 	ProfileManager.add_mod_entry(modid)
-	ProfileManager.profile.installed_mods[modid]["online_files"] = rep.keys()
-	
+
 	if rep.size() > 1:
 		var inst = load(file_found_online_scene).instantiate()
 		inst.connect("files_selected",_on_files_selected)
@@ -57,12 +56,16 @@ func http_request_grab_files_complete(_result,_res_code,_head,body):
 		return
 	#else
 	print(rep.keys())
-	ProfileManager.profile.installed_mods[modid]["selected_online_files"] = rep.keys()
+	for fileid in rep.keys():
+		ProfileManager.add_file_entry(modid,fileid)
+		ProfileManager.profile.installed_mods[modid][fileid]["last_update"] = rep[fileid]["_tsDateAdded"]
+		#print(rep)
+		
 	procede_downloads(rep)
 
 func procede_downloads(rep):
 	var idx:int=0
-	for fileid in ProfileManager.profile.installed_mods[modid]["selected_online_files"]:
+	for fileid in ProfileManager.profile.installed_mods[modid]:
 		request_download(rep[fileid]["_sDownloadUrl"],idx)
 
 func request_download(link,idx):
@@ -74,6 +77,7 @@ func request_download(link,idx):
 	http.set_download_file(path)
 	var request = http.request(link)
 	if request != OK : push_error("Http request fail")
+	ProfileManager.manager.save()
 	
 	print(" --------------------- ")
 	print("download START")
@@ -95,7 +99,7 @@ func _http_request_mod_complete(_result, _response_code, _headers, body):
 	var rep = json.get_data()
 	
 	if rep[0] == null : return
-	print(rep[0],rep[1],rep[2],rep[3])
+	#print(rep[0],rep[1],rep[2],rep[3])
 	setup(rep[0],rep[1],rep[2],rep[3])
 
 func request_img(url:String):
@@ -108,17 +112,19 @@ func grab_files():
 	call_url(url,http_request_grab_files_complete)
 
 # ------------------------------------------------------------------------------ SIGNALS
-func _on_files_selected(files_selected : Array ):# [id, download url]
+func _on_files_selected(files_selected : Array ):# [id, download url, lastupdate]
 	var files = []
 	var idx:int=0
 	#print(files_selected)
 	
 	for file in files_selected:
-		files.append(file[0]) 
+		files.append(file[0])
+		ProfileManager.add_file_entry(modid,file[0])
+		ProfileManager.profile.installed_mods[modid][file[0]]["last_update"] = file[2]
 		request_download(file[1],idx)
 		idx+=1
 	
-	ProfileManager.profile.installed_mods[modid]["selected_online_files"] = files
+	print(files)
 
 func _on_download_pressed() -> void:
 	grab_files()
