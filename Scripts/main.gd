@@ -12,6 +12,7 @@ func _ready() -> void:
 	
 	if clear_installed_mods:
 		ProfileManager.profile.installed_mods = {}
+		ProfileManager.profile.paks = {}
 		ProfileManager.manager.save()
 
 func _on_save_file_profile_loaded() -> void:

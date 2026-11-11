@@ -5,6 +5,9 @@ var modid : int
 var is_nsfw : bool
 var file_found_online_scene = "res://Scenes/UIComponents/files_found.tscn"
 
+var files_downloaded : int = 0
+var files_to_download : int = 0
+
 # ------------------------------------------------------------------------------ Integration
 func start(mod_id:int):
 	modid = mod_id
@@ -29,7 +32,7 @@ func call_url(url, connect_callable:Callable):
 	http.request_completed.connect(connect_callable)
 	add_child(http)
 	var error = http.request(url,[],HTTPClient.METHOD_GET)
-	assert(error == 0, "ERROR TA MERE LA PUTE LA")
+	assert(error == 0, "Something went wrong, check URL")
 
 func _http_request_img_complete(_result,_response_code,_headers,body):
 	var img = Image.new()
@@ -60,20 +63,22 @@ func http_request_grab_files_complete(_result,_res_code,_head,body):
 		ProfileManager.add_file_entry(modid,fileid)
 		ProfileManager.profile.installed_mods[modid][fileid]["last_update"] = rep[fileid]["_tsDateAdded"]
 		#print(rep)
-		
+	files_to_download = 1
 	procede_downloads(rep)
 
 func procede_downloads(rep):
-	var idx:int=0
 	for fileid in ProfileManager.profile.installed_mods[modid]:
-		request_download(rep[fileid]["_sDownloadUrl"],idx)
+		request_download(rep[fileid]["_sDownloadUrl"],fileid)
 
-func request_download(link,idx):
+
+func request_download(link,filedid):
 	print(link)
 	var http = HTTPRequest.new()
 	add_child(http)
 	http.request_completed.connect(_http_download_complete)
-	var path = ProfileManager.profile.addon_path + "/temp" + str(idx)
+	
+	DirAccess.make_dir_absolute(ProfileManager.profile.addon_path + "/temp") ## we create a folder
+	var path = ProfileManager.profile.addon_path + "/temp/" + str(filedid) ## we download the compressed files
 	http.set_download_file(path)
 	var request = http.request(link)
 	if request != OK : push_error("Http request fail")
@@ -91,7 +96,9 @@ func request_mod(item_type : String, item_id:int, item_fields:String):
 func _http_download_complete(result,_response_code,_headers,_body):
 	if result != OK : push_error("DOWNLOAD FAILED")
 	print("download DONE")
-	FileManager.file_manager.download_done(modid)
+	files_downloaded += 1
+	if files_to_download == files_downloaded:
+		FileManager.file_manager.download_done(modid)
 
 func _http_request_mod_complete(_result, _response_code, _headers, body):
 	var json = JSON.new()
@@ -114,17 +121,17 @@ func grab_files():
 # ------------------------------------------------------------------------------ SIGNALS
 func _on_files_selected(files_selected : Array ):# [id, download url, lastupdate]
 	var files = []
-	var idx:int=0
 	#print(files_selected)
-	
+	files_to_download = files_selected.size()
 	for file in files_selected:
-		files.append(file[0])
-		ProfileManager.add_file_entry(modid,file[0])
-		ProfileManager.profile.installed_mods[modid][file[0]]["last_update"] = file[2]
-		request_download(file[1],idx)
-		idx+=1
-	
+		var strid = str(file[0])
+		files.append(strid)
+		ProfileManager.add_file_entry(modid,strid)
+		ProfileManager.profile.installed_mods[modid][strid]["last_update"] = file[2]
+		request_download(file[1],strid)
 	print(files)
 
 func _on_download_pressed() -> void:
 	grab_files()
+	files_downloaded = 0
+	files_to_download = 0
