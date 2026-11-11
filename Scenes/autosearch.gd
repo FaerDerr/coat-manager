@@ -6,7 +6,7 @@ var envusername : String
 var foundpath : String
 var notfound = false
 
-# Called when the node enters the scene tree for the first time.
+
 func start():
 	autosearch()
 	if not notfound:
@@ -39,6 +39,7 @@ func findos():
 			envusername = OS.get_environment("HOME")
 
 func pathsearching():
+	#tries possible locations for the Deadlock folder
 	var path : String
 	if useros == "Windows":
 		
