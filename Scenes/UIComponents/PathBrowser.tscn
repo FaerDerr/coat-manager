@@ -18,6 +18,7 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 12
 
 [node name="BrowseButton" type="Button" parent="." unique_id=2003476370]
+visible = false
 layout_mode = 2
 text = "Browse
 "
