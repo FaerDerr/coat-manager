@@ -26,6 +26,10 @@ func check_mod_owned():
 	var is_owned : bool = ProfileManager.profile.installed_mods.keys().has(modid)
 	%DeleteMod.visible = is_owned
 	%Download.visible = not is_owned
+	
+	if is_owned:
+		%Download.disabled = false
+		%Download.text = "Download Mod"
 
 func nsfwfilter():
 	if is_nsfw == true:
@@ -146,5 +150,26 @@ func _on_download_pressed() -> void:
 	%Download.text = "Downloading..."
 
 func _on_delete_mod_pressed() -> void:
-	# TODO : delete
-	pass # Replace with function body.
+	
+	for fileid in ProfileManager.profile.installed_mods[modid].keys():
+		var deletepath : String = ProfileManager.profile.addon_path
+		deletepath += ProfileManager.profile.installed_mods[modid][fileid]["pak"]
+		DirAccess.remove_absolute(deletepath)
+		
+		var pakid : String = ProfileManager.profile.installed_mods[modid][fileid]["pak"]
+		pakid = pakid.trim_prefix("/pak")
+		pakid = pakid.trim_suffix("_dir.vpk")
+		pakid = pakid.trim_prefix("0") # does nothing if pakid is 10, but will return 1 if 01
+		ProfileManager.profile.installed_mods[modid].erase(fileid)
+		print(pakid)
+		print(ProfileManager.profile.paks.erase(int(pakid)))
+		print(ProfileManager.profile.paks.erase(int(pakid)))
+		print(ProfileManager.profile.paks)
+		ProfileManager.manager.save()
+	check_mod_empty()
+
+func check_mod_empty():
+	if ProfileManager.profile.installed_mods[modid].is_empty():
+		ProfileManager.profile.installed_mods.erase(modid)
+		ProfileManager.manager.save()
+	check_mod_owned()
