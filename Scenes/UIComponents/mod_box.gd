@@ -20,6 +20,12 @@ func setup(modname:String, description:String, icon_url:String, nsfw:bool):
 	is_nsfw = nsfw
 	request_img(icon_url)
 	nsfwfilter()
+	check_mod_owned()
+
+func check_mod_owned():
+	var is_owned : bool = ProfileManager.profile.installed_mods.keys().has(modid)
+	%DeleteMod.visible = is_owned
+	%Download.visible = not is_owned
 
 func nsfwfilter():
 	if is_nsfw == true:
@@ -68,8 +74,8 @@ func http_request_grab_files_complete(_result,_res_code,_head,body):
 
 func procede_downloads(rep):
 	for fileid in ProfileManager.profile.installed_mods[modid]:
+		print(rep[fileid])
 		request_download(rep[fileid]["_sDownloadUrl"],fileid)
-
 
 func request_download(link,filedid):
 	print(link)
@@ -99,6 +105,7 @@ func _http_download_complete(result,_response_code,_headers,_body):
 	files_downloaded += 1
 	if files_to_download == files_downloaded:
 		FileManager.file_manager.download_done(modid)
+		check_mod_owned()
 
 func _http_request_mod_complete(_result, _response_code, _headers, body):
 	var json = JSON.new()
@@ -135,3 +142,9 @@ func _on_download_pressed() -> void:
 	grab_files()
 	files_downloaded = 0
 	files_to_download = 0
+	%Download.disabled = true
+	%Download.text = "Downloading..."
+
+func _on_delete_mod_pressed() -> void:
+	# TODO : delete
+	pass # Replace with function body.
