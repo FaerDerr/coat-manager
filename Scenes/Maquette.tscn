@@ -2,7 +2,9 @@
 
 [ext_resource type="Theme" uid="uid://dbupo5mritwe6" path="res://Scenes/UIComponents/Themes/MainTheme.tres" id="1_hly1u"]
 [ext_resource type="StyleBox" uid="uid://dk7llxrkjom4b" path="res://Scenes/UIComponents/Themes/StyleBox1.tres" id="2_73h7l"]
+[ext_resource type="Texture2D" uid="uid://dgneo06a02hfn" path="res://Assets/CMMlogo2.png" id="2_n0qe0"]
 [ext_resource type="Texture2D" uid="uid://c8efibvyhcich" path="res://Assets/SortLogoV2.png" id="3_73h7l"]
+[ext_resource type="Shader" uid="uid://bi0p7iova42p" path="res://Scenes/TestBrume.gdshader" id="4_j37ag"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_j37ag"]
 bg_color = Color(0.1764706, 0.27058825, 0.34509805, 1)
@@ -27,8 +29,20 @@ bg_color = Color(0.20392157, 0.4745098, 0.3647059, 1)
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_n0qe0"]
 bg_color = Color(0.85877985, 0.40578336, 0.7595018, 1)
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_73h7l"]
+shader = ExtResource("4_j37ag")
+shader_parameter/bg_color = Color(0.03, 0.03, 0.07, 1)
+shader_parameter/line_color = Color(0.090707324, 0.2396402, 0.07968909, 1)
+shader_parameter/glow_color = Color(0.28499058, 0.65790063, 0.258149, 1)
+shader_parameter/grid_size = 0.06
+shader_parameter/line_thickness = 0.002
+shader_parameter/scroll_speed = 0.0170000008075
+shader_parameter/motion_strength = 0.007
+shader_parameter/motion_speed1 = 0.03
+shader_parameter/motion_speed2 = 0.015
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gn2iv"]
-bg_color = Color(0, 0.6691593, 0.38579553, 1)
+bg_color = Color(0.27046832, 0.6231228, 0.24496296, 1)
 
 [node name="MainMaquette" type="Control" unique_id=1830385548]
 layout_mode = 3
@@ -65,13 +79,26 @@ layout_mode = 2
 custom_minimum_size = Vector2(0, 33.775)
 layout_mode = 2
 
-[node name="RichTextLabel" type="RichTextLabel" parent="MainContainer/CoatButtons" unique_id=1203226283]
+[node name="HBoxContainer3" type="HBoxContainer" parent="MainContainer/CoatButtons" unique_id=1330362984]
+custom_minimum_size = Vector2(60, 56.89)
+layout_mode = 2
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="MainContainer/CoatButtons" unique_id=2116854402]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="CMM" type="RichTextLabel" parent="MainContainer/CoatButtons/HBoxContainer2" unique_id=1203226283]
+visible = false
 custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
 theme_override_font_sizes/normal_font_size = 24
 bbcode_enabled = true
 text = "    [color=#3b8b62]Coat Mod Manager"
 scroll_active = false
+
+[node name="TextureRect" type="TextureRect" parent="MainContainer/CoatButtons/HBoxContainer2" unique_id=599444483]
+layout_mode = 2
+texture = ExtResource("2_n0qe0")
 
 [node name="Control" type="Control" parent="MainContainer/CoatButtons" unique_id=1615103880]
 layout_mode = 2
@@ -245,6 +272,19 @@ popup/item_1/id = 1
 layout_mode = 2
 size_flags_vertical = 3
 
+[node name="shaderbg" type="VBoxContainer" parent="MainContainer/Options/ModBrowserPanel/ModBrowser/Modlist" unique_id=1510483736]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="MainContainer/Options/ModBrowserPanel/ModBrowser/Modlist/shaderbg" unique_id=431351004]
+material = SubResource("ShaderMaterial_73h7l")
+layout_mode = 2
+size_flags_vertical = 3
+
 [node name="MarginContainer" type="MarginContainer" parent="MainContainer/Options/ModBrowserPanel/ModBrowser/Modlist" unique_id=204564297]
 layout_mode = 1
 anchors_preset = 15
@@ -268,73 +308,91 @@ theme_override_constants/h_separation = 32
 theme_override_constants/v_separation = 16
 
 [node name="PanelContainer" type="PanelContainer" parent="MainContainer/Options/ModBrowserPanel/ModBrowser/Modlist/MarginContainer/ScrollContainer/HFlowContainer" unique_id=202506105]
-custom_minimum_size = Vector2(200, 200)
+custom_minimum_size = Vector2(178.51, 200)
 custom_maximum_size = Vector2(200, 200)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_gn2iv")
 
 [node name="PanelContainer2" type="PanelContainer" parent="MainContainer/Options/ModBrowserPanel/ModBrowser/Modlist/MarginContainer/ScrollContainer/HFlowContainer" unique_id=276066776]
-custom_minimum_size = Vector2(200, 200)
+custom_minimum_size = Vector2(178.51, 200)
 custom_maximum_size = Vector2(200, 200)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_gn2iv")
 
 [node name="PanelContainer3" type="PanelContainer" parent="MainContainer/Options/ModBrowserPanel/ModBrowser/Modlist/MarginContainer/ScrollContainer/HFlowContainer" unique_id=1390441461]
-custom_minimum_size = Vector2(200, 200)
+custom_minimum_size = Vector2(178.51, 200)
 custom_maximum_size = Vector2(200, 200)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_gn2iv")
 
 [node name="PanelContainer4" type="PanelContainer" parent="MainContainer/Options/ModBrowserPanel/ModBrowser/Modlist/MarginContainer/ScrollContainer/HFlowContainer" unique_id=719426212]
-custom_minimum_size = Vector2(200, 200)
+custom_minimum_size = Vector2(178.51, 200)
 custom_maximum_size = Vector2(200, 200)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_gn2iv")
 
 [node name="PanelContainer5" type="PanelContainer" parent="MainContainer/Options/ModBrowserPanel/ModBrowser/Modlist/MarginContainer/ScrollContainer/HFlowContainer" unique_id=143061020]
-custom_minimum_size = Vector2(200, 200)
+custom_minimum_size = Vector2(178.51, 200)
 custom_maximum_size = Vector2(200, 200)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_gn2iv")
 
 [node name="PanelContainer6" type="PanelContainer" parent="MainContainer/Options/ModBrowserPanel/ModBrowser/Modlist/MarginContainer/ScrollContainer/HFlowContainer" unique_id=171581600]
-custom_minimum_size = Vector2(200, 200)
+custom_minimum_size = Vector2(178.51, 200)
 custom_maximum_size = Vector2(200, 200)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_gn2iv")
 
 [node name="PanelContainer7" type="PanelContainer" parent="MainContainer/Options/ModBrowserPanel/ModBrowser/Modlist/MarginContainer/ScrollContainer/HFlowContainer" unique_id=1603422563]
-custom_minimum_size = Vector2(200, 200)
+custom_minimum_size = Vector2(178.51, 200)
 custom_maximum_size = Vector2(200, 200)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_gn2iv")
 
 [node name="PanelContainer8" type="PanelContainer" parent="MainContainer/Options/ModBrowserPanel/ModBrowser/Modlist/MarginContainer/ScrollContainer/HFlowContainer" unique_id=716515750]
-custom_minimum_size = Vector2(200, 200)
+custom_minimum_size = Vector2(178.51, 200)
 custom_maximum_size = Vector2(200, 200)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_gn2iv")
 
 [node name="PanelContainer9" type="PanelContainer" parent="MainContainer/Options/ModBrowserPanel/ModBrowser/Modlist/MarginContainer/ScrollContainer/HFlowContainer" unique_id=1805685062]
-custom_minimum_size = Vector2(200, 200)
+custom_minimum_size = Vector2(178.51, 200)
 custom_maximum_size = Vector2(200, 200)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_gn2iv")
 
 [node name="PanelContainer10" type="PanelContainer" parent="MainContainer/Options/ModBrowserPanel/ModBrowser/Modlist/MarginContainer/ScrollContainer/HFlowContainer" unique_id=195771670]
-custom_minimum_size = Vector2(200, 200)
+custom_minimum_size = Vector2(178.51, 200)
 custom_maximum_size = Vector2(200, 200)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_gn2iv")
 
 [node name="PanelContainer11" type="PanelContainer" parent="MainContainer/Options/ModBrowserPanel/ModBrowser/Modlist/MarginContainer/ScrollContainer/HFlowContainer" unique_id=45333043]
-custom_minimum_size = Vector2(200, 200)
+custom_minimum_size = Vector2(178.51, 200)
 custom_maximum_size = Vector2(200, 200)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_gn2iv")
 
 [node name="PanelContainer12" type="PanelContainer" parent="MainContainer/Options/ModBrowserPanel/ModBrowser/Modlist/MarginContainer/ScrollContainer/HFlowContainer" unique_id=1193311141]
-custom_minimum_size = Vector2(200, 200)
+custom_minimum_size = Vector2(178.51, 200)
+custom_maximum_size = Vector2(200, 200)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_gn2iv")
+
+[node name="PanelContainer13" type="PanelContainer" parent="MainContainer/Options/ModBrowserPanel/ModBrowser/Modlist/MarginContainer/ScrollContainer/HFlowContainer" unique_id=1406645904]
+custom_minimum_size = Vector2(178.51, 200)
+custom_maximum_size = Vector2(200, 200)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_gn2iv")
+
+[node name="PanelContainer14" type="PanelContainer" parent="MainContainer/Options/ModBrowserPanel/ModBrowser/Modlist/MarginContainer/ScrollContainer/HFlowContainer" unique_id=1030471953]
+custom_minimum_size = Vector2(178.51, 200)
+custom_maximum_size = Vector2(200, 200)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_gn2iv")
+
+[node name="PanelContainer15" type="PanelContainer" parent="MainContainer/Options/ModBrowserPanel/ModBrowser/Modlist/MarginContainer/ScrollContainer/HFlowContainer" unique_id=1895445730]
+custom_minimum_size = Vector2(178.51, 200)
 custom_maximum_size = Vector2(200, 200)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_gn2iv")
