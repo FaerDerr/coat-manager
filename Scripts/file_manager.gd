@@ -33,7 +33,6 @@ static func uncompress(filepath:String, dirpath:String,modid,fileid):
 		if n.to_lower().contains("readme"):
 			#print(filepath+"/"+n)
 			DirAccess.remove_absolute(ProfileManager.profile.addon_path+"/temp/"+n) # that should remove readmes
-		# TODO : if folder empty detected, delete
 		else:
 			ProfileManager.profile.installed_mods[modid][fileid]["pak"] = n
 			ProfileManager.manager.save()
@@ -44,7 +43,3 @@ static func uncompress(filepath:String, dirpath:String,modid,fileid):
 	SlotManager.install_mods(modid,fileid)
 
 # ------------------------------------------------------------------------------ OBSOLETE & DEGUB
-
-func _on_uncompress_pressed() -> void:
-	pass
-	#download_done()

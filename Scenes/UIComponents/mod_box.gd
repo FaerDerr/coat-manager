@@ -150,26 +150,5 @@ func _on_download_pressed() -> void:
 	%Download.text = "Downloading..."
 
 func _on_delete_mod_pressed() -> void:
-	
-	for fileid in ProfileManager.profile.installed_mods[modid].keys():
-		var deletepath : String = ProfileManager.profile.addon_path
-		deletepath += ProfileManager.profile.installed_mods[modid][fileid]["pak"]
-		DirAccess.remove_absolute(deletepath)
-		
-		var pakid : String = ProfileManager.profile.installed_mods[modid][fileid]["pak"]
-		pakid = pakid.trim_prefix("/pak")
-		pakid = pakid.trim_suffix("_dir.vpk")
-		pakid = pakid.trim_prefix("0") # does nothing if pakid is 10, but will return 1 if 01
-		ProfileManager.profile.installed_mods[modid].erase(fileid)
-		print(pakid)
-		print(ProfileManager.profile.paks.erase(int(pakid)))
-		print(ProfileManager.profile.paks.erase(int(pakid)))
-		print(ProfileManager.profile.paks)
-		ProfileManager.manager.save()
-	check_mod_empty()
-
-func check_mod_empty():
-	if ProfileManager.profile.installed_mods[modid].is_empty():
-		ProfileManager.profile.installed_mods.erase(modid)
-		ProfileManager.manager.save()
+	ProfileManager.remove_mod_entry(modid)
 	check_mod_owned()
