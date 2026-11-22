@@ -1,8 +1,11 @@
-[gd_scene format=3 uid="uid://caenhpn4ic0g7"]
+[gd_scene format=3 uid="uid://crmrov1md4e5b"]
 
-[ext_resource type="Script" path="res://Scenes/UIComponents/mod_box.gd" id="1_2m3ob"]
+[ext_resource type="Script" uid="uid://cmw2frp2kkg75" path="res://Scenes/UIComponents/mod_box.gd" id="1_2m3ob"]
 [ext_resource type="Texture2D" uid="uid://csf6xi8ch6h6g" path="res://icon.svg" id="1_d3i08"]
-[ext_resource type="Script" path="res://Scenes/UIComponents/nsfw.gd" id="3_7eru0"]
+[ext_resource type="Script" uid="uid://pkyqllh8u8dj" path="res://Scenes/UIComponents/nsfw.gd" id="3_7eru0"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4ft6t"]
+bg_color = Color(1, 0.32740995, 0.38778397, 1)
 
 [sub_resource type="Shader" id="Shader_4ft6t"]
 code = "shader_type canvas_item;
@@ -20,9 +23,6 @@ void fragment() {
 shader = SubResource("Shader_4ft6t")
 shader_parameter/blur_amount = 4.50000021375
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4ft6t"]
-bg_color = Color(1, 0.32740995, 0.38778397, 1)
-
 [node name="ModBox" type="Panel" unique_id=1349322879]
 custom_minimum_size = Vector2(256, 384)
 offset_right = 256.0
@@ -30,6 +30,60 @@ offset_bottom = 384.0
 size_flags_horizontal = 0
 size_flags_vertical = 0
 script = ExtResource("1_2m3ob")
+
+[node name="Panel" type="MarginContainer" parent="." unique_id=2093034037]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel" unique_id=1556987788]
+layout_mode = 2
+
+[node name="Name" type="Label" parent="Panel/VBoxContainer" unique_id=70315975]
+unique_name_in_owner = true
+layout_mode = 2
+text = "MOD NAME"
+text_overrun_behavior = 3
+
+[node name="Content" type="VBoxContainer" parent="Panel/VBoxContainer" unique_id=376060280]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Icon" type="TextureRect" parent="Panel/VBoxContainer/Content" unique_id=204126828]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 2
+size_flags_vertical = 3
+texture = ExtResource("1_d3i08")
+expand_mode = 1
+
+[node name="Desc" type="Label" parent="Panel/VBoxContainer/Content" unique_id=1023313224]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_vertical = 3
+text = "Description Description Description Description Description Description Description Description Description Description Description Description Description Description Description Description Description "
+autowrap_mode = 3
+text_overrun_behavior = 6
+
+[node name="Download" type="Button" parent="Panel/VBoxContainer/Content" unique_id=1290938089]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Download Mod"
+
+[node name="DeleteMod" type="Button" parent="Panel/VBoxContainer/Content" unique_id=1254375073]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_4ft6t")
+text = "Delete Mod"
 
 [node name="NSFW" type="Panel" parent="." unique_id=43549705]
 unique_name_in_owner = true
@@ -67,59 +121,6 @@ grow_horizontal = 2
 grow_vertical = 2
 text = "Show NSFW"
 
-[node name="Panel" type="MarginContainer" parent="." unique_id=2093034037]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_constants/margin_left = 4
-theme_override_constants/margin_top = 4
-theme_override_constants/margin_right = 4
-theme_override_constants/margin_bottom = 4
-
-[node name="VBoxContainer" type="VBoxContainer" parent="Panel" unique_id=1556987788]
-layout_mode = 2
-
-[node name="Name" type="Label" parent="Panel/VBoxContainer" unique_id=70315975]
-unique_name_in_owner = true
-layout_mode = 2
-text = "MOD NAME"
-text_overrun_behavior = 3
-
-[node name="Content" type="VBoxContainer" parent="Panel/VBoxContainer" unique_id=376060280]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="Icon" type="TextureRect" parent="Panel/VBoxContainer/Content" unique_id=204126828]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(128, 128)
-layout_mode = 2
-size_flags_vertical = 3
-texture = ExtResource("1_d3i08")
-
-[node name="Desc" type="Label" parent="Panel/VBoxContainer/Content" unique_id=1023313224]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(64, 64)
-layout_mode = 2
-size_flags_vertical = 3
-text = "Description Description Description Description Description Description Description Description Description Description Description Description Description Description Description Description Description "
-autowrap_mode = 3
-text_overrun_behavior = 6
-
-[node name="Download" type="Button" parent="Panel/VBoxContainer/Content" unique_id=1290938089]
-unique_name_in_owner = true
-layout_mode = 2
-text = "Download Mod"
-
-[node name="DeleteMod" type="Button" parent="Panel/VBoxContainer/Content" unique_id=1254375073]
-unique_name_in_owner = true
-layout_mode = 2
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_styles/normal = SubResource("StyleBoxFlat_4ft6t")
-text = "Delete Mod"
-
-[connection signal="pressed" from="NSFW/Button" to="NSFW" method="_on_button_pressed"]
 [connection signal="pressed" from="Panel/VBoxContainer/Content/Download" to="." method="_on_download_pressed"]
 [connection signal="pressed" from="Panel/VBoxContainer/Content/DeleteMod" to="." method="_on_delete_mod_pressed"]
+[connection signal="pressed" from="NSFW/Button" to="NSFW" method="_on_button_pressed"]
