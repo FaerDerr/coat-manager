@@ -1,0 +1,6 @@
+[gd_resource type="Theme" format=3 uid="uid://dbupo5mritwe6"]
+
+[ext_resource type="FontFile" uid="uid://l4tdae8lbpd0" path="res://Assets/Fonts/Decotura ICG.ttf" id="1_ngds4"]
+
+[resource]
+default_font = ExtResource("1_ngds4")
