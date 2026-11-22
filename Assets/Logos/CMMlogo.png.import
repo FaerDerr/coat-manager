@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bl75kdca8dhgf"
-path="res://.godot/imported/CMMlogo2GRAND.png-06c1b213d8ac5b6e01150bf71de5a467.ctex"
+uid="uid://cyhp1pawqiin2"
+path="res://.godot/imported/CMMlogo.png-d7131dfdd47a0ab603100c3a0ff7f89f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/CMMlogo2GRAND.png"
-dest_files=["res://.godot/imported/CMMlogo2GRAND.png-06c1b213d8ac5b6e01150bf71de5a467.ctex"]
+source_file="res://Assets/Logos/CMMlogo.png"
+dest_files=["res://.godot/imported/CMMlogo.png-d7131dfdd47a0ab603100c3a0ff7f89f.ctex"]
 
 [params]
 

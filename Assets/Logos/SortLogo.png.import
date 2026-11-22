@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c8efibvyhcich"
-path="res://.godot/imported/SortLogoV2.png-2a8e7027489824a23011a853e9d9292c.ctex"
+uid="uid://b42jfelffhi2c"
+path="res://.godot/imported/SortLogo.png-c3140811095cc65679927ad7981230a8.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/SortLogoV2.png"
-dest_files=["res://.godot/imported/SortLogoV2.png-2a8e7027489824a23011a853e9d9292c.ctex"]
+source_file="res://Assets/Logos/SortLogo.png"
+dest_files=["res://.godot/imported/SortLogo.png-c3140811095cc65679927ad7981230a8.ctex"]
 
 [params]
 

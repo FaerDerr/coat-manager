@@ -2,9 +2,9 @@
 
 [ext_resource type="Theme" uid="uid://dbupo5mritwe6" path="res://Scenes/UIComponents/Themes/MainTheme.tres" id="1_hly1u"]
 [ext_resource type="StyleBox" uid="uid://dk7llxrkjom4b" path="res://Scenes/UIComponents/Themes/StyleBox1.tres" id="2_73h7l"]
-[ext_resource type="Texture2D" uid="uid://dgneo06a02hfn" path="res://Assets/CMMlogo2.png" id="2_n0qe0"]
-[ext_resource type="Texture2D" uid="uid://c8efibvyhcich" path="res://Assets/SortLogoV2.png" id="3_73h7l"]
-[ext_resource type="Shader" uid="uid://bi0p7iova42p" path="res://Scenes/TestBrume.gdshader" id="4_j37ag"]
+[ext_resource type="Texture2D" uid="uid://dgneo06a02hfn" path="res://Assets/Logos/CMMlogo2.png" id="2_n0qe0"]
+[ext_resource type="Texture2D" uid="uid://c8efibvyhcich" path="res://Assets/Logos/SortLogoV2.png" id="3_73h7l"]
+[ext_resource type="Shader" uid="uid://bi0p7iova42p" path="res://Assets/Shaders/TestBrume.gdshader" id="4_j37ag"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_j37ag"]
 bg_color = Color(0.1764706, 0.27058825, 0.34509805, 1)
