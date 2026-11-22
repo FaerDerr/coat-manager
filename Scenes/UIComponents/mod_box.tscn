@@ -62,6 +62,7 @@ custom_minimum_size = Vector2(128, 128)
 layout_mode = 2
 size_flags_vertical = 3
 texture = ExtResource("1_d3i08")
+expand_mode = 1
 
 [node name="Desc" type="Label" parent="Panel/VBoxContainer/Content" unique_id=1023313224]
 unique_name_in_owner = true
