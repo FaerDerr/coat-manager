@@ -68,7 +68,7 @@ static func add_file_entry(modid, fileid):
 
 static func remove_mod_entry(modid):
 	print("Starting Deletion of mod %s" % modid)
-	for fileid in ProfileManager.profile.installed_mods[modid].keys():
+	for fileid in ProfileManager.profile.installed_mods[str(modid)].keys():
 		print("... fileid : %s" % fileid)
 		var deletepath : String = ProfileManager.profile.addon_path
 		deletepath += ProfileManager.profile.installed_mods[modid][fileid]["pak"]
