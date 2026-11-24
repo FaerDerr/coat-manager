@@ -11,6 +11,8 @@
 [ext_resource type="Script" uid="uid://g8br7eeo6dvy" path="res://Scripts/file_manager.gd" id="5_52387"]
 [ext_resource type="Script" uid="uid://c1477kahqdr83" path="res://Scripts/slot_manager.gd" id="6_6adk6"]
 [ext_resource type="Script" uid="uid://4iii07i8rrgi" path="res://Scripts/autosearch.gd" id="7_vp1p3"]
+[ext_resource type="Script" uid="uid://dn6tr30yi4fic" path="res://Scripts/setup_modding.gd" id="8_mrmk6"]
+[ext_resource type="Script" uid="uid://bl1q3tapenw08" path="res://Scripts/launch.gd" id="10_lakph"]
 [ext_resource type="ButtonGroup" uid="uid://bw3h2t28a486f" path="res://Assets/ButtonGroups/MainMenuButtonGroup.tres" id="11_x8xen"]
 [ext_resource type="Texture2D" uid="uid://bwsj5ettuvlds" path="res://Assets/Textures/campus_01.jpg" id="13_14bnw"]
 [ext_resource type="Texture2D" uid="uid://oc4vc58hckq8" path="res://Assets/Textures/ShopCatalog.png" id="14_14bnw"]
@@ -87,6 +89,9 @@ uncompressor = NodePath("../Uncompressor")
 [node name="SlotManager" type="Node" parent="." unique_id=41422970]
 script = ExtResource("6_6adk6")
 
+[node name="SetupModding" type="Node" parent="." unique_id=1124964273]
+script = ExtResource("8_mrmk6")
+
 [node name="RefreshModList" type="Timer" parent="." unique_id=592776013]
 autostart = true
 
@@ -149,6 +154,7 @@ layout_mode = 2
 size_flags_horizontal = 10
 theme_override_constants/separation = 32
 alignment = 1
+script = ExtResource("10_lakph")
 
 [node name="PlayDefault" type="Button" parent="UI/MainContainer/Header/CoatButtons/PlayButtons" unique_id=1598401402]
 custom_minimum_size = Vector2(128, 0)
@@ -245,11 +251,10 @@ unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 accessibility_region = true
-current_tab = 1
+current_tab = 0
 tabs_visible = false
 
 [node name="ModBrowserPanel" type="Panel" parent="UI/MainContainer/Body/TabContainer" unique_id=609844848]
-visible = false
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_styles/panel = SubResource("StyleBoxFlat_81qoi")
@@ -409,6 +414,7 @@ value = 1.0
 alignment = 1
 
 [node name="InstalledModPanel" type="Panel" parent="UI/MainContainer/Body/TabContainer" unique_id=1801412260]
+visible = false
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_styles/panel = SubResource("StyleBoxFlat_81qoi")
@@ -607,6 +613,8 @@ text = "Deadlock Instalation Folder : "
 [node name="PathEdit" parent="UI/MainContainer/Body/TabContainer/SettingsPanel/MarginContainer/VBoxContainer/CustomPathBody" index="1" unique_id=619526868]
 custom_minimum_size = Vector2(512, 0)
 
+[connection signal="pressed" from="UI/MainContainer/Header/CoatButtons/PlayButtons/PlayDefault" to="UI/MainContainer/Header/CoatButtons/PlayButtons" method="_on_play_default_pressed"]
+[connection signal="pressed" from="UI/MainContainer/Header/CoatButtons/PlayButtons/PlayWithMods" to="UI/MainContainer/Header/CoatButtons/PlayButtons" method="_on_play_with_mods_pressed"]
 [connection signal="pressed" from="UI/MainContainer/Body/TabPanel/MarginContainer/Options/Browse mods" to="." method="_on_browse_mods_pressed"]
 [connection signal="pressed" from="UI/MainContainer/Body/TabPanel/MarginContainer/Options/Installed mods" to="." method="_on_installed_mods_pressed"]
 [connection signal="pressed" from="UI/MainContainer/Body/TabPanel/MarginContainer/Options/Settings" to="." method="_on_settings_pressed"]

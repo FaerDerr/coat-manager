@@ -1,4 +1,4 @@
-extends HBoxContainer
+extends Node
 ## this class is used to setup / check if the Deadlock installation is mod-compatible
 ## it can be used on its own, or used with the setup_modding_scene for debug purposes
 class_name ModSetupper
