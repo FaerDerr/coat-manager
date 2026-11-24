@@ -14,13 +14,16 @@ class_name GameBananaCaller
 @export var itemid : int = 20948 ## 20948 : deadlock page number GameBanana
 @export var fields : String = ""
 @export var modlist : Control
+@export var owned_modlist : Control
+
 const modbox = preload("res://Scenes/UIComponents/mod_box.tscn")
 var mod_id_array = []
 
 
 func _ready() -> void:
 	if not Engine.is_editor_hint(): 
-		clear_list()
+		clear_list(modlist)
+		clear_list(owned_modlist)
 		request_new()
 
 func request_new():
@@ -60,7 +63,7 @@ func _http_request_new_completed(_result, _response_code, _headers, body):
 	var response = json.get_data()
 	
 	for i in response:
-		set_mod_box(i[1])
+		set_mod_box(i[1],modlist)
 
 func _http_request_search_completed(_result, _response_code, _headers, body):
 	var json = JSON.new()
@@ -72,33 +75,36 @@ func _http_request_search_completed(_result, _response_code, _headers, body):
 	print('-----------\n')
 	for i in response["_aRecords"]:
 		#print(i["_sName"])
-		set_mod_box(i["_idRow"])
+		set_mod_box(i["_idRow"],modlist)
 # ------------------------------------------------------------------------------ UI
-func clear_list():
-	for child in modlist.get_children():
+func clear_list(list):
+	for child in list.get_children():
 		child.queue_free()
 
-func set_mod_box(modid):
+func set_mod_box(modid,list):
 	var mb:ModBox = modbox.instantiate()
-	modlist.add_child(mb)
-	mb.start(modid)
+	list.add_child(mb)
+	mb.start(int(modid))
+
 
 # ------------------------------------------------------------------------------ requests
-
-func _on_httpcall_pressed() -> void:
-	request_new()
-
 func _on_spin_box_value_changed(value: float) -> void:
 	page = int(value)
 	request_new()
-	clear_list()
+	clear_list(modlist)
 
 func _on_search_pressed() -> void:
 	request_search(searchbar.text)
-	clear_list()
+	clear_list(modlist)
 	print("Searching for %s", searchbar.text)
 
-func _on_search_text_submitted(new_text: String) -> void:
+func _on_search_text_submitted(_new_text: String) -> void:
 	request_search(searchbar.text)
-	clear_list()
+	clear_list(modlist)
 	print("Searching for %s", searchbar.text)
+
+func _on_tab_container_tab_changed(tab: int) -> void:
+	if not tab==1:return ## if tab is not owned mods tabs
+	clear_list(owned_modlist)
+	for modid in ProfileManager.profile.installed_mods.keys():
+		set_mod_box(modid,owned_modlist)

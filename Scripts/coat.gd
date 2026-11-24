@@ -36,7 +36,10 @@ func _on_refresh_mod_list_timeout() -> void:
 	%ModList.text = str(dir.get_files())
 	%ModsStart.text = "Launch with (%s) mods" %dir.get_files().size()
 
+
 func _on_browse_mods_pressed() -> void: %TabContainer.current_tab = 0
-func _on_installed_mods_pressed() -> void: %TabContainer.current_tab = 1
+func _on_installed_mods_pressed() -> void: 
+	%TabContainer.current_tab = 1
+	
 func _on_settings_pressed() -> void: %TabContainer.current_tab = 2
 func _on_close_pressed() -> void: get_tree().quit()
