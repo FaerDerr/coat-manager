@@ -2,6 +2,8 @@ extends Control
 
 var applicationpath = ""
 var setup = "res://Scripts/setup_modding.gd"
+var gamecommand = "steam://rungameid/1422450"
+
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta):
@@ -18,23 +20,11 @@ func _on_play_with_mods_pressed():
 	if applicationpath == "":
 		applicationpath = ProfileManager.manager.profile.installation_folder_path + "/game/bin/win64/deadlock.exe"
 	$"../../../../../SetupModding".setup_modding(grab_game_info())
-	OS.execute(applicationpath,[])
+	OS.shell_open(gamecommand)
 
 
 func _on_play_default_pressed():
 	if applicationpath == "":
 		applicationpath = ProfileManager.manager.profile.installation_folder_path + "/game/bin/win64/deadlock.exe"
 	$"../../../../../SetupModding".unsetup_modding(grab_game_info())
-	OS.execute(applicationpath,[])
-
-#func _on_no_mods_start_pressed():
-	#if applicationpath == "":
-		#applicationpath = ProfileManager.manager.profile.installation_folder_path + "/game/bin/win64/deadlock.exe"
-	#%SetupModding.unsetup_modding(grab_game_info())
-	#OS.execute(applicationpath,[])
-#
-#func _on_mods_start_pressed():
-	#if applicationpath == "":
-		#applicationpath = ProfileManager.manager.profile.installation_folder_path + "/game/bin/win64/deadlock.exe"
-	#%SetupModding.setup_modding(grab_game_info())
-	#OS.execute(applicationpath,[])
+	OS.shell_open(gamecommand)
