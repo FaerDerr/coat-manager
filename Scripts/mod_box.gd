@@ -23,10 +23,9 @@ func setup(modname:String, description:String, icon_url:String, nsfw:bool):
 	check_mod_owned()
 
 func check_mod_owned():
-	var is_owned : bool = ProfileManager.profile.installed_mods.keys().has(modid)
+	var is_owned : bool = ProfileManager.profile.installed_mods.keys().has(str(modid))
 	%DeleteMod.visible = is_owned
 	%Download.visible = not is_owned
-	
 	if is_owned:
 		%Download.disabled = false
 		%Download.text = "Download Mod"

@@ -17,6 +17,8 @@ func download_done(modid):
 	ProfileManager.manager.save()
 	var path = ProfileManager.profile.addon_path + "/temp"
 	var dir = DirAccess.open(path)
+	print(path)
+	if dir == null : return
 	#ProfileManager.add_mod_entry(modid)
 	for file in dir.get_files():
 		var fileid = file.get_basename()
