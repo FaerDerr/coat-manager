@@ -10,6 +10,8 @@ class_name GameBananaCaller
 @export var sort : String = "id" #id, name , udate
 @export var direction : String = "asc"
 @export var page : int = 1
+@export var last_action : String = "" ## is used for context pagination
+@export var spinbox : SpinBox
 @export_category("Item Data")
 @export var itemid : int = 20948 ## 20948 : deadlock page number GameBanana
 @export var fields : String = ""
@@ -27,6 +29,7 @@ func _ready() -> void:
 		request_new()
 
 func request_new():
+	set_last_action("new")
 	var url = "https://api.gamebanana.com/Core/List/New"
 	url += "?page=" + str(page)
 	url += "&itemtype=Mod"
@@ -34,7 +37,8 @@ func request_new():
 	call_url(url, _http_request_new_completed)
 
 func request_search(text : String):
-	if text == "": request_new();return
+	set_last_action("search")
+	if text.length() <=1: request_new();return
 	text = text.replace(" ","")
 	var url = "https://gamebanana.com/apiv11/Util/Search/Results?_sSearchString="
 	url += text
@@ -44,13 +48,6 @@ func request_search(text : String):
 	url += "&_idGameRow=" + str(itemid)
 	print(url)
 	call_url(url, _http_request_search_completed)
-
-#func request_section():
-	#var url := "https://api.gamebanana.com/Core/List/Section?itemtype=" + itemtype
-	#url += "&sort=" + sort
-	#url += "&direction=" + direction
-	#url += "&page=" + str(page)
-	#call_url(url)
 
 func call_url(url, connect_callable:Callable):
 	var http = HTTPRequest.new()
@@ -75,6 +72,7 @@ func _http_request_search_completed(_result, _response_code, _headers, body):
 	#print(_response_code)
 	#print(response["_aRecords"])
 	print('-----------\n')
+	if response==null : request_new()
 	for i in response["_aRecords"]:
 		#print(i["_sName"])
 		set_mod_box(i["_idRow"],modlist)
@@ -88,11 +86,19 @@ func set_mod_box(modid,list):
 	list.add_child(mb)
 	mb.start(int(modid))
 
+func set_last_action(action:String):
+	if action != last_action:
+		last_action = action
+		spinbox.value = 1
 
 # ------------------------------------------------------------------------------ requests
 func _on_spin_box_value_changed(value: float) -> void:
 	page = int(value)
-	request_new()
+	match last_action:
+		"new","" :
+			request_new()
+		"search":
+			request_search(searchbar.text)
 	clear_list(modlist)
 
 func _on_search_pressed() -> void:

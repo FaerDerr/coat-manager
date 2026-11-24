@@ -72,11 +72,13 @@ script = ExtResource("2_ujn3b")
 script = ExtResource("3_okd5r")
 metadata/_custom_type_script = "uid://btjspdx3n2idx"
 
-[node name="GameBananaCaller" type="Node" parent="." unique_id=403137046 node_paths=PackedStringArray("searchbar", "modlist", "owned_modlist")]
+[node name="GameBananaCaller" type="Node" parent="." unique_id=403137046 node_paths=PackedStringArray("searchbar", "spinbox", "modlist", "owned_modlist")]
 script = ExtResource("4_x8xen")
 itemtype = "Game"
 searchbar = NodePath("../UI/MainContainer/Body/TabContainer/ModBrowserPanel/HBoxContainer/Searchbar/MarginContainer/HBoxContainer/SearchBar/Search")
 direction = "desc"
+last_action = "new"
+spinbox = NodePath("../UI/MainContainer/Body/TabContainer/ModBrowserPanel/Panel/HBoxContainer2/SpinBox")
 fields = "version"
 modlist = NodePath("../UI/MainContainer/Body/TabContainer/ModBrowserPanel/HBoxContainer/Modlist/MarginContainer/ScrollContainer/HFlowContainer")
 owned_modlist = NodePath("../UI/MainContainer/Body/TabContainer/InstalledModPanel/ModBrowser/Modlist/MarginContainer/ScrollContainer/HFlowContainer")

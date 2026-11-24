@@ -30,13 +30,6 @@ func _on_addon_folder_pressed() -> void:
 	var path = ProfileManager.profile.addon_path
 	OS.shell_show_in_file_manager(path)
 
-func _on_refresh_mod_list_timeout() -> void:
-	var path = ProfileManager.profile.addon_path
-	var dir = DirAccess.open(path)
-	%ModList.text = str(dir.get_files())
-	%ModsStart.text = "Launch with (%s) mods" %dir.get_files().size()
-
-
 func _on_browse_mods_pressed() -> void: %TabContainer.current_tab = 0
 func _on_installed_mods_pressed() -> void: 
 	%TabContainer.current_tab = 1
