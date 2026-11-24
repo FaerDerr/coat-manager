@@ -18,6 +18,7 @@
 [ext_resource type="Texture2D" uid="uid://oc4vc58hckq8" path="res://Assets/Textures/ShopCatalog.png" id="14_14bnw"]
 [ext_resource type="PackedScene" uid="uid://bc0r6afr7yjvl" path="res://Scenes/UIComponents/PathBrowser.tscn" id="14_52387"]
 [ext_resource type="Texture2D" uid="uid://0ux5wx6ldqo6" path="res://Assets/Textures/Team_ArchMother.png" id="14_fmpo5"]
+[ext_resource type="PackedScene" uid="uid://bmg6pxd8j3oqh" path="res://Scenes/UIComponents/setup_modding.tscn" id="19_tvtix"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_j37ag"]
 bg_color = Color(0.1764706, 0.27058825, 0.34509805, 1)
@@ -249,10 +250,11 @@ unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 accessibility_region = true
-current_tab = 0
+current_tab = 2
 tabs_visible = false
 
 [node name="ModBrowserPanel" type="Panel" parent="UI/MainContainer/Body/TabContainer" unique_id=609844848]
+visible = false
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_styles/panel = SubResource("StyleBoxFlat_81qoi")
@@ -475,7 +477,6 @@ theme_override_constants/h_separation = 32
 theme_override_constants/v_separation = 16
 
 [node name="SettingsPanel" type="Panel" parent="UI/MainContainer/Body/TabContainer" unique_id=1803622275]
-visible = false
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_styles/panel = SubResource("StyleBoxFlat_81qoi")
@@ -507,19 +508,40 @@ theme_override_constants/margin_bottom = 16
 
 [node name="VBoxContainer" type="VBoxContainer" parent="UI/MainContainer/Body/TabContainer/SettingsPanel/MarginContainer" unique_id=1688579408]
 layout_mode = 2
+theme_override_constants/separation = 16
 
-[node name="CustomPathBody" parent="UI/MainContainer/Body/TabContainer/SettingsPanel/MarginContainer/VBoxContainer" unique_id=2036661772 instance=ExtResource("14_52387")]
+[node name="SetupModding" parent="UI/MainContainer/Body/TabContainer/SettingsPanel/MarginContainer/VBoxContainer" unique_id=674017719 instance=ExtResource("19_tvtix")]
+custom_minimum_size = Vector2(100, 40)
+layout_mode = 2
+size_flags_horizontal = 6
+
+[node name="HBoxContainer" type="HBoxContainer" parent="UI/MainContainer/Body/TabContainer/SettingsPanel/MarginContainer/VBoxContainer" unique_id=990014484]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="CustomPathBody" parent="UI/MainContainer/Body/TabContainer/SettingsPanel/MarginContainer/VBoxContainer/HBoxContainer" unique_id=2036661772 instance=ExtResource("14_52387")]
 unique_name_in_owner = true
 layout_mode = 2
+size_flags_horizontal = 2
 info_text = "Deadlock Instalation Folder : "
 saved_property = "installation_folder_path"
 
-[node name="InfoText" parent="UI/MainContainer/Body/TabContainer/SettingsPanel/MarginContainer/VBoxContainer/CustomPathBody" index="0" unique_id=1973470690]
+[node name="InfoText" parent="UI/MainContainer/Body/TabContainer/SettingsPanel/MarginContainer/VBoxContainer/HBoxContainer/CustomPathBody" index="0" unique_id=1973470690]
 theme_override_font_sizes/font_size = 24
 text = "Deadlock Instalation Folder : "
 
-[node name="PathEdit" parent="UI/MainContainer/Body/TabContainer/SettingsPanel/MarginContainer/VBoxContainer/CustomPathBody" index="1" unique_id=619526868]
+[node name="PathEdit" parent="UI/MainContainer/Body/TabContainer/SettingsPanel/MarginContainer/VBoxContainer/HBoxContainer/CustomPathBody" index="1" unique_id=619526868]
 custom_minimum_size = Vector2(512, 0)
+
+[node name="AddonFolder" type="Button" parent="UI/MainContainer/Body/TabContainer/SettingsPanel/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1704773387]
+layout_mode = 2
+size_flags_horizontal = 2
+theme_override_font_sizes/font_size = 24
+text = "open addon folder
+"
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="UI/MainContainer/Body/TabContainer/SettingsPanel/MarginContainer/VBoxContainer" unique_id=75578433]
+layout_mode = 2
 
 [connection signal="pressed" from="UI/MainContainer/Header/CoatButtons/PlayButtons/PlayDefault" to="UI/MainContainer/Header/CoatButtons/PlayButtons" method="_on_play_default_pressed"]
 [connection signal="pressed" from="UI/MainContainer/Header/CoatButtons/PlayButtons/PlayWithMods" to="UI/MainContainer/Header/CoatButtons/PlayButtons" method="_on_play_with_mods_pressed"]
@@ -531,5 +553,6 @@ custom_minimum_size = Vector2(512, 0)
 [connection signal="text_submitted" from="UI/MainContainer/Body/TabContainer/ModBrowserPanel/HBoxContainer/Searchbar/MarginContainer/HBoxContainer/SearchBar/Search" to="GameBananaCaller" method="_on_search_text_submitted"]
 [connection signal="pressed" from="UI/MainContainer/Body/TabContainer/ModBrowserPanel/HBoxContainer/Searchbar/MarginContainer/HBoxContainer/SearchBar/SearchButton" to="GameBananaCaller" method="_on_search_pressed"]
 [connection signal="value_changed" from="UI/MainContainer/Body/TabContainer/ModBrowserPanel/Panel/HBoxContainer2/SpinBox" to="GameBananaCaller" method="_on_spin_box_value_changed"]
+[connection signal="pressed" from="UI/MainContainer/Body/TabContainer/SettingsPanel/MarginContainer/VBoxContainer/HBoxContainer/AddonFolder" to="." method="_on_addon_folder_pressed"]
 
-[editable path="UI/MainContainer/Body/TabContainer/SettingsPanel/MarginContainer/VBoxContainer/CustomPathBody"]
+[editable path="UI/MainContainer/Body/TabContainer/SettingsPanel/MarginContainer/VBoxContainer/HBoxContainer/CustomPathBody"]

@@ -11,16 +11,19 @@ unsetup_button = NodePath("UnSetup")
 
 [node name="Label" type="Label" parent="." unique_id=1951760472]
 layout_mode = 2
+theme_override_font_sizes/font_size = 24
 text = "Setup my Deadlock for Modding :"
 
 [node name="Setup" type="Button" parent="." unique_id=11510602]
 layout_mode = 2
+theme_override_font_sizes/font_size = 24
 toggle_mode = true
 button_group = SubResource("ButtonGroup_cahwq")
 text = "SETUP"
 
 [node name="UnSetup" type="Button" parent="." unique_id=108279303]
 layout_mode = 2
+theme_override_font_sizes/font_size = 24
 toggle_mode = true
 button_group = SubResource("ButtonGroup_cahwq")
 text = "UNSETUP"
