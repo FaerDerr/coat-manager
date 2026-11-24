@@ -39,6 +39,18 @@ bg_color = Color(0.20392157, 0.4745098, 0.3647059, 0.6745098)
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_n0qe0"]
 bg_color = Color(0.85877985, 0.40578336, 0.7595018, 1)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_14bnw"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_detail = 2
+expand_margin_left = 4.0
+expand_margin_top = 4.0
+expand_margin_right = 4.0
+expand_margin_bottom = 4.0
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gn2iv"]
 bg_color = Color(0.27046832, 0.6231228, 0.24496296, 1)
 
@@ -143,7 +155,7 @@ layout_mode = 2
 texture = ExtResource("2_n0qe0")
 
 [node name="PlayButtons" type="HBoxContainer" parent="UI/MainContainer/Header/CoatButtons" unique_id=1324970438]
-custom_minimum_size = Vector2(512, 0)
+custom_minimum_size = Vector2(256, 0)
 layout_mode = 2
 size_flags_horizontal = 10
 theme_override_constants/separation = 32
@@ -243,6 +255,7 @@ text = "v 0.01"
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
+accessibility_region = true
 current_tab = 0
 tabs_visible = false
 
@@ -360,6 +373,50 @@ size_flags_horizontal = 3
 size_flags_vertical = 3
 theme_override_constants/h_separation = 32
 theme_override_constants/v_separation = 16
+alignment = 1
+
+[node name="Panel" type="Panel" parent="UI/MainContainer/Body/TabContainer/ModBrowserPanel" unique_id=1436500600]
+z_index = 150
+z_as_relative = false
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -120.0
+offset_top = -60.0
+offset_right = -22.0
+offset_bottom = -20.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_14bnw")
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="UI/MainContainer/Body/TabContainer/ModBrowserPanel/Panel" unique_id=777054288]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="Label" type="Label" parent="UI/MainContainer/Body/TabContainer/ModBrowserPanel/Panel/HBoxContainer2" unique_id=720823544]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+text = "Page"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SpinBox" type="SpinBox" parent="UI/MainContainer/Body/TabContainer/ModBrowserPanel/Panel/HBoxContainer2" unique_id=675843793]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/up_icon_modulate = Color(0.44742185, 0.9999998, 0.7194897, 1)
+theme_override_colors/up_hover_icon_modulate = Color(0, 0.9490196, 0.9490196, 1)
+min_value = 1.0
+value = 1.0
+alignment = 1
 
 [node name="InstalledModPanel" type="Panel" parent="UI/MainContainer/Body/TabContainer" unique_id=1801412260]
 visible = false
@@ -552,5 +609,6 @@ custom_minimum_size = Vector2(512, 0)
 [connection signal="pressed" from="UI/MainContainer/Body/TabPanel/MarginContainer/Options/Settings" to="." method="_on_settings_pressed"]
 [connection signal="pressed" from="UI/MainContainer/Body/TabPanel/MarginContainer/Options/Close" to="." method="_on_close_pressed"]
 [connection signal="text_submitted" from="UI/MainContainer/Body/TabContainer/ModBrowserPanel/HBoxContainer/Searchbar/MarginContainer/HBoxContainer/SearchBar/Search" to="GameBananaCaller" method="_on_search_text_submitted"]
+[connection signal="value_changed" from="UI/MainContainer/Body/TabContainer/ModBrowserPanel/Panel/HBoxContainer2/SpinBox" to="GameBananaCaller" method="_on_spin_box_value_changed"]
 
 [editable path="UI/MainContainer/Body/TabContainer/SettingsPanel/MarginContainer/VBoxContainer/CustomPathBody"]

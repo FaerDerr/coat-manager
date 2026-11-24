@@ -32,7 +32,8 @@
 			"title": "Todo Tasks - BETA RELEASE",
 			"tasks": [
 				"07b688d7-1b6d-4e17-b6b8-31d6513a95a4",
-				"92d2353e-8ba4-43a5-8447-1d8da91a1244"
+				"92d2353e-8ba4-43a5-8447-1d8da91a1244",
+				"6b44cabf-6019-43e4-8bd1-0eb32d8ff53d"
 			]
 		},
 		{
@@ -178,6 +179,13 @@
 			"title": "Clear Empty folders if mod creators left some unused files",
 			"description": "",
 			"category": "2da39df9-af56-4ef4-a881-0d3807ab6b0f",
+			"steps": []
+		},
+		{
+			"uuid": "6b44cabf-6019-43e4-8bd1-0eb32d8ff53d",
+			"title": "Play with and without mods are not connected",
+			"description": "",
+			"category": "ae6d321c-433c-4d2e-b786-95c1e5b14b82",
 			"steps": []
 		}
 	],
