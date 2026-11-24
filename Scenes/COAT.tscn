@@ -1,10 +1,20 @@
-[gd_scene format=3 uid="uid://bjqoo067d4qmd"]
+[gd_scene format=3 uid="uid://qhy4j7qm62yn"]
 
-[ext_resource type="Theme" uid="uid://dbupo5mritwe6" path="res://Scenes/UIComponents/Themes/MainTheme.tres" id="1_y7fij"]
-[ext_resource type="Texture2D" uid="uid://dgneo06a02hfn" path="res://Assets/Logos/CMMlogo2.png" id="2_2o3rd"]
-[ext_resource type="StyleBox" uid="uid://dk7llxrkjom4b" path="res://Scenes/UIComponents/Themes/StyleBox1.tres" id="3_4dgf3"]
-[ext_resource type="Texture2D" uid="uid://c8efibvyhcich" path="res://Assets/Logos/SortLogoV2.png" id="4_5ivnf"]
-[ext_resource type="Shader" uid="uid://bi0p7iova42p" path="res://Assets/Shaders/TestBrume.gdshader" id="5_48d6q"]
+[ext_resource type="Theme" uid="uid://dbupo5mritwe6" path="res://Assets/Themes/MainTheme.tres" id="1_hly1u"]
+[ext_resource type="StyleBox" uid="uid://dk7llxrkjom4b" path="res://Assets/Themes/StyleBox1.tres" id="2_73h7l"]
+[ext_resource type="Script" uid="uid://yumvrkwsklub" path="res://Scripts/coat.gd" id="2_52387"]
+[ext_resource type="Texture2D" uid="uid://dgneo06a02hfn" path="res://Assets/Logos/CMMlogo2.png" id="2_n0qe0"]
+[ext_resource type="Script" uid="uid://m6r0b5832h3q" path="res://Scripts/CSharp/Uncompressor.cs" id="2_ujn3b"]
+[ext_resource type="Texture2D" uid="uid://c8efibvyhcich" path="res://Assets/Logos/SortLogoV2.png" id="3_73h7l"]
+[ext_resource type="Script" uid="uid://btjspdx3n2idx" path="res://Globals/ProfileManager.gd" id="3_okd5r"]
+[ext_resource type="Shader" uid="uid://bi0p7iova42p" path="res://Assets/Shaders/TestBrume.gdshader" id="4_j37ag"]
+[ext_resource type="Script" uid="uid://cgqowglyag6m8" path="res://Scripts/game_banana_caller.gd" id="4_x8xen"]
+[ext_resource type="Script" uid="uid://g8br7eeo6dvy" path="res://Scripts/file_manager.gd" id="5_52387"]
+[ext_resource type="Script" uid="uid://c1477kahqdr83" path="res://Scripts/slot_manager.gd" id="6_6adk6"]
+[ext_resource type="Script" uid="uid://4iii07i8rrgi" path="res://Scripts/autosearch.gd" id="7_vp1p3"]
+[ext_resource type="ButtonGroup" uid="uid://bw3h2t28a486f" path="res://Assets/ButtonGroups/MainMenuButtonGroup.tres" id="11_x8xen"]
+[ext_resource type="Texture2D" uid="uid://bwsj5ettuvlds" path="res://Assets/Textures/campus_01.jpg" id="13_14bnw"]
+[ext_resource type="PackedScene" uid="uid://bc0r6afr7yjvl" path="res://Scenes/UIComponents/PathBrowser.tscn" id="14_52387"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_j37ag"]
 bg_color = Color(0.1764706, 0.27058825, 0.34509805, 1)
@@ -24,13 +34,16 @@ border_color = Color(0.1764706, 0.4392157, 0.36862746, 1)
 bg_color = Color(0.1288298, 0.1288298, 0.12882972, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3lm11"]
-bg_color = Color(0.20392157, 0.4745098, 0.3647059, 1)
+bg_color = Color(0.20392157, 0.4745098, 0.3647059, 0.6745098)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_n0qe0"]
 bg_color = Color(0.85877985, 0.40578336, 0.7595018, 1)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gn2iv"]
+bg_color = Color(0.27046832, 0.6231228, 0.24496296, 1)
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_73h7l"]
-shader = ExtResource("5_48d6q")
+shader = ExtResource("4_j37ag")
 shader_parameter/bg_color = Color(0.03, 0.03, 0.07, 1)
 shader_parameter/line_color = Color(0.090707324, 0.2396402, 0.07968909, 1)
 shader_parameter/glow_color = Color(0.28499058, 0.65790063, 0.258149, 1)
@@ -41,9 +54,6 @@ shader_parameter/motion_strength = 0.007
 shader_parameter/motion_speed1 = 0.03
 shader_parameter/motion_speed2 = 0.015
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gn2iv"]
-bg_color = Color(0.27046832, 0.6231228, 0.24496296, 1)
-
 [node name="MainMaquette" type="Control" unique_id=1830385548]
 layout_mode = 3
 anchors_preset = 15
@@ -51,7 +61,36 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme = ExtResource("1_y7fij")
+theme = ExtResource("1_hly1u")
+script = ExtResource("2_52387")
+
+[node name="Uncompressor" type="Node" parent="." unique_id=88722112]
+script = ExtResource("2_ujn3b")
+
+[node name="ProfileManager" type="Node" parent="." unique_id=408674227]
+script = ExtResource("3_okd5r")
+metadata/_custom_type_script = "uid://btjspdx3n2idx"
+
+[node name="GameBananaCaller" type="Node" parent="." unique_id=403137046 node_paths=PackedStringArray("searchbar", "modlist")]
+script = ExtResource("4_x8xen")
+itemtype = "Game"
+searchbar = NodePath("../UI/MainContainer/Body/TabContainer/ModBrowserPanel/HBoxContainer/Searchbar/MarginContainer/HBoxContainer/SearchBar/Search")
+direction = "desc"
+fields = "version"
+modlist = NodePath("../UI/MainContainer/Body/TabContainer/ModBrowserPanel/HBoxContainer/Modlist/MarginContainer/ScrollContainer/HFlowContainer")
+
+[node name="FileManager" type="Node" parent="." unique_id=363069721 node_paths=PackedStringArray("uncompressor")]
+script = ExtResource("5_52387")
+uncompressor = NodePath("../Uncompressor")
+
+[node name="SlotManager" type="Node" parent="." unique_id=41422970]
+script = ExtResource("6_6adk6")
+
+[node name="RefreshModList" type="Timer" parent="." unique_id=592776013]
+autostart = true
+
+[node name="Autosearch" type="Node" parent="." unique_id=599750214]
+script = ExtResource("7_vp1p3")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=581319325]
 layout_mode = 1
@@ -63,31 +102,34 @@ grow_vertical = 2
 size_flags_vertical = 3
 color = Color(0.12156863, 0.17254902, 0.1882353, 1)
 
-[node name="MainContainer" type="VBoxContainer" parent="." unique_id=679258822]
+[node name="UI" type="MarginContainer" parent="." unique_id=987793366]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_constants/margin_top = 10
 
-[node name="Space" type="HBoxContainer" parent="MainContainer" unique_id=379620639]
-custom_minimum_size = Vector2(21.01, 4.15)
+[node name="MainContainer" type="VBoxContainer" parent="UI" unique_id=679258822]
 layout_mode = 2
 
-[node name="CoatButtons" type="HBoxContainer" parent="MainContainer" unique_id=900209141]
+[node name="Header" type="MarginContainer" parent="UI/MainContainer" unique_id=1085634653]
+layout_mode = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 8
+
+[node name="CoatButtons" type="HBoxContainer" parent="UI/MainContainer/Header" unique_id=900209141]
 custom_minimum_size = Vector2(0, 33.775)
 layout_mode = 2
+alignment = 1
 
-[node name="HBoxContainer3" type="HBoxContainer" parent="MainContainer/CoatButtons" unique_id=1330362984]
-custom_minimum_size = Vector2(60, 56.89)
+[node name="Logo" type="HBoxContainer" parent="UI/MainContainer/Header/CoatButtons" unique_id=2116854402]
 layout_mode = 2
+size_flags_horizontal = 0
 
-[node name="HBoxContainer2" type="HBoxContainer" parent="MainContainer/CoatButtons" unique_id=2116854402]
-layout_mode = 2
-size_flags_horizontal = 3
-
-[node name="CMM" type="RichTextLabel" parent="MainContainer/CoatButtons/HBoxContainer2" unique_id=1203226283]
+[node name="CMM" type="RichTextLabel" parent="UI/MainContainer/Header/CoatButtons/Logo" unique_id=1203226283]
 visible = false
 custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
@@ -96,52 +138,45 @@ bbcode_enabled = true
 text = "    [color=#3b8b62]Coat Mod Manager"
 scroll_active = false
 
-[node name="TextureRect" type="TextureRect" parent="MainContainer/CoatButtons/HBoxContainer2" unique_id=599444483]
+[node name="TextureRect" type="TextureRect" parent="UI/MainContainer/Header/CoatButtons/Logo" unique_id=599444483]
 layout_mode = 2
-texture = ExtResource("2_2o3rd")
+texture = ExtResource("2_n0qe0")
 
-[node name="Control" type="Control" parent="MainContainer/CoatButtons" unique_id=1615103880]
+[node name="PlayButtons" type="HBoxContainer" parent="UI/MainContainer/Header/CoatButtons" unique_id=1324970438]
+custom_minimum_size = Vector2(512, 0)
 layout_mode = 2
-size_flags_horizontal = 3
+size_flags_horizontal = 10
+theme_override_constants/separation = 32
+alignment = 1
 
-[node name="Button" type="Button" parent="MainContainer/CoatButtons" unique_id=1598401402]
-custom_minimum_size = Vector2(50, 0)
-custom_maximum_size = Vector2(200, -1)
+[node name="PlayDefault" type="Button" parent="UI/MainContainer/Header/CoatButtons/PlayButtons" unique_id=1598401402]
+custom_minimum_size = Vector2(128, 0)
 layout_mode = 2
-size_flags_horizontal = 8
+size_flags_horizontal = 11
 theme_override_colors/font_color = Color(1, 0.94509804, 0.8627451, 1)
 theme_override_font_sizes/font_size = 24
 theme_override_styles/normal = SubResource("StyleBoxFlat_j37ag")
 text = "Play without mods"
 
-[node name="HBoxContainer" type="HBoxContainer" parent="MainContainer/CoatButtons" unique_id=1262856742]
-custom_minimum_size = Vector2(16, 0)
+[node name="PlayWithMods" type="Button" parent="UI/MainContainer/Header/CoatButtons/PlayButtons" unique_id=517315140]
+custom_minimum_size = Vector2(128, 0)
 layout_mode = 2
-
-[node name="Button2" type="Button" parent="MainContainer/CoatButtons" unique_id=517315140]
-custom_minimum_size = Vector2(50, 0)
-custom_maximum_size = Vector2(200, -1)
-layout_mode = 2
-size_flags_horizontal = 8
+size_flags_horizontal = 11
 theme_override_colors/font_color = Color(1, 0.94509804, 0.8627451, 1)
 theme_override_font_sizes/font_size = 24
 theme_override_styles/normal = SubResource("StyleBoxFlat_hly1u")
 text = "Play with mods (4)"
 
-[node name="Control2" type="Control" parent="MainContainer/CoatButtons" unique_id=857299574]
-custom_minimum_size = Vector2(32, 0)
-layout_mode = 2
-
-[node name="Options" type="HBoxContainer" parent="MainContainer" unique_id=62608733]
+[node name="Body" type="HBoxContainer" parent="UI/MainContainer" unique_id=62608733]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_constants/separation = 1
 
-[node name="OptionsPanel" type="Panel" parent="MainContainer/Options" unique_id=2138499365]
+[node name="TabPanel" type="Panel" parent="UI/MainContainer/Body" unique_id=2138499365]
 custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
 
-[node name="MarginContainer" type="MarginContainer" parent="MainContainer/Options/OptionsPanel" unique_id=345155580]
+[node name="MarginContainer" type="MarginContainer" parent="UI/MainContainer/Body/TabPanel" unique_id=345155580]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -153,56 +188,83 @@ theme_override_constants/margin_top = 128
 theme_override_constants/margin_right = 16
 theme_override_constants/margin_bottom = 16
 
-[node name="Options" type="VBoxContainer" parent="MainContainer/Options/OptionsPanel/MarginContainer" unique_id=296091140]
+[node name="Options" type="VBoxContainer" parent="UI/MainContainer/Body/TabPanel/MarginContainer" unique_id=296091140]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_constants/separation = 50
 
-[node name="Browse mods" type="Button" parent="MainContainer/Options/OptionsPanel/MarginContainer/Options" unique_id=1221803334]
+[node name="Browse mods" type="Button" parent="UI/MainContainer/Body/TabPanel/MarginContainer/Options" unique_id=1221803334]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.94509804, 0.8627451, 1)
 theme_override_font_sizes/font_size = 24
-theme_override_styles/normal = ExtResource("3_4dgf3")
+theme_override_styles/normal = ExtResource("2_73h7l")
+toggle_mode = true
+button_pressed = true
+button_group = ExtResource("11_x8xen")
 text = "Browse mods
 "
 
-[node name="Installed mods" type="Button" parent="MainContainer/Options/OptionsPanel/MarginContainer/Options" unique_id=1207478352]
+[node name="Installed mods" type="Button" parent="UI/MainContainer/Body/TabPanel/MarginContainer/Options" unique_id=1207478352]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.94509804, 0.8627451, 1)
 theme_override_font_sizes/font_size = 24
-theme_override_styles/normal = ExtResource("3_4dgf3")
+theme_override_styles/normal = ExtResource("2_73h7l")
+toggle_mode = true
+button_group = ExtResource("11_x8xen")
 text = "Installed mods
 "
 
-[node name="Settings" type="Button" parent="MainContainer/Options/OptionsPanel/MarginContainer/Options" unique_id=1569060090]
+[node name="Settings" type="Button" parent="UI/MainContainer/Body/TabPanel/MarginContainer/Options" unique_id=1569060090]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.94509804, 0.8627451, 1)
 theme_override_font_sizes/font_size = 24
-theme_override_styles/normal = ExtResource("3_4dgf3")
+theme_override_styles/normal = ExtResource("2_73h7l")
+toggle_mode = true
+button_group = ExtResource("11_x8xen")
 text = "Settings
 "
 
-[node name="Close" type="Button" parent="MainContainer/Options/OptionsPanel/MarginContainer/Options" unique_id=531904539]
+[node name="Close" type="Button" parent="UI/MainContainer/Body/TabPanel/MarginContainer/Options" unique_id=531904539]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.94509804, 0.8627451, 1)
 theme_override_font_sizes/font_size = 24
-theme_override_styles/normal = ExtResource("3_4dgf3")
+theme_override_styles/normal = ExtResource("2_73h7l")
 text = "Close
 
 "
 
-[node name="Label" type="Label" parent="MainContainer/Options/OptionsPanel/MarginContainer/Options" unique_id=1337478367]
+[node name="Version" type="Label" parent="UI/MainContainer/Body/TabPanel/MarginContainer/Options" unique_id=1337478367]
 layout_mode = 2
 size_flags_vertical = 10
 theme_override_colors/font_color = Color(1, 0.94509804, 0.8627451, 1)
 text = "v 0.01"
 
-[node name="ModBrowserPanel" type="Panel" parent="MainContainer/Options" unique_id=609844848]
+[node name="TabContainer" type="TabContainer" parent="UI/MainContainer/Body" unique_id=1324070411]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+current_tab = 0
+tabs_visible = false
+
+[node name="ModBrowserPanel" type="Panel" parent="UI/MainContainer/Body/TabContainer" unique_id=609844848]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_styles/panel = SubResource("StyleBoxFlat_81qoi")
+metadata/_tab_index = 0
 
-[node name="ModBrowser" type="VBoxContainer" parent="MainContainer/Options/ModBrowserPanel" unique_id=336541327]
+[node name="Background" type="TextureRect" parent="UI/MainContainer/Body/TabContainer/ModBrowserPanel" unique_id=184931114]
+modulate = Color(0.39215687, 0.654902, 0.7764706, 0.4392157)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 3
+texture = ExtResource("13_14bnw")
+expand_mode = 1
+
+[node name="HBoxContainer" type="VBoxContainer" parent="UI/MainContainer/Body/TabContainer/ModBrowserPanel" unique_id=336541327]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -212,12 +274,12 @@ grow_vertical = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 0
 
-[node name="Searchbar" type="Panel" parent="MainContainer/Options/ModBrowserPanel/ModBrowser" unique_id=1051170094]
+[node name="Searchbar" type="Panel" parent="UI/MainContainer/Body/TabContainer/ModBrowserPanel/HBoxContainer" unique_id=1051170094]
 custom_minimum_size = Vector2(0, 50.53)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_3lm11")
 
-[node name="MarginContainer" type="MarginContainer" parent="MainContainer/Options/ModBrowserPanel/ModBrowser/Searchbar" unique_id=21668701]
+[node name="MarginContainer" type="MarginContainer" parent="UI/MainContainer/Body/TabContainer/ModBrowserPanel/HBoxContainer/Searchbar" unique_id=21668701]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -229,35 +291,40 @@ theme_override_constants/margin_top = 4
 theme_override_constants/margin_right = 16
 theme_override_constants/margin_bottom = 4
 
-[node name="HBoxContainer" type="HBoxContainer" parent="MainContainer/Options/ModBrowserPanel/ModBrowser/Searchbar/MarginContainer" unique_id=589029744]
+[node name="HBoxContainer" type="HBoxContainer" parent="UI/MainContainer/Body/TabContainer/ModBrowserPanel/HBoxContainer/Searchbar/MarginContainer" unique_id=589029744]
 layout_mode = 2
 
-[node name="SearchBar" type="HBoxContainer" parent="MainContainer/Options/ModBrowserPanel/ModBrowser/Searchbar/MarginContainer/HBoxContainer" unique_id=1814732255]
+[node name="SearchBar" type="HBoxContainer" parent="UI/MainContainer/Body/TabContainer/ModBrowserPanel/HBoxContainer/Searchbar/MarginContainer/HBoxContainer" unique_id=1814732255]
 layout_mode = 2
 size_flags_horizontal = 0
 theme_override_constants/separation = 8
 
-[node name="Search" type="LineEdit" parent="MainContainer/Options/ModBrowserPanel/ModBrowser/Searchbar/MarginContainer/HBoxContainer/SearchBar" unique_id=765494137]
+[node name="Search" type="LineEdit" parent="UI/MainContainer/Body/TabContainer/ModBrowserPanel/HBoxContainer/Searchbar/MarginContainer/HBoxContainer/SearchBar" unique_id=765494137]
 custom_minimum_size = Vector2(256, 0)
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.94509804, 0.8627451, 1)
 theme_override_font_sizes/font_size = 20
 placeholder_text = "Search for a mod..."
 
-[node name="Filter button" type="MenuButton" parent="MainContainer/Options/ModBrowserPanel/ModBrowser/Searchbar/MarginContainer/HBoxContainer/SearchBar" unique_id=447200698]
+[node name="Button" type="Button" parent="UI/MainContainer/Body/TabContainer/ModBrowserPanel/HBoxContainer/Searchbar/MarginContainer/HBoxContainer/SearchBar" unique_id=973594002]
+custom_minimum_size = Vector2(64, 0)
+layout_mode = 2
+text = "search"
+
+[node name="Filter button" type="MenuButton" parent="UI/MainContainer/Body/TabContainer/ModBrowserPanel/HBoxContainer/Searchbar/MarginContainer/HBoxContainer/SearchBar" unique_id=447200698]
 custom_minimum_size = Vector2(40, 0)
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.94509804, 0.8627451, 1)
 theme_override_styles/normal = SubResource("StyleBoxFlat_n0qe0")
-icon = ExtResource("4_5ivnf")
+icon = ExtResource("3_73h7l")
 expand_icon = true
 
-[node name="SearchBar2" type="HBoxContainer" parent="MainContainer/Options/ModBrowserPanel/ModBrowser/Searchbar/MarginContainer/HBoxContainer" unique_id=617637013]
+[node name="SearchOption" type="HBoxContainer" parent="UI/MainContainer/Body/TabContainer/ModBrowserPanel/HBoxContainer/Searchbar/MarginContainer/HBoxContainer" unique_id=617637013]
 layout_mode = 2
 size_flags_horizontal = 10
 theme_override_constants/separation = 8
 
-[node name="Trending" type="OptionButton" parent="MainContainer/Options/ModBrowserPanel/ModBrowser/Searchbar/MarginContainer/HBoxContainer/SearchBar2" unique_id=76930229]
+[node name="Trending" type="OptionButton" parent="UI/MainContainer/Body/TabContainer/ModBrowserPanel/HBoxContainer/Searchbar/MarginContainer/HBoxContainer/SearchOption" unique_id=76930229]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.94509804, 0.8627451, 1)
 theme_override_font_sizes/font_size = 24
@@ -268,24 +335,11 @@ popup/item_0/id = 0
 popup/item_1/text = "🔥Trending"
 popup/item_1/id = 1
 
-[node name="Modlist" type="Panel" parent="MainContainer/Options/ModBrowserPanel/ModBrowser" unique_id=473727190]
+[node name="Modlist" type="Panel" parent="UI/MainContainer/Body/TabContainer/ModBrowserPanel/HBoxContainer" unique_id=473727190]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="shaderbg" type="VBoxContainer" parent="MainContainer/Options/ModBrowserPanel/ModBrowser/Modlist" unique_id=1510483736]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="ColorRect" type="ColorRect" parent="MainContainer/Options/ModBrowserPanel/ModBrowser/Modlist/shaderbg" unique_id=431351004]
-material = SubResource("ShaderMaterial_73h7l")
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="MarginContainer" type="MarginContainer" parent="MainContainer/Options/ModBrowserPanel/ModBrowser/Modlist" unique_id=204564297]
+[node name="MarginContainer" type="MarginContainer" parent="UI/MainContainer/Body/TabContainer/ModBrowserPanel/HBoxContainer/Modlist" unique_id=204564297]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -297,102 +351,206 @@ theme_override_constants/margin_top = 16
 theme_override_constants/margin_right = 16
 theme_override_constants/margin_bottom = 16
 
-[node name="ScrollContainer" type="ScrollContainer" parent="MainContainer/Options/ModBrowserPanel/ModBrowser/Modlist/MarginContainer" unique_id=1002908942]
+[node name="ScrollContainer" type="ScrollContainer" parent="UI/MainContainer/Body/TabContainer/ModBrowserPanel/HBoxContainer/Modlist/MarginContainer" unique_id=1002908942]
 layout_mode = 2
 
-[node name="HFlowContainer" type="HFlowContainer" parent="MainContainer/Options/ModBrowserPanel/ModBrowser/Modlist/MarginContainer/ScrollContainer" unique_id=1221025137]
+[node name="HFlowContainer" type="HFlowContainer" parent="UI/MainContainer/Body/TabContainer/ModBrowserPanel/HBoxContainer/Modlist/MarginContainer/ScrollContainer" unique_id=1221025137]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 theme_override_constants/h_separation = 32
 theme_override_constants/v_separation = 16
 
-[node name="PanelContainer" type="PanelContainer" parent="MainContainer/Options/ModBrowserPanel/ModBrowser/Modlist/MarginContainer/ScrollContainer/HFlowContainer" unique_id=202506105]
+[node name="InstalledModPanel" type="Panel" parent="UI/MainContainer/Body/TabContainer" unique_id=1801412260]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_81qoi")
+metadata/_tab_index = 1
+
+[node name="ModBrowser" type="VBoxContainer" parent="UI/MainContainer/Body/TabContainer/InstalledModPanel" unique_id=280488308]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 0
+
+[node name="Modlist" type="Panel" parent="UI/MainContainer/Body/TabContainer/InstalledModPanel/ModBrowser" unique_id=1802369952]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="shaderbg" type="VBoxContainer" parent="UI/MainContainer/Body/TabContainer/InstalledModPanel/ModBrowser/Modlist" unique_id=1338545721]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="UI/MainContainer/Body/TabContainer/InstalledModPanel/ModBrowser/Modlist" unique_id=218047642]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="ScrollContainer" type="ScrollContainer" parent="UI/MainContainer/Body/TabContainer/InstalledModPanel/ModBrowser/Modlist/MarginContainer" unique_id=1740882326]
+layout_mode = 2
+
+[node name="HFlowContainer" type="HFlowContainer" parent="UI/MainContainer/Body/TabContainer/InstalledModPanel/ModBrowser/Modlist/MarginContainer/ScrollContainer" unique_id=501183246]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/h_separation = 32
+theme_override_constants/v_separation = 16
+
+[node name="PanelContainer" type="PanelContainer" parent="UI/MainContainer/Body/TabContainer/InstalledModPanel/ModBrowser/Modlist/MarginContainer/ScrollContainer/HFlowContainer" unique_id=1743667882]
 custom_minimum_size = Vector2(178.51, 200)
 custom_maximum_size = Vector2(200, 200)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_gn2iv")
 
-[node name="PanelContainer2" type="PanelContainer" parent="MainContainer/Options/ModBrowserPanel/ModBrowser/Modlist/MarginContainer/ScrollContainer/HFlowContainer" unique_id=276066776]
+[node name="PanelContainer2" type="PanelContainer" parent="UI/MainContainer/Body/TabContainer/InstalledModPanel/ModBrowser/Modlist/MarginContainer/ScrollContainer/HFlowContainer" unique_id=831533694]
 custom_minimum_size = Vector2(178.51, 200)
 custom_maximum_size = Vector2(200, 200)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_gn2iv")
 
-[node name="PanelContainer3" type="PanelContainer" parent="MainContainer/Options/ModBrowserPanel/ModBrowser/Modlist/MarginContainer/ScrollContainer/HFlowContainer" unique_id=1390441461]
+[node name="PanelContainer3" type="PanelContainer" parent="UI/MainContainer/Body/TabContainer/InstalledModPanel/ModBrowser/Modlist/MarginContainer/ScrollContainer/HFlowContainer" unique_id=1536082588]
 custom_minimum_size = Vector2(178.51, 200)
 custom_maximum_size = Vector2(200, 200)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_gn2iv")
 
-[node name="PanelContainer4" type="PanelContainer" parent="MainContainer/Options/ModBrowserPanel/ModBrowser/Modlist/MarginContainer/ScrollContainer/HFlowContainer" unique_id=719426212]
+[node name="PanelContainer4" type="PanelContainer" parent="UI/MainContainer/Body/TabContainer/InstalledModPanel/ModBrowser/Modlist/MarginContainer/ScrollContainer/HFlowContainer" unique_id=1261269605]
 custom_minimum_size = Vector2(178.51, 200)
 custom_maximum_size = Vector2(200, 200)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_gn2iv")
 
-[node name="PanelContainer5" type="PanelContainer" parent="MainContainer/Options/ModBrowserPanel/ModBrowser/Modlist/MarginContainer/ScrollContainer/HFlowContainer" unique_id=143061020]
+[node name="PanelContainer5" type="PanelContainer" parent="UI/MainContainer/Body/TabContainer/InstalledModPanel/ModBrowser/Modlist/MarginContainer/ScrollContainer/HFlowContainer" unique_id=329024190]
 custom_minimum_size = Vector2(178.51, 200)
 custom_maximum_size = Vector2(200, 200)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_gn2iv")
 
-[node name="PanelContainer6" type="PanelContainer" parent="MainContainer/Options/ModBrowserPanel/ModBrowser/Modlist/MarginContainer/ScrollContainer/HFlowContainer" unique_id=171581600]
+[node name="PanelContainer6" type="PanelContainer" parent="UI/MainContainer/Body/TabContainer/InstalledModPanel/ModBrowser/Modlist/MarginContainer/ScrollContainer/HFlowContainer" unique_id=1993326966]
 custom_minimum_size = Vector2(178.51, 200)
 custom_maximum_size = Vector2(200, 200)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_gn2iv")
 
-[node name="PanelContainer7" type="PanelContainer" parent="MainContainer/Options/ModBrowserPanel/ModBrowser/Modlist/MarginContainer/ScrollContainer/HFlowContainer" unique_id=1603422563]
+[node name="PanelContainer7" type="PanelContainer" parent="UI/MainContainer/Body/TabContainer/InstalledModPanel/ModBrowser/Modlist/MarginContainer/ScrollContainer/HFlowContainer" unique_id=466282573]
 custom_minimum_size = Vector2(178.51, 200)
 custom_maximum_size = Vector2(200, 200)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_gn2iv")
 
-[node name="PanelContainer8" type="PanelContainer" parent="MainContainer/Options/ModBrowserPanel/ModBrowser/Modlist/MarginContainer/ScrollContainer/HFlowContainer" unique_id=716515750]
+[node name="PanelContainer8" type="PanelContainer" parent="UI/MainContainer/Body/TabContainer/InstalledModPanel/ModBrowser/Modlist/MarginContainer/ScrollContainer/HFlowContainer" unique_id=1430240145]
 custom_minimum_size = Vector2(178.51, 200)
 custom_maximum_size = Vector2(200, 200)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_gn2iv")
 
-[node name="PanelContainer9" type="PanelContainer" parent="MainContainer/Options/ModBrowserPanel/ModBrowser/Modlist/MarginContainer/ScrollContainer/HFlowContainer" unique_id=1805685062]
+[node name="PanelContainer9" type="PanelContainer" parent="UI/MainContainer/Body/TabContainer/InstalledModPanel/ModBrowser/Modlist/MarginContainer/ScrollContainer/HFlowContainer" unique_id=261938525]
 custom_minimum_size = Vector2(178.51, 200)
 custom_maximum_size = Vector2(200, 200)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_gn2iv")
 
-[node name="PanelContainer10" type="PanelContainer" parent="MainContainer/Options/ModBrowserPanel/ModBrowser/Modlist/MarginContainer/ScrollContainer/HFlowContainer" unique_id=195771670]
+[node name="PanelContainer10" type="PanelContainer" parent="UI/MainContainer/Body/TabContainer/InstalledModPanel/ModBrowser/Modlist/MarginContainer/ScrollContainer/HFlowContainer" unique_id=1521949904]
 custom_minimum_size = Vector2(178.51, 200)
 custom_maximum_size = Vector2(200, 200)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_gn2iv")
 
-[node name="PanelContainer11" type="PanelContainer" parent="MainContainer/Options/ModBrowserPanel/ModBrowser/Modlist/MarginContainer/ScrollContainer/HFlowContainer" unique_id=45333043]
+[node name="PanelContainer11" type="PanelContainer" parent="UI/MainContainer/Body/TabContainer/InstalledModPanel/ModBrowser/Modlist/MarginContainer/ScrollContainer/HFlowContainer" unique_id=281325113]
 custom_minimum_size = Vector2(178.51, 200)
 custom_maximum_size = Vector2(200, 200)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_gn2iv")
 
-[node name="PanelContainer12" type="PanelContainer" parent="MainContainer/Options/ModBrowserPanel/ModBrowser/Modlist/MarginContainer/ScrollContainer/HFlowContainer" unique_id=1193311141]
+[node name="PanelContainer12" type="PanelContainer" parent="UI/MainContainer/Body/TabContainer/InstalledModPanel/ModBrowser/Modlist/MarginContainer/ScrollContainer/HFlowContainer" unique_id=1303847414]
 custom_minimum_size = Vector2(178.51, 200)
 custom_maximum_size = Vector2(200, 200)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_gn2iv")
 
-[node name="PanelContainer13" type="PanelContainer" parent="MainContainer/Options/ModBrowserPanel/ModBrowser/Modlist/MarginContainer/ScrollContainer/HFlowContainer" unique_id=1406645904]
+[node name="PanelContainer13" type="PanelContainer" parent="UI/MainContainer/Body/TabContainer/InstalledModPanel/ModBrowser/Modlist/MarginContainer/ScrollContainer/HFlowContainer" unique_id=557470478]
 custom_minimum_size = Vector2(178.51, 200)
 custom_maximum_size = Vector2(200, 200)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_gn2iv")
 
-[node name="PanelContainer14" type="PanelContainer" parent="MainContainer/Options/ModBrowserPanel/ModBrowser/Modlist/MarginContainer/ScrollContainer/HFlowContainer" unique_id=1030471953]
+[node name="PanelContainer14" type="PanelContainer" parent="UI/MainContainer/Body/TabContainer/InstalledModPanel/ModBrowser/Modlist/MarginContainer/ScrollContainer/HFlowContainer" unique_id=1220354762]
 custom_minimum_size = Vector2(178.51, 200)
 custom_maximum_size = Vector2(200, 200)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_gn2iv")
 
-[node name="PanelContainer15" type="PanelContainer" parent="MainContainer/Options/ModBrowserPanel/ModBrowser/Modlist/MarginContainer/ScrollContainer/HFlowContainer" unique_id=1895445730]
+[node name="PanelContainer15" type="PanelContainer" parent="UI/MainContainer/Body/TabContainer/InstalledModPanel/ModBrowser/Modlist/MarginContainer/ScrollContainer/HFlowContainer" unique_id=855824086]
 custom_minimum_size = Vector2(178.51, 200)
 custom_maximum_size = Vector2(200, 200)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_gn2iv")
+
+[node name="SettingsPanel" type="Panel" parent="UI/MainContainer/Body/TabContainer" unique_id=1803622275]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_81qoi")
+metadata/_tab_index = 2
+
+[node name="ColorRect" type="ColorRect" parent="UI/MainContainer/Body/TabContainer/SettingsPanel" unique_id=262315953]
+material = SubResource("ShaderMaterial_73h7l")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="UI/MainContainer/Body/TabContainer/SettingsPanel" unique_id=489851278]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/MainContainer/Body/TabContainer/SettingsPanel/MarginContainer" unique_id=1688579408]
+layout_mode = 2
+
+[node name="CustomPathBody" parent="UI/MainContainer/Body/TabContainer/SettingsPanel/MarginContainer/VBoxContainer" unique_id=2036661772 instance=ExtResource("14_52387")]
+unique_name_in_owner = true
+layout_mode = 2
+info_text = "Deadlock Instalation Folder : "
+saved_property = "installation_folder_path"
+
+[node name="InfoText" parent="UI/MainContainer/Body/TabContainer/SettingsPanel/MarginContainer/VBoxContainer/CustomPathBody" index="0" unique_id=1973470690]
+theme_override_font_sizes/font_size = 24
+text = "Deadlock Instalation Folder : "
+
+[node name="PathEdit" parent="UI/MainContainer/Body/TabContainer/SettingsPanel/MarginContainer/VBoxContainer/CustomPathBody" index="1" unique_id=619526868]
+custom_minimum_size = Vector2(512, 0)
+
+[connection signal="pressed" from="UI/MainContainer/Body/TabPanel/MarginContainer/Options/Browse mods" to="." method="_on_browse_mods_pressed"]
+[connection signal="pressed" from="UI/MainContainer/Body/TabPanel/MarginContainer/Options/Installed mods" to="." method="_on_installed_mods_pressed"]
+[connection signal="pressed" from="UI/MainContainer/Body/TabPanel/MarginContainer/Options/Settings" to="." method="_on_settings_pressed"]
+[connection signal="pressed" from="UI/MainContainer/Body/TabPanel/MarginContainer/Options/Close" to="." method="_on_close_pressed"]
+[connection signal="text_submitted" from="UI/MainContainer/Body/TabContainer/ModBrowserPanel/HBoxContainer/Searchbar/MarginContainer/HBoxContainer/SearchBar/Search" to="GameBananaCaller" method="_on_search_text_submitted"]
+
+[editable path="UI/MainContainer/Body/TabContainer/SettingsPanel/MarginContainer/VBoxContainer/CustomPathBody"]

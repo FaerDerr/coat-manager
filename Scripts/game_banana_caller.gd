@@ -19,7 +19,9 @@ var mod_id_array = []
 
 
 func _ready() -> void:
-	if not Engine.is_editor_hint(): request_new()
+	if not Engine.is_editor_hint(): 
+		clear_list()
+		request_new()
 
 func request_new():
 	var url = "https://api.gamebanana.com/Core/List/New"
@@ -94,4 +96,9 @@ func _on_spin_box_value_changed(value: float) -> void:
 func _on_search_pressed() -> void:
 	request_search(searchbar.text)
 	clear_list()
-	print("yeah")
+	print("Searching for %s", searchbar.text)
+
+func _on_search_text_submitted(new_text: String) -> void:
+	request_search(searchbar.text)
+	clear_list()
+	print("Searching for %s", searchbar.text)

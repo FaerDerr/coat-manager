@@ -11,15 +11,17 @@ config_version=5
 [application]
 
 config/name="Coat_Manager"
-run/main_scene="uid://b4ynvqh70i2ri"
+run/main_scene="uid://qhy4j7qm62yn"
 config/features=PackedStringArray("4.7", "C#", "GL Compatibility")
 config/icon="res://icon.svg"
 
 [display]
 
-window/size/viewport_width=1280
+window/size/viewport_width=1400
 window/size/viewport_height=720
 window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+window/vsync/vsync_mode=0
 
 [dotnet]
 

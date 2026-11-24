@@ -1,0 +1,7 @@
+[gd_resource type="FontVariation" format=3 uid="uid://cnly65dewushe"]
+
+[ext_resource type="FontFile" uid="uid://l4tdae8lbpd0" path="res://Assets/Fonts/Decotura ICG.ttf" id="1_s2oyh"]
+
+[resource]
+base_font = ExtResource("1_s2oyh")
+spacing_glyph = 2

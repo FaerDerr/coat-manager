@@ -1,8 +1,14 @@
 [gd_scene format=3 uid="uid://crmrov1md4e5b"]
 
-[ext_resource type="Script" uid="uid://cmw2frp2kkg75" path="res://Scenes/UIComponents/mod_box.gd" id="1_2m3ob"]
-[ext_resource type="Texture2D" uid="uid://csf6xi8ch6h6g" path="res://icon.svg" id="1_d3i08"]
-[ext_resource type="Script" uid="uid://pkyqllh8u8dj" path="res://Scenes/UIComponents/nsfw.gd" id="3_7eru0"]
+[ext_resource type="Script" uid="uid://cmw2frp2kkg75" path="res://Scripts/mod_box.gd" id="1_2m3ob"]
+[ext_resource type="Theme" uid="uid://dbupo5mritwe6" path="res://Assets/Themes/MainTheme.tres" id="1_qgmtd"]
+[ext_resource type="Texture2D" uid="uid://ce3tygv58mmlf" path="res://Assets/Textures/viper_meme.jpg" id="2_4ft6t"]
+[ext_resource type="Script" uid="uid://pkyqllh8u8dj" path="res://Scripts/nsfw.gd" id="3_7eru0"]
+[ext_resource type="FontVariation" uid="uid://cnly65dewushe" path="res://Assets/Fonts/Variations/SpacedOut.tres" id="3_gvmfw"]
+[ext_resource type="FontFile" uid="uid://bbwfea86ktiwr" path="res://Assets/Fonts/Robotto/Roboto-Medium.ttf" id="5_gvmfw"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h7ao7"]
+bg_color = Color(0.26986408, 0.24308571, 0.49347067, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4ft6t"]
 bg_color = Color(1, 0.32740995, 0.38778397, 1)
@@ -29,6 +35,8 @@ offset_right = 256.0
 offset_bottom = 384.0
 size_flags_horizontal = 0
 size_flags_vertical = 0
+theme = ExtResource("1_qgmtd")
+theme_override_styles/panel = SubResource("StyleBoxFlat_h7ao7")
 script = ExtResource("1_2m3ob")
 
 [node name="Panel" type="MarginContainer" parent="." unique_id=2093034037]
@@ -38,9 +46,9 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/margin_left = 4
+theme_override_constants/margin_left = 1
 theme_override_constants/margin_top = 4
-theme_override_constants/margin_right = 4
+theme_override_constants/margin_right = 1
 theme_override_constants/margin_bottom = 4
 
 [node name="VBoxContainer" type="VBoxContainer" parent="Panel" unique_id=1556987788]
@@ -49,7 +57,10 @@ layout_mode = 2
 [node name="Name" type="Label" parent="Panel/VBoxContainer" unique_id=70315975]
 unique_name_in_owner = true
 layout_mode = 2
+theme_override_fonts/font = ExtResource("3_gvmfw")
+theme_override_font_sizes/font_size = 24
 text = "MOD NAME"
+horizontal_alignment = 1
 text_overrun_behavior = 3
 
 [node name="Content" type="VBoxContainer" parent="Panel/VBoxContainer" unique_id=376060280]
@@ -61,15 +72,25 @@ unique_name_in_owner = true
 custom_minimum_size = Vector2(128, 128)
 layout_mode = 2
 size_flags_vertical = 3
-texture = ExtResource("1_d3i08")
+texture = ExtResource("2_4ft6t")
 expand_mode = 1
 
-[node name="Desc" type="Label" parent="Panel/VBoxContainer/Content" unique_id=1023313224]
+[node name="MarginContainer" type="MarginContainer" parent="Panel/VBoxContainer/Content" unique_id=1271798201]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 2
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 2
+
+[node name="Desc" type="Label" parent="Panel/VBoxContainer/Content/MarginContainer" unique_id=1023313224]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(64, 64)
 layout_mode = 2
-size_flags_vertical = 3
-text = "Description Description Description Description Description Description Description Description Description Description Description Description Description Description Description Description Description "
+size_flags_vertical = 1
+theme_override_colors/font_color = Color(1, 1, 1, 0.5921569)
+theme_override_fonts/font = ExtResource("5_gvmfw")
+text = "description"
+vertical_alignment = 1
 autowrap_mode = 3
 text_overrun_behavior = 6
 

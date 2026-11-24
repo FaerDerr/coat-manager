@@ -14,7 +14,9 @@ func _ready() -> void:
 		ProfileManager.profile.installed_mods = {}
 		ProfileManager.profile.paks = {}
 		ProfileManager.manager.save()
+	
 	$Autosearch.start()
+	%TabContainer.current_tab = 0
 
 func _on_save_file_profile_loaded() -> void:
 	%CustomPathBody.path_edit_line_edit.text = ProfileManager.profile.installation_folder_path
