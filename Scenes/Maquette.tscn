@@ -31,15 +31,16 @@ bg_color = Color(0.85877985, 0.40578336, 0.7595018, 1)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_73h7l"]
 shader = ExtResource("5_48d6q")
-shader_parameter/bg_color = Color(0.03, 0.03, 0.07, 1)
 shader_parameter/line_color = Color(0.090707324, 0.2396402, 0.07968909, 1)
-shader_parameter/glow_color = Color(0.28499058, 0.65790063, 0.258149, 1)
-shader_parameter/grid_size = 0.06
-shader_parameter/line_thickness = 0.002
-shader_parameter/scroll_speed = 0.0170000008075
-shader_parameter/motion_strength = 0.007
-shader_parameter/motion_speed1 = 0.03
-shader_parameter/motion_speed2 = 0.015
+shader_parameter/vanishing_point = Vector2(0.5, 0.15)
+shader_parameter/depth_gradient = 5.0
+shader_parameter/v_line_density = 50.0
+shader_parameter/v_line_sin_cutoff = 0.9
+shader_parameter/h_line_density = 50.0
+shader_parameter/h_line_sin_cutoff = 0.9
+shader_parameter/h_line_scroll_rate = -0.02
+shader_parameter/horizon_y_uv = 0.25
+shader_parameter/fade_horizon_y_uv = 0.75
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gn2iv"]
 bg_color = Color(0.27046832, 0.6231228, 0.24496296, 1)
@@ -281,6 +282,7 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="ColorRect" type="ColorRect" parent="MainContainer/Options/ModBrowserPanel/ModBrowser/Modlist/shaderbg" unique_id=431351004]
+visible = false
 material = SubResource("ShaderMaterial_73h7l")
 layout_mode = 2
 size_flags_vertical = 3

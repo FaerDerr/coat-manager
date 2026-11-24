@@ -7,14 +7,15 @@
 [ext_resource type="Script" uid="uid://m6r0b5832h3q" path="res://Scripts/CSharp/Uncompressor.cs" id="2_ujn3b"]
 [ext_resource type="Texture2D" uid="uid://c8efibvyhcich" path="res://Assets/Logos/SortLogoV2.png" id="3_73h7l"]
 [ext_resource type="Script" uid="uid://btjspdx3n2idx" path="res://Globals/ProfileManager.gd" id="3_okd5r"]
-[ext_resource type="Shader" uid="uid://bi0p7iova42p" path="res://Assets/Shaders/TestBrume.gdshader" id="4_j37ag"]
 [ext_resource type="Script" uid="uid://cgqowglyag6m8" path="res://Scripts/game_banana_caller.gd" id="4_x8xen"]
 [ext_resource type="Script" uid="uid://g8br7eeo6dvy" path="res://Scripts/file_manager.gd" id="5_52387"]
 [ext_resource type="Script" uid="uid://c1477kahqdr83" path="res://Scripts/slot_manager.gd" id="6_6adk6"]
 [ext_resource type="Script" uid="uid://4iii07i8rrgi" path="res://Scripts/autosearch.gd" id="7_vp1p3"]
 [ext_resource type="ButtonGroup" uid="uid://bw3h2t28a486f" path="res://Assets/ButtonGroups/MainMenuButtonGroup.tres" id="11_x8xen"]
 [ext_resource type="Texture2D" uid="uid://bwsj5ettuvlds" path="res://Assets/Textures/campus_01.jpg" id="13_14bnw"]
+[ext_resource type="Texture2D" uid="uid://oc4vc58hckq8" path="res://Assets/Textures/ShopCatalog.png" id="14_14bnw"]
 [ext_resource type="PackedScene" uid="uid://bc0r6afr7yjvl" path="res://Scenes/UIComponents/PathBrowser.tscn" id="14_52387"]
+[ext_resource type="Texture2D" uid="uid://0ux5wx6ldqo6" path="res://Assets/Textures/Team_ArchMother.png" id="14_fmpo5"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_j37ag"]
 bg_color = Color(0.1764706, 0.27058825, 0.34509805, 1)
@@ -53,18 +54,6 @@ expand_margin_bottom = 4.0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gn2iv"]
 bg_color = Color(0.27046832, 0.6231228, 0.24496296, 1)
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_73h7l"]
-shader = ExtResource("4_j37ag")
-shader_parameter/bg_color = Color(0.03, 0.03, 0.07, 1)
-shader_parameter/line_color = Color(0.090707324, 0.2396402, 0.07968909, 1)
-shader_parameter/glow_color = Color(0.28499058, 0.65790063, 0.258149, 1)
-shader_parameter/grid_size = 0.06
-shader_parameter/line_thickness = 0.002
-shader_parameter/scroll_speed = 0.0170000008075
-shader_parameter/motion_strength = 0.007
-shader_parameter/motion_speed1 = 0.03
-shader_parameter/motion_speed2 = 0.015
 
 [node name="MainMaquette" type="Control" unique_id=1830385548]
 layout_mode = 3
@@ -256,10 +245,11 @@ unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 accessibility_region = true
-current_tab = 0
+current_tab = 1
 tabs_visible = false
 
 [node name="ModBrowserPanel" type="Panel" parent="UI/MainContainer/Body/TabContainer" unique_id=609844848]
+visible = false
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_styles/panel = SubResource("StyleBoxFlat_81qoi")
@@ -419,11 +409,22 @@ value = 1.0
 alignment = 1
 
 [node name="InstalledModPanel" type="Panel" parent="UI/MainContainer/Body/TabContainer" unique_id=1801412260]
-visible = false
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_styles/panel = SubResource("StyleBoxFlat_81qoi")
 metadata/_tab_index = 1
+
+[node name="Background" type="TextureRect" parent="UI/MainContainer/Body/TabContainer/InstalledModPanel" unique_id=593799650]
+modulate = Color(0.39215687, 0.654902, 0.7764706, 0.4392157)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 3
+texture = ExtResource("14_fmpo5")
+expand_mode = 1
 
 [node name="ModBrowser" type="VBoxContainer" parent="UI/MainContainer/Body/TabContainer/InstalledModPanel" unique_id=280488308]
 layout_mode = 1
@@ -566,8 +567,8 @@ size_flags_horizontal = 3
 theme_override_styles/panel = SubResource("StyleBoxFlat_81qoi")
 metadata/_tab_index = 2
 
-[node name="ColorRect" type="ColorRect" parent="UI/MainContainer/Body/TabContainer/SettingsPanel" unique_id=262315953]
-material = SubResource("ShaderMaterial_73h7l")
+[node name="Background" type="TextureRect" parent="UI/MainContainer/Body/TabContainer/SettingsPanel" unique_id=1004564862]
+modulate = Color(0.39215687, 0.654902, 0.7764706, 0.4392157)
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -575,6 +576,8 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 size_flags_vertical = 3
+texture = ExtResource("14_14bnw")
+expand_mode = 1
 
 [node name="MarginContainer" type="MarginContainer" parent="UI/MainContainer/Body/TabContainer/SettingsPanel" unique_id=489851278]
 layout_mode = 1
