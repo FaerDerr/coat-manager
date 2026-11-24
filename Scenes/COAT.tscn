@@ -200,9 +200,11 @@ theme_override_constants/margin_bottom = 16
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_constants/separation = 50
+alignment = 1
 
 [node name="Browse mods" type="Button" parent="UI/MainContainer/Body/TabPanel/MarginContainer/Options" unique_id=1221803334]
 layout_mode = 2
+size_flags_vertical = 4
 theme_override_colors/font_color = Color(1, 0.94509804, 0.8627451, 1)
 theme_override_font_sizes/font_size = 24
 theme_override_styles/normal = ExtResource("2_73h7l")
@@ -214,6 +216,7 @@ text = "Browse mods
 
 [node name="Installed mods" type="Button" parent="UI/MainContainer/Body/TabPanel/MarginContainer/Options" unique_id=1207478352]
 layout_mode = 2
+size_flags_vertical = 4
 theme_override_colors/font_color = Color(1, 0.94509804, 0.8627451, 1)
 theme_override_font_sizes/font_size = 24
 theme_override_styles/normal = ExtResource("2_73h7l")
@@ -224,6 +227,7 @@ text = "Installed mods
 
 [node name="Settings" type="Button" parent="UI/MainContainer/Body/TabPanel/MarginContainer/Options" unique_id=1569060090]
 layout_mode = 2
+size_flags_vertical = 4
 theme_override_colors/font_color = Color(1, 0.94509804, 0.8627451, 1)
 theme_override_font_sizes/font_size = 24
 theme_override_styles/normal = ExtResource("2_73h7l")
@@ -234,6 +238,7 @@ text = "Settings
 
 [node name="Close" type="Button" parent="UI/MainContainer/Body/TabPanel/MarginContainer/Options" unique_id=531904539]
 layout_mode = 2
+size_flags_vertical = 4
 theme_override_colors/font_color = Color(1, 0.94509804, 0.8627451, 1)
 theme_override_font_sizes/font_size = 24
 theme_override_styles/normal = ExtResource("2_73h7l")
