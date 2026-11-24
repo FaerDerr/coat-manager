@@ -83,6 +83,7 @@ static func remove_mod_entry(modid):
 		print(ProfileManager.profile.paks.erase(int(pakid)))
 		print(ProfileManager.profile.paks.erase(int(pakid)))
 		print(ProfileManager.profile.paks)
+		check_mod_empty(modid)
 		ProfileManager.manager.save()
 		print("Done")
 

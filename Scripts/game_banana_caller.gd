@@ -34,6 +34,7 @@ func request_new():
 	call_url(url, _http_request_new_completed)
 
 func request_search(text : String):
+	if text == "": request_new();return
 	var url = "https://gamebanana.com/apiv11/Util/Search/Results?_sSearchString="
 	url += text
 	url += "&_nPage=" + str(page)
@@ -104,7 +105,10 @@ func _on_search_text_submitted(_new_text: String) -> void:
 	print("Searching for %s", searchbar.text)
 
 func _on_tab_container_tab_changed(tab: int) -> void:
-	if not tab==1:return ## if tab is not owned mods tabs
-	clear_list(owned_modlist)
-	for modid in ProfileManager.profile.installed_mods.keys():
-		set_mod_box(modid,owned_modlist)
+	if tab==1: ## if tab is not owned mods tabs
+		clear_list(owned_modlist)
+		for modid in ProfileManager.profile.installed_mods.keys():
+			set_mod_box(modid,owned_modlist)
+	if tab==0:
+		clear_list(modlist)
+		request_new()
