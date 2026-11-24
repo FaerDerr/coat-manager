@@ -18,6 +18,10 @@ func _ready() -> void:
 	$Autosearch.start()
 	%TabContainer.current_tab = 0
 
+func _process(delta):
+	var modcountnumber = ProfileManager.profile.installed_mods.keys().size()
+	%PlayWithMods.text = "Play with mods (%s)" %modcountnumber
+
 func _on_save_file_profile_loaded() -> void:
 	%CustomPathBody.path_edit_line_edit.text = ProfileManager.profile.installation_folder_path
 	

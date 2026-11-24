@@ -4,7 +4,7 @@ class_name FileManager
 static var file_manager : FileManager
 static var Decompressor : Node
 @export var uncompressor : Node
-
+var modcountnumber
 
 func _ready() -> void:
 	file_manager = self
@@ -41,5 +41,6 @@ static func uncompress(filepath:String, dirpath:String,modid,fileid):
 	DirAccess.remove_absolute(filepath)
 	print("Done removing")
 	SlotManager.install_mods(modid,fileid)
+
 
 # ------------------------------------------------------------------------------ OBSOLETE & DEGUB

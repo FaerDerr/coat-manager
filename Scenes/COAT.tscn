@@ -167,13 +167,14 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_j37ag")
 text = "Play without mods"
 
 [node name="PlayWithMods" type="Button" parent="UI/MainContainer/Header/CoatButtons/PlayButtons" unique_id=517315140]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(128, 0)
 layout_mode = 2
 size_flags_horizontal = 11
 theme_override_colors/font_color = Color(1, 0.94509804, 0.8627451, 1)
 theme_override_font_sizes/font_size = 24
 theme_override_styles/normal = SubResource("StyleBoxFlat_hly1u")
-text = "Play with mods (4)"
+text = "Play with mods (*)"
 
 [node name="Body" type="HBoxContainer" parent="UI/MainContainer" unique_id=62608733]
 layout_mode = 2
