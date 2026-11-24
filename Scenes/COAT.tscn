@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://dgneo06a02hfn" path="res://Assets/Logos/CMMlogo2.png" id="2_n0qe0"]
 [ext_resource type="Script" uid="uid://m6r0b5832h3q" path="res://Scripts/CSharp/Uncompressor.cs" id="2_ujn3b"]
 [ext_resource type="Texture2D" uid="uid://c8efibvyhcich" path="res://Assets/Logos/SortLogoV2.png" id="3_73h7l"]
+[ext_resource type="Script" uid="uid://cux2g5dcr40dg" path="res://Scripts/discordmanager.gd" id="3_idkfl"]
 [ext_resource type="Script" uid="uid://btjspdx3n2idx" path="res://Globals/ProfileManager.gd" id="3_okd5r"]
 [ext_resource type="Script" uid="uid://cgqowglyag6m8" path="res://Scripts/game_banana_caller.gd" id="4_x8xen"]
 [ext_resource type="Script" uid="uid://g8br7eeo6dvy" path="res://Scripts/file_manager.gd" id="5_52387"]
@@ -64,6 +65,9 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("1_hly1u")
 script = ExtResource("2_52387")
+
+[node name="discordrpc" type="Node" parent="." unique_id=277114122]
+script = ExtResource("3_idkfl")
 
 [node name="Uncompressor" type="Node" parent="." unique_id=88722112]
 script = ExtResource("2_ujn3b")

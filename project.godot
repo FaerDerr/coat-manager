@@ -15,6 +15,10 @@ run/main_scene="uid://qhy4j7qm62yn"
 config/features=PackedStringArray("4.7", "C#", "GL Compatibility")
 config/icon="res://icon.svg"
 
+[autoload]
+
+DiscordRPCLoader="*uid://bnrmpl2et510q"
+
 [display]
 
 window/size/viewport_width=1400
@@ -29,7 +33,7 @@ project/assembly_name="Coat_Manager"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/kanban_tasks/plugin.cfg")
+enabled=PackedStringArray("res://addons/discord-rpc-gd/plugin.cfg", "res://addons/kanban_tasks/plugin.cfg")
 
 [file_customization]
 
