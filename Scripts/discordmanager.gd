@@ -1,13 +1,16 @@
 extends Node
 
+var activityfile = "res://Files/Discordactivities.txt"
+var activityline : String
 # Called when the node enters the scene tree for the first time.
 func _ready():
+	activityrng()
 	# Application ID
 	DiscordRPC.app_id = 1574820997381750916
 	# this is boolean if everything worked
 	print("Discord working: " + str(DiscordRPC.get_is_discord_working()))
 	# Set the first custom text row of the activity here
-	DiscordRPC.details = "Vibing but not vibecoding!"
+	DiscordRPC.details = activityline
 	# Set the second custom text row of the activity here
 	DiscordRPC.state = "Searching for mods..."
 	# Image key for small image from "Art Assets" from the Discord Developer website
@@ -24,3 +27,12 @@ func _ready():
 	DiscordRPC.end_timestamp = int(Time.get_unix_time_from_system()) + 3600
 	# Always refresh after changing the values!
 	DiscordRPC.refresh() 
+
+func activityrng():
+	var list = FileAccess.open(activityfile, FileAccess.READ)
+	var rng = RandomNumberGenerator.new()
+	
+	while not list.eof_reached():
+		activityline = list.get_line()
+		if rng.randi() % 10 == 0:
+			return
