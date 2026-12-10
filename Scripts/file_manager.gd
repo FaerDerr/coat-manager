@@ -4,6 +4,7 @@ class_name FileManager
 static var file_manager : FileManager
 static var Decompressor : Node
 @export var uncompressor : Node
+var file_found_online_scene = "res://Scenes/UIComponents/files_found.tscn"
 var modcountnumber
 
 func _ready() -> void:
@@ -31,6 +32,8 @@ func download_done(modid):
 static func uncompress(filepath:String, dirpath:String,modid,fileid):
 	var names = Decompressor.UnpackArchive(filepath,dirpath)
 	print(names)
+	if names.count() > 1:
+		pass
 	for n in names:
 		if n.to_lower().contains("readme"):
 			#print(filepath+"/"+n)

@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://lhvn4ke2ywm2"]
+
+[ext_resource type="Script" uid="uid://b58ow5q6lc617" path="res://Scripts/download_bar.gd" id="1_bji6d"]
+[ext_resource type="Texture2D" uid="uid://bk5g2dt205ymw" path="res://Assets/Textures/CloseIcon.png" id="1_tmnsk"]
+
+[node name="DownloadBar" type="HBoxContainer" unique_id=823771692]
+script = ExtResource("1_bji6d")
+
+[node name="Name" type="Label" parent="." unique_id=1916616451]
+unique_name_in_owner = true
+layout_mode = 2
+text = "violet_furry_feet "
+
+[node name="ProgressBar" type="ProgressBar" parent="." unique_id=92769788]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=722272232]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+texture = ExtResource("1_tmnsk")
+expand_mode = 2

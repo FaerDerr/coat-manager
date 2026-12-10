@@ -6,9 +6,10 @@ class_name SelectFileOption
 var is_checked : bool = false
 var filename : String = ""
 var filedesc : String = ""
-var fileid : int = -1 ## special id given by gamebanana
+var fileid : int = -1 ## special id given by gamebanana, for online selection
 var filedownload : String = ""
 var filelastupdate : int = -1 ## server tick when file is added on gamebanana
+var buttongroup : ButtonGroup ## this is used when FilesFound class is called whith
 
 ## called when instancing the class to show the user
 ## that previously that file was checked on download

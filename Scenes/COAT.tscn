@@ -20,6 +20,8 @@
 [ext_resource type="PackedScene" uid="uid://bc0r6afr7yjvl" path="res://Scenes/UIComponents/PathBrowser.tscn" id="14_52387"]
 [ext_resource type="Texture2D" uid="uid://0ux5wx6ldqo6" path="res://Assets/Textures/Team_ArchMother.png" id="14_fmpo5"]
 [ext_resource type="PackedScene" uid="uid://bmg6pxd8j3oqh" path="res://Scenes/UIComponents/setup_modding.tscn" id="19_tvtix"]
+[ext_resource type="Texture2D" uid="uid://61uaqgs1x7xh" path="res://Assets/Textures/Downloadicon.png" id="21_neb1v"]
+[ext_resource type="PackedScene" uid="uid://lhvn4ke2ywm2" path="res://Scenes/UIComponents/download_bar.tscn" id="22_ffgw2"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_j37ag"]
 bg_color = Color(0.1764706, 0.27058825, 0.34509805, 1)
@@ -553,6 +555,54 @@ text = "open addon folder
 "
 
 [node name="HBoxContainer2" type="HBoxContainer" parent="UI/MainContainer/Body/TabContainer/SettingsPanel/MarginContainer/VBoxContainer" unique_id=75578433]
+layout_mode = 2
+
+[node name="Downloads" type="TextureRect" parent="." unique_id=571086256]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -79.0
+offset_top = -81.0
+offset_right = -15.0
+offset_bottom = -17.0
+grow_horizontal = 0
+grow_vertical = 0
+size_flags_horizontal = 8
+size_flags_vertical = 8
+texture = ExtResource("21_neb1v")
+
+[node name="Panel" type="Panel" parent="Downloads" unique_id=732113075]
+layout_mode = 0
+offset_left = -298.0
+offset_top = -317.0
+offset_right = 51.0
+offset_bottom = -9.0
+
+[node name="MarginContainer" type="MarginContainer" parent="Downloads/Panel" unique_id=563037348]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="Scroll" type="ScrollContainer" parent="Downloads/Panel/MarginContainer" unique_id=1195106363]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Downloads/Panel/MarginContainer/Scroll" unique_id=2099677657]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="DownloadBar" parent="Downloads/Panel/MarginContainer/Scroll/VBoxContainer" unique_id=823771692 instance=ExtResource("22_ffgw2")]
 layout_mode = 2
 
 [connection signal="pressed" from="UI/MainContainer/Header/CoatButtons/PlayButtons/PlayDefault" to="UI/MainContainer/Header/CoatButtons/PlayButtons" method="_on_play_default_pressed"]

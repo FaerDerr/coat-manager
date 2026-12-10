@@ -4,13 +4,11 @@
 
 [node name="FilesFound" type="AcceptDialog" unique_id=176710973]
 oversampling_override = 1.0
-title = "Multiple files found online"
+title = "Multiple files found"
 initial_position = 1
 size = Vector2i(635, 200)
 visible = true
 ok_button_text = "Select files"
-dialog_text = "
-"
 dialog_hide_on_ok = false
 script = ExtResource("1_fhakv")
 
