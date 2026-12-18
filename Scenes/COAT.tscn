@@ -83,6 +83,7 @@ itemtype = "Game"
 searchbar = NodePath("../UI/MainContainer/Body/TabContainer/ModBrowserPanel/HBoxContainer/Searchbar/MarginContainer/HBoxContainer/SearchBar/Search")
 direction = "desc"
 last_action = "new"
+search_order = "best_match"
 spinbox = NodePath("../UI/MainContainer/Body/TabContainer/ModBrowserPanel/Panel/HBoxContainer2/SpinBox")
 fields = "version"
 modlist = NodePath("../UI/MainContainer/Body/TabContainer/ModBrowserPanel/HBoxContainer/Modlist/MarginContainer/ScrollContainer/HFlowContainer")
@@ -136,20 +137,21 @@ alignment = 1
 
 [node name="Logo" type="HBoxContainer" parent="UI/MainContainer/Header/CoatButtons" unique_id=2116854402]
 layout_mode = 2
-size_flags_horizontal = 0
-
-[node name="CMM" type="RichTextLabel" parent="UI/MainContainer/Header/CoatButtons/Logo" unique_id=1203226283]
-visible = false
-custom_minimum_size = Vector2(200, 0)
-layout_mode = 2
-theme_override_font_sizes/normal_font_size = 24
-bbcode_enabled = true
-text = "    [color=#3b8b62]Coat Mod Manager"
-scroll_active = false
+size_flags_horizontal = 3
 
 [node name="TextureRect" type="TextureRect" parent="UI/MainContainer/Header/CoatButtons/Logo" unique_id=599444483]
 layout_mode = 2
 texture = ExtResource("2_n0qe0")
+
+[node name="CMM" type="RichTextLabel" parent="UI/MainContainer/Header/CoatButtons/Logo" unique_id=1203226283]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 24
+bbcode_enabled = true
+text = "Coat Manager"
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="PlayButtons" type="HBoxContainer" parent="UI/MainContainer/Header/CoatButtons" unique_id=1324970438]
 custom_minimum_size = Vector2(256, 0)
@@ -329,12 +331,15 @@ layout_mode = 2
 text = "search"
 
 [node name="Filter button" type="MenuButton" parent="UI/MainContainer/Body/TabContainer/ModBrowserPanel/HBoxContainer/Searchbar/MarginContainer/HBoxContainer/SearchBar" unique_id=447200698]
+visible = false
 custom_minimum_size = Vector2(40, 0)
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.94509804, 0.8627451, 1)
 theme_override_styles/normal = SubResource("StyleBoxFlat_n0qe0")
 icon = ExtResource("3_73h7l")
 expand_icon = true
+item_count = 1
+popup/item_0/id = 0
 
 [node name="SearchOption" type="HBoxContainer" parent="UI/MainContainer/Body/TabContainer/ModBrowserPanel/HBoxContainer/Searchbar/MarginContainer/HBoxContainer" unique_id=617637013]
 layout_mode = 2
@@ -346,11 +351,15 @@ layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.94509804, 0.8627451, 1)
 theme_override_font_sizes/font_size = 24
 selected = 1
-item_count = 2
-popup/item_0/text = "⭐Most Downloads "
+item_count = 4
+popup/item_0/text = "👔 Relevance"
 popup/item_0/id = 0
-popup/item_1/text = "🔥Trending"
+popup/item_1/text = "🔥 Trending"
 popup/item_1/id = 1
+popup/item_2/text = "🆕 Newest"
+popup/item_2/id = 2
+popup/item_3/text = "✨ Recently Updated"
+popup/item_3/id = 3
 
 [node name="Modlist" type="Panel" parent="UI/MainContainer/Body/TabContainer/ModBrowserPanel/HBoxContainer" unique_id=473727190]
 layout_mode = 2
@@ -570,6 +579,7 @@ offset_bottom = -18.0
 [connection signal="tab_changed" from="UI/MainContainer/Body/TabContainer" to="GameBananaCaller" method="_on_tab_container_tab_changed"]
 [connection signal="text_submitted" from="UI/MainContainer/Body/TabContainer/ModBrowserPanel/HBoxContainer/Searchbar/MarginContainer/HBoxContainer/SearchBar/Search" to="GameBananaCaller" method="_on_search_text_submitted"]
 [connection signal="pressed" from="UI/MainContainer/Body/TabContainer/ModBrowserPanel/HBoxContainer/Searchbar/MarginContainer/HBoxContainer/SearchBar/SearchButton" to="GameBananaCaller" method="_on_search_pressed"]
+[connection signal="item_selected" from="UI/MainContainer/Body/TabContainer/ModBrowserPanel/HBoxContainer/Searchbar/MarginContainer/HBoxContainer/SearchOption/Trending" to="GameBananaCaller" method="_on_trending_item_selected"]
 [connection signal="value_changed" from="UI/MainContainer/Body/TabContainer/ModBrowserPanel/Panel/HBoxContainer2/SpinBox" to="GameBananaCaller" method="_on_spin_box_value_changed"]
 [connection signal="pressed" from="UI/MainContainer/Body/TabContainer/SettingsPanel/MarginContainer/VBoxContainer/HBoxContainer/AddonFolder" to="." method="_on_addon_folder_pressed"]
 

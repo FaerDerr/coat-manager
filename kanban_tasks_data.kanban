@@ -78,7 +78,7 @@
 			"steps": [
 				{
 					"details": "Integrate modbox to maquette",
-					"done": false
+					"done": true
 				},
 				{
 					"details": "allow filtering of modboxes",

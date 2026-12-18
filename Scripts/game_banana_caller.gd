@@ -11,6 +11,7 @@ class_name GameBananaCaller
 @export var direction : String = "asc"
 @export var page : int = 1
 @export var last_action : String = "" ## is used for context pagination
+@export var search_order : String = "" ## is used for context pagination
 @export var spinbox : SpinBox
 @export_category("Item Data")
 @export var itemid : int = 20948 ## 20948 : deadlock page number GameBanana
@@ -44,7 +45,7 @@ func request_search(text : String):
 	url += text
 	url += "&_nPage=" + str(page)
 	url += "&_sModelName=Mod"
-	url += "&_sOrder=best_match"
+	url += "&_sOrder=" + search_order
 	url += "&_idGameRow=" + str(itemid)
 	print(url)
 	call_url(url, _http_request_search_completed)
@@ -114,6 +115,7 @@ func _on_search_text_submitted(_new_text: String) -> void:
 func _on_tab_container_tab_changed(tab: int) -> void:
 	if tab==1: ## if tab is not owned mods tabs
 		clear_list(owned_modlist)
+		searchbar.text = ""
 		for modid in ProfileManager.profile.installed_mods.keys():
 			set_mod_box(modid,owned_modlist)
 	if tab==0:
@@ -121,3 +123,11 @@ func _on_tab_container_tab_changed(tab: int) -> void:
 		request_new()
 	if tab==2:
 		%CustomPathBody/PathEdit.text = ProfileManager.profile.installation_folder_path
+
+func _on_trending_item_selected(index: int) -> void:
+	match index:
+		0 : search_order = "best_match"
+		1 : search_order = "popularity"
+		2 : search_order = "date"
+		3 : search_order = "udate"
+	_on_search_pressed()
