@@ -39,7 +39,7 @@ static func uncompress(filepath:String, dirpath:String,modid,fileid):
 			#print(filepath+"/"+n)
 			DirAccess.remove_absolute(ProfileManager.profile.addon_path+"/temp/"+n) # that should remove readmes
 		else:
-			ProfileManager.profile.installed_mods[modid][fileid]["pak"] = n
+			ProfileManager.profile.installed_mods[str(modid)][fileid]["pak"] = n
 			ProfileManager.manager.save()
 	
 	print("Done, deleting old compressed file")

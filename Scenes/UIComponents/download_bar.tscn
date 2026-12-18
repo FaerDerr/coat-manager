@@ -20,6 +20,7 @@ visible_ratio = 1.7777778
 [node name="ProgressBar" type="ProgressBar" parent="." unique_id=92769788]
 layout_mode = 2
 size_flags_horizontal = 3
+size_flags_vertical = 4
 
 [node name="Cancel" type="TextureButton" parent="." unique_id=1320099508]
 custom_minimum_size = Vector2(16, 16)

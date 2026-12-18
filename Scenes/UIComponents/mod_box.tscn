@@ -108,8 +108,7 @@ text = "Delete Mod"
 
 [node name="NSFW" type="Panel" parent="." unique_id=43549705]
 unique_name_in_owner = true
-visible = false
-z_index = 50
+z_index = 10
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0

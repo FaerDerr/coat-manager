@@ -66,6 +66,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("1_hly1u")
 script = ExtResource("2_52387")
+clear_installed_mods = true
 
 [node name="discordrpc" type="Node" parent="." unique_id=277114122]
 script = ExtResource("3_idkfl")
@@ -263,10 +264,11 @@ unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 accessibility_region = true
-current_tab = 0
+current_tab = 2
 tabs_visible = false
 
 [node name="ModBrowserPanel" type="Panel" parent="UI/MainContainer/Body/TabContainer" unique_id=609844848]
+visible = false
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_styles/panel = SubResource("StyleBoxFlat_81qoi")
@@ -489,7 +491,6 @@ theme_override_constants/h_separation = 32
 theme_override_constants/v_separation = 16
 
 [node name="SettingsPanel" type="Panel" parent="UI/MainContainer/Body/TabContainer" unique_id=1803622275]
-visible = false
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_styles/panel = SubResource("StyleBoxFlat_81qoi")
@@ -557,6 +558,7 @@ text = "open addon folder
 layout_mode = 2
 
 [node name="Downloads" parent="." unique_id=710413664 instance=ExtResource("21_neb1v")]
+z_index = 50
 layout_mode = 1
 offset_left = -82.0
 offset_top = -82.0

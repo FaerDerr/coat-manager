@@ -4,6 +4,14 @@
 [ext_resource type="PackedScene" uid="uid://lhvn4ke2ywm2" path="res://Scenes/UIComponents/download_bar.tscn" id="2_0jpuk"]
 [ext_resource type="Script" uid="uid://bfvb2jdp7jebe" path="res://Scripts/downloads.gd" id="2_kk0iq"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0jpuk"]
+bg_color = Color(0, 0, 0, 0.5019608)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0.8, 0.77503985, 1)
+
 [sub_resource type="Animation" id="Animation_kk0iq"]
 length = 0.001
 tracks/0/type = "value"
@@ -109,6 +117,8 @@ offset_left = -298.0
 offset_top = -317.0
 offset_right = 51.0
 offset_bottom = -9.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_0jpuk")
 
 [node name="MarginContainer" type="MarginContainer" parent="Panel" unique_id=2075025598]
 layout_mode = 1

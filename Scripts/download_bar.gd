@@ -23,9 +23,13 @@ func _on_download_manager_download_done() -> void:
 	http = null
 	$Cancel.hide()
 	$ProgressBar.modulate = Color.GREEN
+	$ProgressBar.show_percentage = false
+	$ProgressBar.value = $ProgressBar.max_value
 
 func _on_cancel_pressed() -> void:
 	print("CANCEL WAS CALLED")
 	http.cancel_request()
 	$ProgressBar.modulate = Color.RED
+	$ProgressBar.show_percentage = false
+	%Name.text = "CANCELED"
 	ProfileManager.remove_mod_entry(modid)

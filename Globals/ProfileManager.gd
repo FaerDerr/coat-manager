@@ -57,28 +57,28 @@ func check_for_existing_profile() -> bool:
 ## modid : {fileid_0 :{pak : -1, last_update : 0000}, fileid_1 :{pak : -2, : last_update: 0000}} 
 static func add_mod_entry(modid):
 	if profile.installed_mods.has(modid):return
-	profile.installed_mods[modid] = {}
+	profile.installed_mods[str(modid)] = {}
 	manager.save()
 
 static func add_file_entry(modid, fileid):
-	if profile.installed_mods[modid].has(fileid):return
-	profile.installed_mods[modid][fileid] = {}
-	profile.installed_mods[modid][fileid]["pak"] = -1 ## -1 means not renamed yet
-	profile.installed_mods[modid][fileid]["last_update"] = 0 ### impossible server tick
+	if profile.installed_mods[str(modid)].has(fileid):return
+	profile.installed_mods[str(modid)][fileid] = {}
+	profile.installed_mods[str(modid)][fileid]["pak"] = -1 ## -1 means not renamed yet
+	profile.installed_mods[str(modid)][fileid]["last_update"] = 0 ### impossible server tick
 
 static func remove_mod_entry(modid):
 	print("Starting Deletion of mod %s" % modid)
-	for fileid in ProfileManager.profile.installed_mods[modid].keys():
+	for fileid in ProfileManager.profile.installed_mods[str(modid)].keys():
 		print("... fileid : %s" % fileid)
 		var deletepath : String = ProfileManager.profile.addon_path
-		deletepath += str(ProfileManager.profile.installed_mods[modid][fileid]["pak"])
+		deletepath += str(ProfileManager.profile.installed_mods[str(modid)][fileid]["pak"])
 		DirAccess.remove_absolute(deletepath)
 		
-		var pakid : String = str(ProfileManager.profile.installed_mods[modid][fileid]["pak"])
+		var pakid : String = str(ProfileManager.profile.installed_mods[str(modid)][fileid]["pak"])
 		pakid = pakid.trim_prefix("/pak")
 		pakid = pakid.trim_suffix("_dir.vpk")
 		pakid = pakid.trim_prefix("0") # does nothing if pakid is 10, but will return 1 if 01
-		ProfileManager.profile.installed_mods[modid].erase(fileid)
+		ProfileManager.profile.installed_mods[str(modid)].erase(fileid)
 		print("pak id : %s" % pakid)
 		print(ProfileManager.profile.paks.erase(int(pakid)))
 		print(ProfileManager.profile.paks.erase(int(pakid)))
@@ -89,7 +89,7 @@ static func remove_mod_entry(modid):
 
 static func check_mod_empty(modid):
 	print("Checking if mod %s has any file left" % modid)
-	if ProfileManager.profile.installed_mods[modid].is_empty():
+	if ProfileManager.profile.installed_mods[str(modid)].is_empty():
 		ProfileManager.profile.installed_mods.erase(modid)
 		ProfileManager.manager.save()
 		print("None found, deletion")

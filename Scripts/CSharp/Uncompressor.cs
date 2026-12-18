@@ -20,33 +20,33 @@ using SharpCompress.Writers.Zip;
 public partial class Uncompressor : Node
 {
 
-    String[] UnpackArchive(string filepath, string dirpath)
-    {
-        List<string> entries = new List<string>();
+	String[] UnpackArchive(string filepath, string dirpath)
+	{
+		List<string> entries = new List<string>();
 
-        GD.Print("Start decompression");
-        GD.Print(filepath);
-        using (var archive = ArchiveFactory.OpenArchive(filepath, ReaderOptions.ForFilePath)){
-            
-            foreach (var entry in archive.Entries.Where(entry => !entry.IsDirectory))
-                {
-                    GD.Print($"{entry.Key}: {entry.Size} bytes");
-                    entries.Add(entry.Key);
-                };
-            
-            archive.WriteToDirectory(
-                dirpath,
-                new ExtractionOptions{
-                    ExtractFullPath = true,
-                    Overwrite = true,
-                    BufferSize = 131072,
-                    CheckCrc = true, // Default: validate payload checksums when available
-                }
-            );
-        }
-        String[] str = entries.ToArray();
-        GD.Print("decompression done");
-        return str;
-    }
+		GD.Print("Start decompression");
+		GD.Print(filepath);
+		using (var archive = ArchiveFactory.OpenArchive(filepath, ReaderOptions.ForFilePath)){
+			
+			foreach (var entry in archive.Entries.Where(entry => !entry.IsDirectory))
+				{
+					GD.Print($"{entry.Key}: {entry.Size} bytes");
+					entries.Add(entry.Key);
+				};
+			
+			archive.WriteToDirectory(
+				dirpath,
+				new ExtractionOptions{
+					ExtractFullPath = true,
+					Overwrite = true,
+					BufferSize = 131072,
+					CheckCrc = true, // Default: validate payload checksums when available
+				}
+			);
+		}
+		String[] str = entries.ToArray();
+		GD.Print("decompression done");
+		return str;
+	}
 
 }

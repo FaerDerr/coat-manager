@@ -8,6 +8,9 @@ var notfound = false
 
 
 func start():
+	if not ProfileManager.profile.installation_folder_path == "":
+		return
+	
 	autosearch()
 	if not notfound:
 		ProfileManager.profile.installation_folder_path = foundpath

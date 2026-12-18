@@ -54,7 +54,7 @@ func request_img(url:String):
 
 ## Now that we saved all the mod infos in the save files, we can start downloading.
 func procede_downloads(rep):
-	for fileid in ProfileManager.profile.installed_mods[modid]:
+	for fileid in ProfileManager.profile.installed_mods[str(modid)]:
 		print(rep[fileid])
 		request_download(rep[fileid]["_sDownloadUrl"],fileid)
 
@@ -109,7 +109,7 @@ func http_request_grab_files_complete(_result,_res_code,_head,body):
 	print(rep.keys())
 	for fileid in rep.keys():
 		ProfileManager.add_file_entry(modid,fileid)
-		ProfileManager.profile.installed_mods[modid][fileid]["last_update"] = rep[fileid]["_tsDateAdded"]
+		ProfileManager.profile.installed_mods[str(modid)][fileid]["last_update"] = rep[fileid]["_tsDateAdded"]
 		#print(rep)
 	files_to_download = 1
 	procede_downloads(rep)
@@ -140,7 +140,7 @@ func _on_files_selected(files_selected : Array ):# [id, download url, lastupdate
 		var strid = str(file[0])
 		files.append(strid)
 		ProfileManager.add_file_entry(modid,strid)
-		ProfileManager.profile.installed_mods[modid][strid]["last_update"] = file[2]
+		ProfileManager.profile.installed_mods[str(modid)][strid]["last_update"] = file[2]
 		request_download(file[1],strid)
 	print(files)
 
