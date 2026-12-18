@@ -3,16 +3,29 @@ class_name DownloadBar
 
 @export var mod_name : String
 @export var modid : int = -1
+var http : HTTPRequest
 
-func setup(modname : String):
+func setup(modname : String, mod_id : int):
 	mod_name = modname
+	modid = mod_id
 	%Name.text = modname
 
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass # Replace with function body.
+func _process(_delta: float) -> void:
+	if http:
+		$ProgressBar.max_value = http.get_body_size()
+		$ProgressBar.value = http.get_downloaded_bytes()
 
+func set_download(link, fileid):
+	$ProgressBar.value = 0.0
+	http = $DownloadManager.download(link,fileid,modid)
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+func _on_download_manager_download_done() -> void:
+	http = null
+	$Cancel.hide()
+	$ProgressBar.modulate = Color.GREEN
+
+func _on_cancel_pressed() -> void:
+	print("CANCEL WAS CALLED")
+	http.cancel_request()
+	$ProgressBar.modulate = Color.RED
+	ProfileManager.remove_mod_entry(modid)

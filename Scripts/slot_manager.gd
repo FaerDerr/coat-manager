@@ -18,6 +18,7 @@ static func install_mods(modid, fileid):
 			ProfileManager.profile.installed_mods[modid][fileid]["pak"] = newname
 			ProfileManager.profile.paks.get_or_add(slotnb)
 			ProfileManager.manager.save()
+			print("Mod was saved under the %s slot" % slotnb)
 			return
 	
 	push_error("NO MORE SLOT ALLOWED")

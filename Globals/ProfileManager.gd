@@ -68,13 +68,13 @@ static func add_file_entry(modid, fileid):
 
 static func remove_mod_entry(modid):
 	print("Starting Deletion of mod %s" % modid)
-	for fileid in ProfileManager.profile.installed_mods[str(modid)].keys():
+	for fileid in ProfileManager.profile.installed_mods[modid].keys():
 		print("... fileid : %s" % fileid)
 		var deletepath : String = ProfileManager.profile.addon_path
-		deletepath += ProfileManager.profile.installed_mods[modid][fileid]["pak"]
+		deletepath += str(ProfileManager.profile.installed_mods[modid][fileid]["pak"])
 		DirAccess.remove_absolute(deletepath)
 		
-		var pakid : String = ProfileManager.profile.installed_mods[modid][fileid]["pak"]
+		var pakid : String = str(ProfileManager.profile.installed_mods[modid][fileid]["pak"])
 		pakid = pakid.trim_prefix("/pak")
 		pakid = pakid.trim_suffix("_dir.vpk")
 		pakid = pakid.trim_prefix("0") # does nothing if pakid is 10, but will return 1 if 01

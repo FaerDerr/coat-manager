@@ -18,7 +18,7 @@ func _ready() -> void:
 	$Autosearch.start()
 	%TabContainer.current_tab = 0
 
-func _process(delta):
+func _process(_delta):
 	var modcountnumber = ProfileManager.profile.installed_mods.keys().size()
 	%PlayWithMods.text = "Play with mods (%s)" %modcountnumber
 

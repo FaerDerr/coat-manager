@@ -32,7 +32,7 @@ func download_done(modid):
 static func uncompress(filepath:String, dirpath:String,modid,fileid):
 	var names = Decompressor.UnpackArchive(filepath,dirpath)
 	print(names)
-	if names.count() > 1:
+	if names.size() > 1:
 		pass
 	for n in names:
 		if n.to_lower().contains("readme"):
