@@ -17,6 +17,7 @@ func start():
 		ProfileManager.manager.save()
 		%CustomPathBody.path_edit_line_edit.text = foundpath
 
+
 func autosearch():
 	if autofind == true:
 		findos()

@@ -19,6 +19,7 @@
 [ext_resource type="Texture2D" uid="uid://oc4vc58hckq8" path="res://Assets/Textures/ShopCatalog.png" id="14_14bnw"]
 [ext_resource type="PackedScene" uid="uid://bc0r6afr7yjvl" path="res://Scenes/UIComponents/PathBrowser.tscn" id="14_52387"]
 [ext_resource type="Texture2D" uid="uid://0ux5wx6ldqo6" path="res://Assets/Textures/Team_ArchMother.png" id="14_fmpo5"]
+[ext_resource type="Script" uid="uid://bpqlgrrsrp3vb" path="res://Scenes/version.gd" id="15_ffgw2"]
 [ext_resource type="PackedScene" uid="uid://bmg6pxd8j3oqh" path="res://Scenes/UIComponents/setup_modding.tscn" id="19_tvtix"]
 [ext_resource type="PackedScene" uid="uid://vw2t8bu3nf6g" path="res://Scenes/UIComponents/downloads.tscn" id="21_neb1v"]
 
@@ -250,10 +251,11 @@ text = "Close
 "
 
 [node name="Version" type="Label" parent="UI/MainContainer/Body/TabPanel/MarginContainer/Options" unique_id=1337478367]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 10
 theme_override_colors/font_color = Color(1, 0.94509804, 0.8627451, 1)
-text = "v 0.01"
+script = ExtResource("15_ffgw2")
 
 [node name="TabContainer" type="TabContainer" parent="UI/MainContainer/Body" unique_id=1324070411]
 unique_name_in_owner = true
