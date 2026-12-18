@@ -27,7 +27,7 @@ func setup(modname:String, description:String, icon_url:String, nsfw:bool):
 
 ## UI func that change the state of the ModBox depending on the save file.
 func check_mod_owned():
-	var is_owned : bool = ProfileManager.profile.installed_mods.keys().has(modid) 
+	var is_owned : bool = ProfileManager.profile.installed_mods.keys().has(str(modid)) 
 	%DeleteMod.visible = is_owned
 	%Download.visible = not is_owned
 	if is_owned:
@@ -154,4 +154,4 @@ func _on_download_pressed() -> void:
 
 func _on_delete_mod_pressed() -> void:
 	ProfileManager.remove_mod_entry(modid)
-	check_mod_owned()
+	queue_free()

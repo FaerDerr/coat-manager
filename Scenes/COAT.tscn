@@ -66,7 +66,6 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("1_hly1u")
 script = ExtResource("2_52387")
-clear_installed_mods = true
 
 [node name="discordrpc" type="Node" parent="." unique_id=277114122]
 script = ExtResource("3_idkfl")
@@ -98,9 +97,6 @@ script = ExtResource("6_6adk6")
 
 [node name="SetupModding" type="Node" parent="." unique_id=1124964273]
 script = ExtResource("8_mrmk6")
-
-[node name="RefreshModList" type="Timer" parent="." unique_id=592776013]
-autostart = true
 
 [node name="Autosearch" type="Node" parent="." unique_id=599750214]
 script = ExtResource("7_vp1p3")
@@ -264,11 +260,10 @@ unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 accessibility_region = true
-current_tab = 2
+current_tab = 0
 tabs_visible = false
 
 [node name="ModBrowserPanel" type="Panel" parent="UI/MainContainer/Body/TabContainer" unique_id=609844848]
-visible = false
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_styles/panel = SubResource("StyleBoxFlat_81qoi")
@@ -491,6 +486,7 @@ theme_override_constants/h_separation = 32
 theme_override_constants/v_separation = 16
 
 [node name="SettingsPanel" type="Panel" parent="UI/MainContainer/Body/TabContainer" unique_id=1803622275]
+visible = false
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_styles/panel = SubResource("StyleBoxFlat_81qoi")

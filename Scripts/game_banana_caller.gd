@@ -119,3 +119,5 @@ func _on_tab_container_tab_changed(tab: int) -> void:
 	if tab==0:
 		clear_list(modlist)
 		request_new()
+	if tab==2:
+		%CustomPathBody/PathEdit.text = ProfileManager.profile.installation_folder_path
