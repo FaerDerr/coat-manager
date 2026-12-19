@@ -46,18 +46,6 @@ bg_color = Color(0.20392157, 0.4745098, 0.3647059, 0.6745098)
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_n0qe0"]
 bg_color = Color(0.85877985, 0.40578336, 0.7595018, 1)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_14bnw"]
-bg_color = Color(0, 0, 0, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-corner_detail = 2
-expand_margin_left = 4.0
-expand_margin_top = 4.0
-expand_margin_right = 4.0
-expand_margin_bottom = 4.0
-
 [node name="MainMaquette" type="Control" unique_id=1830385548]
 layout_mode = 3
 anchors_preset = 15
@@ -85,7 +73,7 @@ searchbar = NodePath("../UI/MainContainer/Body/TabContainer/ModBrowserPanel/HBox
 direction = "desc"
 last_action = "new"
 search_order = "best_match"
-spinbox = NodePath("../UI/MainContainer/Body/TabContainer/ModBrowserPanel/Panel/HBoxContainer2/SpinBox")
+spinbox = NodePath("../UI/MainContainer/Body/TabContainer/ModBrowserPanel/HBoxContainer/Searchbar/MarginContainer/HBoxContainer/Page/HBoxContainer2/SpinBox")
 fields = "version"
 modlist = NodePath("../UI/MainContainer/Body/TabContainer/ModBrowserPanel/HBoxContainer/Modlist/MarginContainer/ScrollContainer/HFlowContainer")
 owned_modlist = NodePath("../UI/MainContainer/Body/TabContainer/InstalledModPanel/ModBrowser/Modlist/MarginContainer/ScrollContainer/HFlowContainer")
@@ -313,6 +301,7 @@ theme_override_constants/margin_bottom = 4
 
 [node name="HBoxContainer" type="HBoxContainer" parent="UI/MainContainer/Body/TabContainer/ModBrowserPanel/HBoxContainer/Searchbar/MarginContainer" unique_id=589029744]
 layout_mode = 2
+theme_override_constants/separation = 215
 
 [node name="SearchBar" type="HBoxContainer" parent="UI/MainContainer/Body/TabContainer/ModBrowserPanel/HBoxContainer/Searchbar/MarginContainer/HBoxContainer" unique_id=1814732255]
 layout_mode = 2
@@ -329,6 +318,7 @@ placeholder_text = "Search for a mod..."
 [node name="SearchButton" type="Button" parent="UI/MainContainer/Body/TabContainer/ModBrowserPanel/HBoxContainer/Searchbar/MarginContainer/HBoxContainer/SearchBar" unique_id=973594002]
 custom_minimum_size = Vector2(64, 0)
 layout_mode = 2
+theme_override_font_sizes/font_size = 24
 text = "search"
 
 [node name="Filter button" type="MenuButton" parent="UI/MainContainer/Body/TabContainer/ModBrowserPanel/HBoxContainer/Searchbar/MarginContainer/HBoxContainer/SearchBar" unique_id=447200698]
@@ -341,6 +331,60 @@ icon = ExtResource("3_73h7l")
 expand_icon = true
 item_count = 1
 popup/item_0/id = 0
+
+[node name="Page" type="Panel" parent="UI/MainContainer/Body/TabContainer/ModBrowserPanel/HBoxContainer/Searchbar/MarginContainer/HBoxContainer" unique_id=1436500600]
+z_index = 150
+z_as_relative = false
+custom_minimum_size = Vector2(120, 0)
+custom_maximum_size = Vector2(150, -1)
+layout_mode = 2
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="UI/MainContainer/Body/TabContainer/ModBrowserPanel/HBoxContainer/Searchbar/MarginContainer/HBoxContainer/Page" unique_id=777054288]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.44000003
+anchor_top = -0.115
+anchor_right = 1.44
+anchor_bottom = 1.0
+offset_left = 66.00001
+offset_top = 4.945
+offset_right = -66.000015
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 60
+alignment = 1
+
+[node name="Back button" type="Button" parent="UI/MainContainer/Body/TabContainer/ModBrowserPanel/HBoxContainer/Searchbar/MarginContainer/HBoxContainer/Page/HBoxContainer2" unique_id=1444617840]
+custom_minimum_size = Vector2(64, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_font_sizes/font_size = 24
+text = "<<  Back"
+
+[node name="Label" type="Label" parent="UI/MainContainer/Body/TabContainer/ModBrowserPanel/HBoxContainer/Searchbar/MarginContainer/HBoxContainer/Page/HBoxContainer2" unique_id=720823544]
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_font_sizes/font_size = 24
+text = "Page 1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Next button" type="Button" parent="UI/MainContainer/Body/TabContainer/ModBrowserPanel/HBoxContainer/Searchbar/MarginContainer/HBoxContainer/Page/HBoxContainer2" unique_id=754209774]
+custom_minimum_size = Vector2(64, 0)
+layout_mode = 2
+size_flags_horizontal = 8
+theme_override_font_sizes/font_size = 24
+text = "Next  >>"
+
+[node name="SpinBox" type="SpinBox" parent="UI/MainContainer/Body/TabContainer/ModBrowserPanel/HBoxContainer/Searchbar/MarginContainer/HBoxContainer/Page/HBoxContainer2" unique_id=675843793]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/up_icon_modulate = Color(0.44742185, 0.9999998, 0.7194897, 1)
+theme_override_colors/up_hover_icon_modulate = Color(0, 0.9490196, 0.9490196, 1)
+min_value = 1.0
+value = 1.0
+alignment = 1
 
 [node name="SearchOption" type="HBoxContainer" parent="UI/MainContainer/Body/TabContainer/ModBrowserPanel/HBoxContainer/Searchbar/MarginContainer/HBoxContainer" unique_id=617637013]
 layout_mode = 2
@@ -387,49 +431,6 @@ size_flags_horizontal = 3
 size_flags_vertical = 3
 theme_override_constants/h_separation = 32
 theme_override_constants/v_separation = 16
-alignment = 1
-
-[node name="Panel" type="Panel" parent="UI/MainContainer/Body/TabContainer/ModBrowserPanel" unique_id=1436500600]
-z_index = 150
-z_as_relative = false
-layout_mode = 1
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -49.0
-offset_top = -69.0
-offset_right = 49.0
-offset_bottom = -29.0
-grow_horizontal = 2
-grow_vertical = 0
-theme_override_styles/panel = SubResource("StyleBoxFlat_14bnw")
-
-[node name="HBoxContainer2" type="HBoxContainer" parent="UI/MainContainer/Body/TabContainer/ModBrowserPanel/Panel" unique_id=777054288]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-alignment = 1
-
-[node name="Label" type="Label" parent="UI/MainContainer/Body/TabContainer/ModBrowserPanel/Panel/HBoxContainer2" unique_id=720823544]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 1
-text = "Page"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="SpinBox" type="SpinBox" parent="UI/MainContainer/Body/TabContainer/ModBrowserPanel/Panel/HBoxContainer2" unique_id=675843793]
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_colors/up_icon_modulate = Color(0.44742185, 0.9999998, 0.7194897, 1)
-theme_override_colors/up_hover_icon_modulate = Color(0, 0.9490196, 0.9490196, 1)
-min_value = 1.0
-value = 1.0
 alignment = 1
 
 [node name="InstalledModPanel" type="Panel" parent="UI/MainContainer/Body/TabContainer" unique_id=1801412260]
@@ -580,8 +581,10 @@ offset_bottom = -18.0
 [connection signal="tab_changed" from="UI/MainContainer/Body/TabContainer" to="GameBananaCaller" method="_on_tab_container_tab_changed"]
 [connection signal="text_submitted" from="UI/MainContainer/Body/TabContainer/ModBrowserPanel/HBoxContainer/Searchbar/MarginContainer/HBoxContainer/SearchBar/Search" to="GameBananaCaller" method="_on_search_text_submitted"]
 [connection signal="pressed" from="UI/MainContainer/Body/TabContainer/ModBrowserPanel/HBoxContainer/Searchbar/MarginContainer/HBoxContainer/SearchBar/SearchButton" to="GameBananaCaller" method="_on_search_pressed"]
+[connection signal="pressed" from="UI/MainContainer/Body/TabContainer/ModBrowserPanel/HBoxContainer/Searchbar/MarginContainer/HBoxContainer/Page/HBoxContainer2/Back button" to="GameBananaCaller" method="_on_back_button_pressed"]
+[connection signal="pressed" from="UI/MainContainer/Body/TabContainer/ModBrowserPanel/HBoxContainer/Searchbar/MarginContainer/HBoxContainer/Page/HBoxContainer2/Next button" to="GameBananaCaller" method="_on_next_button_pressed"]
+[connection signal="value_changed" from="UI/MainContainer/Body/TabContainer/ModBrowserPanel/HBoxContainer/Searchbar/MarginContainer/HBoxContainer/Page/HBoxContainer2/SpinBox" to="GameBananaCaller" method="_on_spin_box_value_changed"]
 [connection signal="item_selected" from="UI/MainContainer/Body/TabContainer/ModBrowserPanel/HBoxContainer/Searchbar/MarginContainer/HBoxContainer/SearchOption/Trending" to="GameBananaCaller" method="_on_trending_item_selected"]
-[connection signal="value_changed" from="UI/MainContainer/Body/TabContainer/ModBrowserPanel/Panel/HBoxContainer2/SpinBox" to="GameBananaCaller" method="_on_spin_box_value_changed"]
 [connection signal="pressed" from="UI/MainContainer/Body/TabContainer/SettingsPanel/MarginContainer/VBoxContainer/HBoxContainer/AddonFolder" to="." method="_on_addon_folder_pressed"]
 
 [editable path="UI/MainContainer/Body/TabContainer/SettingsPanel/MarginContainer/VBoxContainer/HBoxContainer/CustomPathBody"]

@@ -131,3 +131,11 @@ func _on_trending_item_selected(index: int) -> void:
 		2 : search_order = "date"
 		3 : search_order = "udate"
 	_on_search_pressed()
+
+
+func _on_next_button_pressed():
+	pass # Replace with function body.
+
+
+func _on_back_button_pressed():
+	pass # Replace with function body.
