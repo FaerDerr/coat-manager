@@ -40,7 +40,7 @@ func request_new():
 func request_search(text : String):
 	set_last_action("search")
 	if text.length() <=1: request_new();return
-	text = text.replace(" ","")
+	text = text.replace(" ","-")
 	var url = "https://gamebanana.com/apiv11/Util/Search/Results?_sSearchString="
 	url += text
 	url += "&_nPage=" + str(page)
