@@ -28,6 +28,9 @@ func _ready() -> void:
 		clear_list(modlist)
 		clear_list(owned_modlist)
 		request_new()
+	
+	page = 1
+	pagelabelupdate()
 
 func request_new():
 	set_last_action("new")
@@ -134,8 +137,26 @@ func _on_trending_item_selected(index: int) -> void:
 
 
 func _on_next_button_pressed():
-	pass # Replace with function body.
-
+	page += 1
+	pagelabelupdate()
+	match last_action:
+		"new","" :
+			request_new()
+		"search":
+			request_search(searchbar.text)
+	clear_list(modlist)
 
 func _on_back_button_pressed():
-	pass # Replace with function body.
+	if page == 1:
+		return
+	page -= 1
+	pagelabelupdate()
+	match last_action:
+		"new","" :
+			request_new()
+		"search":
+			request_search(searchbar.text)
+	clear_list(modlist)
+
+func pagelabelupdate():
+	%PageLabel.text = "Page %d" % page
