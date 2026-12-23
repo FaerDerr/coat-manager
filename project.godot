@@ -15,6 +15,7 @@ config/description="100% human-made mod manager for the hit game Deadlock"
 config/version="1.0.2"
 run/main_scene="uid://qhy4j7qm62yn"
 config/features=PackedStringArray("4.8", "C#", "GL Compatibility")
+run/max_fps=60
 config/icon="res://icon.svg"
 
 [autoload]
